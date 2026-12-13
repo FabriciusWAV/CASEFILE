@@ -301,6 +301,11 @@ function Debrief() {
             <div className="mt-4 flex flex-wrap gap-4 text-xs text-ink-400">
               <span>Efterforskningstid: <span className="text-ink-200">{formatDuration(progress.playSeconds)}</span></span>
               <span>Materiale gennemgået: <span className="text-ink-200">{s.thoroughness.percent}%</span></span>
+              {s.hints && s.hints.used > 0 && (
+                <span data-testid="hint-penalty">
+                  Konkrete hints: <span className="text-ink-200">{s.hints.used} (−{s.hints.points} point)</span>
+                </span>
+              )}
             </div>
           </div>
           <div className="flex flex-col items-center justify-center border-t border-ink-700 bg-ink-900 p-6 md:border-t-0 md:border-l">

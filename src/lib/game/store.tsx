@@ -8,6 +8,7 @@ import { repository } from "@/lib/persistence/localStorageRepository";
 import { emptySave } from "@/lib/persistence/repository";
 import { askedFlag, viewedFlag } from "./conditions";
 import { computeDiscovered, emptyProgress } from "./progression";
+import { hintKey, type HintLevel } from "./hints";
 
 type Action =
   | { type: "hydrate"; save: GameSave }
@@ -22,7 +23,8 @@ type Action =
   | { type: "tick"; caseId: string; seconds: number }
   | { type: "reset"; caseId: string }
   | { type: "mergeFlags"; caseId: string; flags: string[]; from: string }
-  | { type: "activity"; caseId: string; entry: Omit<ActivityEntry, "at"> };
+  | { type: "activity"; caseId: string; entry: Omit<ActivityEntry, "at"> }
+  | { type: "hint"; caseId: string; hintId: string; level: HintLevel };
 
 const MAX_ACTIVITY = 150;
 
@@ -139,6 +141,20 @@ function reducer(state: GameSave, action: Action): GameSave {
       });
     case "activity":
       return updateCase(state, action.caseId, (p) => withActivity(p, [action.entry]));
+    case "hint":
+      return updateCase(state, action.caseId, (p, data) => {
+        // Hints are frozen once the report is in; they would no longer affect anything.
+        if (p.report) return p;
+        const key = hintKey(action.hintId, action.level);
+        const used = p.hints ?? [];
+        if (used.includes(key)) return p;
+        const hint = data.hints.find((h) => h.id === action.hintId);
+        if (!hint) return p;
+        const next = { ...p, hints: [...used, key] };
+        return withActivity(next, [
+          { type: "hint", text: action.level === 2 ? `Konkret hint brugt: ${hint.title}` : `Puf vist: ${hint.title}` },
+        ]);
+      });
     case "reset": {
       const cases = { ...state.cases };
       delete cases[action.caseId];
@@ -233,6 +249,7 @@ export function useCase(caseId: string) {
       reset: () => dispatch({ type: "reset", caseId }),
       mergeFlags: (flags: string[], from: string) => dispatch({ type: "mergeFlags", caseId, flags, from }),
       logActivity: (entry: Omit<ActivityEntry, "at">) => dispatch({ type: "activity", caseId, entry }),
+      revealHint: (hintId: string, level: HintLevel) => dispatch({ type: "hint", caseId, hintId, level }),
     }),
     [dispatch, caseId],
   );

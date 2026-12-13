@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
   BookOpen, Clock, FileSearch, FileText, Fingerprint, FolderOpen, Gavel, LayoutGrid, Map, Menu,
-  MessagesSquare, NotebookPen, Route, Skull, Users, X, ChevronLeft, MapPinned,
+  MessagesSquare, NotebookPen, Route, Skull, Users, X, ChevronLeft, MapPinned, Lightbulb,
 } from "lucide-react";
 import { useCase } from "@/lib/game/store";
 import { formatClock } from "@/lib/format";
@@ -14,6 +14,7 @@ import { Badge, cx } from "@/components/ui/primitives";
 import { CaseUIContext } from "./CaseContext";
 import { ItemViewer } from "./ItemViewer";
 import { Notebook } from "./Notebook";
+import { HintDialog } from "./HintDialog";
 import { useRoom } from "@/lib/collab/RoomProvider";
 import { RoomBadge } from "@/components/collab/RoomPanel";
 
@@ -36,6 +37,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
   const pathname = usePathname();
   const [openItemId, setOpenItemId] = useState<string | null>(null);
   const [notebookOpen, setNotebookOpen] = useState(false);
+  const [hintOpen, setHintOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
 
   // Opening a case directly via URL starts the investigation.
@@ -134,6 +136,18 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
             >
               <NotebookPen size={15} /> Notesbog
             </button>
+            {!progress.report && (
+              <button
+                onClick={() => {
+                  setHintOpen(true);
+                  setNavOpen(false);
+                }}
+                data-testid="hint-button"
+                className="focus-ring flex w-full items-center gap-2 rounded-[4px] px-3 py-2 text-[13px] text-ink-300 hover:bg-ink-800 hover:text-ink-100"
+              >
+                <Lightbulb size={15} /> Hint
+              </button>
+            )}
             <Link href="/" className="focus-ring flex items-center gap-2 rounded-[4px] px-3 py-2 text-[13px] text-ink-400 hover:bg-ink-800 hover:text-ink-100">
               <ChevronLeft size={15} /> Til oversigten
             </Link>
@@ -179,6 +193,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
         </div>
       </div>
       {openItemId && <ItemViewer caseId={caseId} itemId={openItemId} onClose={closeItem} />}
+      {hintOpen && <HintDialog caseId={caseId} onClose={() => setHintOpen(false)} />}
       {notebookOpen && <Notebook caseId={caseId} onClose={() => setNotebookOpen(false)} onOpenItem={(id) => { setNotebookOpen(false); setOpenItemId(id); }} />}
     </CaseUIContext.Provider>
   );

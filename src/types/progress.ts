@@ -28,7 +28,7 @@ export interface BoardState {
 
 export interface ActivityEntry {
   at: string; // ISO timestamp
-  type: "start" | "evidence" | "document" | "interrogation" | "unlock" | "board" | "report" | "note" | "map";
+  type: "start" | "evidence" | "document" | "interrogation" | "unlock" | "board" | "report" | "note" | "map" | "hint";
   text: string;
 }
 
@@ -49,6 +49,8 @@ export interface ScoreBreakdown {
   decisive: { correct: boolean; points: number; max: number };
   evidence: { matched: string[]; points: number; max: number };
   thoroughness: { percent: number; points: number; max: number };
+  /** Concrete hints revealed before submitting, and the points they cost. */
+  hints?: { used: number; points: number };
   total: number;
   solved: boolean;
   rank: string;
@@ -70,6 +72,8 @@ export interface CaseProgress {
   notes: Record<string, string>;
   notebook: string;
   askedQuestions: string[];
+  /** Revealed hints as "<hintId>:<level>" (1 = nudge, 2 = concrete). Personal, never shared with the team. */
+  hints?: string[];
   board: BoardState;
   report?: SubmittedReport;
   score?: ScoreBreakdown;

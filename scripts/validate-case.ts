@@ -45,6 +45,14 @@ for (const c of CASES) {
   c.interrogations.forEach((i) => i.questions.forEach((q) => checkCond(q.id, q)));
   c.timeline.forEach((t) => checkCond(t.id, t));
   c.suspects.forEach((s) => [...s.findings, ...s.contradictions].forEach((f, n) => checkCond(`${s.id} fact ${n}`, f)));
+  const hintIds = new Set<string>();
+  c.hints.forEach((h) => {
+    if (hintIds.has(h.id)) fail(`duplicate hint id ${h.id}`);
+    hintIds.add(h.id);
+    if (h.when) checkCond(`${h.id} when`, h.when);
+    if (h.done) checkCond(`${h.id} done`, h.done);
+  });
+  if (c.hints.length && c.hints[c.hints.length - 1].done) fail("last hint must have no done condition (it is the fallback)");
 
   // Greedy player simulation
   const flags = new Set<string>();
@@ -60,6 +68,7 @@ for (const c of CASES) {
   }
   c.items.forEach((i) => flags.has(`viewed:${i.id}`) || fail(`item unreachable: ${i.id}`));
   qIds.forEach((q) => flags.has(`asked:${q}`) || fail(`question unreachable: ${q}`));
+  c.hints.forEach((h) => h.done && !isMet(h.done, flags) && fail(`hint can never be solved: ${h.id}`));
   c.timeline.forEach((t) => {
     const vis = t.requires || t.requiresAny ? isMet(t, flags) : t.sources.some((s) => flags.has(`viewed:${s}`));
     if (!vis) fail(`timeline event never visible: ${t.id}`);

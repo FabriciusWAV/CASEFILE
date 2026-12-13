@@ -1,10 +1,12 @@
 import type { CaseData, CaseSolution } from "@/types/case";
 import type { CaseProgress, ScoreBreakdown, SubmittedReport } from "@/types/progress";
 import { investigationProgress } from "./progression";
+import { hintPenalty } from "./hints";
 
 /**
  * Score weights (total 100):
  *  culprit 35 · motive 15 · method 15 · decisive evidence 10 · supporting evidence 15 · thoroughness 10
+ * Concrete hints then cost 2 points each (at most 10); the total never goes below 0.
  */
 export function scoreReport(
   data: CaseData,
@@ -29,7 +31,8 @@ export function scoreReport(
   const methodPts = methodOk ? 15 : 0;
   const decisivePts = decisiveOk ? 10 : 0;
 
-  const total = culpritPts + motivePts + methodPts + decisivePts + evidencePoints + thoroughPoints;
+  const hints = hintPenalty(progress);
+  const total = Math.max(0, culpritPts + motivePts + methodPts + decisivePts + evidencePoints + thoroughPoints - hints.points);
   const solved = culpritOk;
 
   let rank: string;
@@ -49,6 +52,7 @@ export function scoreReport(
     decisive: { correct: decisiveOk, points: decisivePts, max: 10 },
     evidence: { matched, points: evidencePoints, max: 15 },
     thoroughness: { percent: thorough, points: thoroughPoints, max: 10 },
+    hints,
     total,
     solved,
     rank,

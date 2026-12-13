@@ -291,6 +291,20 @@ export interface CrimeScene {
   zones: { id: string; name: string; description: string; items: string[]; markers?: string[] }[];
 }
 
+/** A step-by-step hint that follows the intended path through the case. */
+export interface CaseHint {
+  id: string;
+  title: string;
+  /** Shown only once this is met (omit for always). */
+  when?: Condition;
+  /** Counts as solved once this is met; the next hint then takes over. Omit for the final hint. */
+  done?: Condition;
+  /** Level 1: a free nudge in the right direction. */
+  nudge: string;
+  /** Level 2: concrete instructions. Costs points. */
+  concrete: string;
+}
+
 export interface CaseData {
   meta: CaseMeta;
   overview: CaseOverview;
@@ -303,6 +317,8 @@ export interface CaseData {
   report: ReportForm;
   /** Real-world geography of the case (fictional locations on real coordinates). */
   geo: CaseGeo;
+  /** Ordered hints; the first unsolved one is offered to the player. */
+  hints: CaseHint[];
   /** Loaded lazily, only after a report has been submitted. */
   loadSolution: () => Promise<CaseSolution>;
 }
