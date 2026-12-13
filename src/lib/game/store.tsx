@@ -161,11 +161,29 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  const latest = useRef(save);
+  latest.current = save;
+
   useEffect(() => {
     if (!ready) return;
     if (saveTimer.current) clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => void repository.save(save), 250);
   }, [save, ready]);
+
+  // Never lose the last actions when the tab is closed, reloaded or hidden.
+  useEffect(() => {
+    if (!ready) return;
+    const flush = () => void repository.save(latest.current);
+    const onVisibility = () => document.visibilityState === "hidden" && flush();
+    window.addEventListener("pagehide", flush);
+    window.addEventListener("beforeunload", flush);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("pagehide", flush);
+      window.removeEventListener("beforeunload", flush);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [ready]);
 
   const resetAll = useCallback(() => {
     void repository.clear();

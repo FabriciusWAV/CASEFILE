@@ -367,11 +367,11 @@ function Debrief() {
 
           <Panel>
             <PanelHeader title="Rekonstruktion – fredag 6. november" />
-            <ol className="relative space-y-3 p-5 pl-28">
-              <span className="absolute top-6 bottom-6 left-[100px] w-px bg-ink-700" />
+            <ol className="relative space-y-3 p-5 pl-36">
+              <span className="absolute top-6 bottom-6 left-[132px] w-px bg-ink-700" />
               {sol.reconstruction.map((e) => (
                 <li key={e.time} className="relative text-sm text-ink-200">
-                  <span className="absolute top-0 -left-[92px] w-20 text-right font-mono text-[12px] text-signal-300">{e.time}</span>
+                  <span className="absolute top-0 -left-[124px] w-28 text-right font-mono text-[12px] whitespace-nowrap text-signal-300">{e.time}</span>
                   <span className="absolute top-1.5 -left-[11px] h-2 w-2 rounded-full bg-signal-500" />
                   {e.text}
                 </li>
@@ -440,7 +440,7 @@ function Debrief() {
                 {s.overlooked.map((id) => (
                   <li key={id} className="flex items-center gap-2 rounded px-2 py-1.5 text-[13px] text-ink-300">
                     <CircleSlash size={13} className="text-ink-500" />
-                    <span className="font-mono text-[11px] text-signal-400">{item(id).code}</span>
+                    <span className="shrink-0 font-mono text-[11px] whitespace-nowrap text-signal-400">{item(id).code}</span>
                     {item(id).title}
                     {!progress.discovered.includes(id) && <span className="ml-auto text-[10px] text-ink-500">aldrig fremskaffet</span>}
                   </li>

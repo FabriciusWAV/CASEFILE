@@ -6,7 +6,6 @@ import { cx } from "@/components/ui/primitives";
 
 /** Renders the "original" of a case item: paper documents, photos, phones, receipts, charts. */
 export function DocumentRenderer({ item }: { item: CaseItem }) {
-  const onlyMedia = item.content.every((b) => b.type === "image" || b.type === "sms" || b.type === "chart");
   return (
     <div className="space-y-5">
       {groupBlocks(item.content).map((group, gi) =>
@@ -35,7 +34,6 @@ export function DocumentRenderer({ item }: { item: CaseItem }) {
           </div>
         ),
       )}
-      {onlyMedia && null}
     </div>
   );
 }

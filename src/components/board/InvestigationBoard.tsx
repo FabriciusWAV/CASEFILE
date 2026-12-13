@@ -121,9 +121,10 @@ export function InvestigationBoard({ data, board: saved, discovered, onChange, o
 
   const onNodePointerDown = (e: React.PointerEvent, n: BoardNode) => {
     if (e.button !== 0) return;
+    // Never let a card interaction reach the canvas (which would capture the pointer and start panning).
+    e.stopPropagation();
     const target = e.target as HTMLElement;
     if (target.closest("textarea, input, button, [data-nodrag]")) return;
-    e.stopPropagation();
     if (linkFrom) {
       if (linkFrom !== n.id) addEdge(linkFrom, n.id);
       setLinkFrom(null);
@@ -160,8 +161,15 @@ export function InvestigationBoard({ data, board: saved, discovered, onChange, o
     const el = viewportRef.current!;
     const rect = el.getBoundingClientRect();
     const w = toWorld(rect.left + rect.width / 2, rect.top + rect.height / 2);
-    const jitter = () => Math.round((Math.random() - 0.5) * 120);
-    return { x: Math.round(w.x - 90 + jitter()), y: Math.round(w.y - 80 + jitter()) };
+    // Find a free slot in a grid around the viewport centre so new cards don't pile up.
+    const slots: { x: number; y: number }[] = [];
+    for (let ring = 0; ring < 6; ring++)
+      for (let row = -ring; row <= ring; row++)
+        for (let col = -ring; col <= ring; col++)
+          if (Math.max(Math.abs(row), Math.abs(col)) === ring) slots.push({ x: w.x - 90 + col * 210, y: w.y - 110 + row * 270 });
+    const free = slots.find((sl) => !boardRef.current.nodes.some((n) => Math.abs(n.x - sl.x) < 180 && Math.abs(n.y - sl.y) < 220));
+    const pos = free ?? slots[0];
+    return { x: Math.round(pos.x), y: Math.round(pos.y) };
   };
 
   const addNode = (n: Omit<BoardNode, "id" | "x" | "y">, label: string) => {
