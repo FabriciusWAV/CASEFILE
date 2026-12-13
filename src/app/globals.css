@@ -92,12 +92,25 @@ body {
 .focus-ring:focus-visible { box-shadow: 0 0 0 2px var(--color-signal-500); }
 
 /* ---------------- Investigation map ---------------- */
-.cf-marker { background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); transition: transform 120ms ease, opacity 120ms ease; transform-origin: 50% 100%; }
-.cf-marker:hover { transform: scale(1.12); z-index: 5; }
-.cf-marker:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 50%; }
-.cf-marker.is-selected { transform: scale(1.3); z-index: 10; filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px rgba(255,255,255,0.95)) drop-shadow(0 3px 4px rgba(0,0,0,0.5)); }
-.cf-marker.is-dimmed { opacity: 0.35; }
-.cf-k-peer, .cf-k-claim { transform-origin: 50% 50%; }
+/* The marker root is positioned by MapLibre (inline transform) — never transform or transition it. */
+.cf-marker { background: none; border: 0; padding: 0; cursor: pointer; line-height: 0; }
+/* Stacking: crime scene above everything else when markers overlap at low zoom. */
+.cf-k-poi, .cf-k-result { z-index: 1; }
+.cf-k-witness, .cf-k-suspect { z-index: 2; }
+.cf-k-important, .cf-k-evidence { z-index: 3; }
+.cf-k-claim { z-index: 4; }
+.cf-k-crime-scene { z-index: 5; }
+.cf-k-peer { z-index: 6; }
+.cf-marker:hover, .cf-marker:focus-visible { z-index: 20; }
+.cf-marker.is-selected { z-index: 15; }
+.cf-marker:focus-visible { outline: none; }
+.cf-pin { display: block; transform-origin: 50% 100%; transition: transform 120ms ease, opacity 120ms ease; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.45)); }
+.cf-marker:hover .cf-pin { transform: scale(1.12); }
+.cf-marker:focus-visible .cf-pin { outline: 2px solid #fff; outline-offset: 2px; border-radius: 50%; }
+.cf-marker.is-selected .cf-pin { transform: scale(1.3); filter: drop-shadow(0 0 6px rgba(255,255,255,0.95)) drop-shadow(0 3px 4px rgba(0,0,0,0.5)); }
+.cf-marker.is-dimmed .cf-pin { opacity: 0.35; }
+.cf-pin svg { display: block; }
+.cf-k-peer .cf-pin, .cf-k-claim .cf-pin { transform-origin: 50% 50%; }
 .cf-peer { position: relative; width: 44px; height: 44px; pointer-events: none; }
 .cf-peer span { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--c); box-shadow: 0 0 0 2px rgba(255,255,255,0.7); animation: cf-pulse 1.8s ease-out infinite; }
 .cf-peer b { position: absolute; left: 50%; top: -18px; transform: translateX(-50%); white-space: nowrap; background: var(--c); color: #fff; font: 600 10px/1 Inter, system-ui; padding: 3px 5px; border-radius: 3px; }

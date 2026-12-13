@@ -129,6 +129,7 @@ export function MapView(props: Props) {
         return;
       }
       map.current = m;
+      (el.current as HTMLDivElement & { __map?: MlMap }).__map = m;
       m.touchZoomRotate.disableRotation();
       m.addControl(new ml.NavigationControl({ showCompass: false }), "bottom-right");
       m.addControl(new ml.ScaleControl({ unit: "metric" }), "bottom-left");
@@ -228,25 +229,32 @@ export function MapView(props: Props) {
       seen.add(mk.id);
       const html = pinHtml(mk);
       const existing = markers.current.get(mk.id);
-      const cls = `cf-marker cf-k-${mk.kind}${mk.selected ? " is-selected" : ""}${mk.dimmed ? " is-dimmed" : ""}`;
+      // Never replace className: MapLibre's own classes (position, anchor) live on this element.
+      const setState = (n: HTMLElement) => {
+        n.classList.toggle("is-selected", Boolean(mk.selected));
+        n.classList.toggle("is-dimmed", Boolean(mk.dimmed));
+      };
       if (existing) {
         if (existing.html !== html) {
-          existing.el.innerHTML = html;
+          existing.el.innerHTML = `<span class="cf-pin">${html}</span>`;
           existing.html = html;
         }
-        existing.el.className = cls;
+        setState(existing.el);
         existing.el.title = mk.title;
         existing.el.setAttribute("aria-label", mk.title);
         existing.m.setLngLat(mk.position);
+        existing.el.dataset.lngLat = mk.position.join(",");
         continue;
       }
       const node = document.createElement("button");
       node.type = "button";
-      node.className = cls;
+      node.classList.add("cf-marker", `cf-k-${mk.kind}`);
+      setState(node);
       node.title = mk.title;
       node.setAttribute("aria-label", mk.title);
       node.dataset.markerId = mk.id;
-      node.innerHTML = html;
+      node.dataset.lngLat = mk.position.join(",");
+      node.innerHTML = `<span class="cf-pin">${html}</span>`;
       node.addEventListener("click", (e) => {
         e.stopPropagation();
         latest.current.onMarkerClick(mk.id);
