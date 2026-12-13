@@ -101,7 +101,7 @@ Regler for nye billeder:
 - Ingen ligheder med virkelige, navngivne personer – kun opdigtede ansigter.
 - Virkelige steder kun som generiske kulisser uden rigtige skilte og logoer.
 - Billedet skal matche sagens spor (fx glasskår udenfor terrassedøren, våde skuldre på gallafotoet kl. 23:21).
-- Gem som webp (portrætter 640 px brede, scener 1344 px) i `public/media/portraits/<id>.webp` eller `public/media/scenes/<id>.webp`, og tilføj id'et i manifestet.
+- Gem som webp (portrætter 640 px, scener 1344 px, kortsteder 1024 px brede) i `public/media/portraits/<id>.webp`, `public/media/scenes/<id>.webp` eller `public/media/locations/<loc-id>.webp`, og tilføj id'et i manifestet.
 
 ## Ny sag
 

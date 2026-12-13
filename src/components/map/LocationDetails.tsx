@@ -14,6 +14,7 @@ import { useRoom } from "@/lib/collab/RoomProvider";
 import { visibleTimeline } from "@/lib/game/progression";
 import { formatEventTime } from "@/lib/format";
 import { Scene } from "@/components/visuals/Scene";
+import { locationPhoto } from "@/lib/media";
 import { Portrait } from "@/components/visuals/Portrait";
 import { Badge, Button, cx } from "@/components/ui/primitives";
 import { MARKER_COLORS } from "./markerStyle";
@@ -93,6 +94,7 @@ function useNearestStreet(p: LngLat) {
 export function CaseLocationDetails({ loc, data, flags, discovered, a }: { loc: CaseLocation; data: CaseData; flags: ReadonlySet<string>; discovered: string[]; a: DetailActions }) {
   const room = useRoom();
   const street = useNearestStreet(loc.position);
+  const photo = locationPhoto(loc.id);
   const items = loc.items.filter((id) => discovered.includes(id)).map((id) => data.items.find((i) => i.id === id)!);
   const events = visibleTimeline(data, flags).filter((e) => loc.events.includes(e.id));
   const suspects = data.suspects.filter((s) => loc.suspects.includes(s.id));
@@ -115,10 +117,17 @@ export function CaseLocationDetails({ loc, data, flags, discovered, a }: { loc: 
           </>
         }
       />
-      {loc.illustration && (
+      {(photo || loc.illustration) && (
         <div className="border-b border-ink-800 p-4">
-          <Scene id={loc.illustration} className="aspect-[16/9] w-full rounded-[3px]" />
-          <p className="mt-1.5 text-[11px] text-ink-500">Illustration fra sagsmaterialet – ikke et foto af det virkelige sted.</p>
+          {photo ? (
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[3px] bg-ink-900">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp */}
+              <img src={photo} alt={loc.name} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" data-testid="location-photo" />
+            </div>
+          ) : (
+            loc.illustration && <Scene id={loc.illustration} className="aspect-[16/9] w-full rounded-[3px]" />
+          )}
+          <p className="mt-1.5 text-[11px] text-ink-500">Illustration til sagen – ikke et foto af det virkelige sted.</p>
         </div>
       )}
       <Section title="Adresse" icon={<Building2 size={12} />}>

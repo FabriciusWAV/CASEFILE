@@ -19,5 +19,22 @@
     "anpr-south",
     "gala-2148",
     "gala-2321"
+  ],
+  "locations": [
+    "loc-anpr-obg",
+    "loc-anpr-stv",
+    "loc-bodega",
+    "loc-car",
+    "loc-frederik",
+    "loc-hotel",
+    "loc-hq",
+    "loc-jonas-home",
+    "loc-mast-k",
+    "loc-mast-val",
+    "loc-mikkel-home",
+    "loc-neighbour",
+    "loc-shell",
+    "loc-sofie-home",
+    "loc-villa"
   ]
 }
