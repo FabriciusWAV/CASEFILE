@@ -47,7 +47,7 @@ export interface CaseLocation extends Condition {
   realArea: string;
   position: LngLat;
   /** How the marker relates to the real map. */
-  accuracy: "omtrentlig" | "offentligt sted";
+  accuracy: "omtrentlig" | "offentligt sted" | "kulisse";
   description: string;
   illustration?: SceneId;
   suspects: string[];

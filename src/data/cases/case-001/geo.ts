@@ -4,9 +4,11 @@ import type { CaseGeo } from "@/types/geo";
  * CASE 001 — geography.
  *
  * Test area: Storkøbenhavn, Valby → Klampenborg (Danmark).
- * All case locations below are FICTIONAL. Markers sit on real coordinates so
- * that distances and routes are realistic, but positions are approximate and
- * never identify a real building, resident or business.
+ * Case names, people and events are FICTIONAL. Markers sit on real coordinates
+ * so that distances and routes are realistic: the fictional hotel and bar stand
+ * where a real hotel or bar stands, ANPR cameras sit at real junctions, and
+ * homes are placed in real residential streets under fictional addresses.
+ * Real venues are a backdrop only and have no link to the events depicted.
  */
 export const geo: CaseGeo = {
   area: {
@@ -79,7 +81,7 @@ export const geo: CaseGeo = {
       name: "ANPR-kamera STV-07",
       caseAddress: "Strandvejen v/ Tuborg Havnevej",
       realArea: "Kryds: Strandvejen / Tuborg Havnevej, Hellerup",
-      position: [12.5781, 55.7262],
+      position: [12.5765, 55.7261],
       accuracy: "offentligt sted",
       description: "Fiktivt nummerpladekamera i krydset. Registrerer kørsel i begge retninger på Strandvejen.",
       illustration: "anpr-north",
@@ -95,7 +97,7 @@ export const geo: CaseGeo = {
       name: "ANPR-kamera ØBG-02",
       caseAddress: "Østerbrogade v/ Trianglen",
       realArea: "Trianglen, Østerbro",
-      position: [12.5775, 55.6996],
+      position: [12.5775, 55.6995],
       accuracy: "offentligt sted",
       description: "Fiktivt nummerpladekamera ved Trianglen på hovedruten mellem Indre By og Hellerup.",
       illustration: "anpr-south",
@@ -108,13 +110,13 @@ export const geo: CaseGeo = {
     {
       id: "loc-hotel",
       kind: "important",
-      name: "Hotel Kongensgaard (fiktivt) – efterårsgallaen",
+      name: "Hotel Kongensgaard – efterårsgallaen",
       caseAddress: "Hotel Kongensgaard ved Kongens Nytorv, 1050 København K",
-      realArea: "Kongens Nytorv, Indre By",
-      position: [12.5853, 55.6796],
-      accuracy: "omtrentlig",
+      realArea: "Kongens Nytorv, Indre By – placeret ved et virkeligt hotel",
+      position: [12.58428, 55.68055],
+      accuracy: "kulisse",
       description:
-        "Fiktivt hotel, hvor Havnens Børnefond holdt efterårsgalla fredag aften. Camilla Vedel var vært, og Jonas Brandt var gæst. Valet-parkering via hotellets indgang.",
+        "Hotellet, hvor Havnens Børnefond holdt efterårsgalla fredag aften. Camilla Vedel var vært, og Jonas Brandt var gæst. Valet-parkering via hotellets indgang.",
       illustration: "gala-2148",
       suspects: ["camilla", "jonas"],
       items: ["d-gala", "e-gala-2148", "e-gala-2321", "e-valet", "e-keycard"],
@@ -139,12 +141,12 @@ export const geo: CaseGeo = {
     {
       id: "loc-bodega",
       kind: "suspect",
-      name: "Bodega Ravnen (fiktiv)",
-      caseAddress: "Ravnehusgade 16, 2200 København N",
-      realArea: "Nørrebro",
-      position: [12.5505, 55.6925],
-      accuracy: "omtrentlig",
-      description: "Fiktivt værtshus på Nørrebro, hvor Mikkel Vedel siger, at han tilbragte aftenen.",
+      name: "Bodega Ravnen",
+      caseAddress: "Nørrebrogade ved Runddelen, 2200 København N",
+      realArea: "Nørrebrogade, Nørrebro – placeret ved et virkeligt værtshus",
+      position: [12.54829, 55.69426],
+      accuracy: "kulisse",
+      description: "Værtshuset på Nørrebrogade, hvor Mikkel Vedel siger, at han tilbragte aftenen.",
       suspects: ["mikkel"],
       items: ["e-taxi"],
       events: ["t21", "t38"],
@@ -220,7 +222,7 @@ export const geo: CaseGeo = {
     {
       id: "loc-hq",
       kind: "important",
-      name: "Vedel Maritime A/S – hovedkontor (fiktivt)",
+      name: "Vedel Maritime A/S – hovedkontor",
       caseAddress: "Vedel Maritime A/S, Nordhavn, 2150 København",
       realArea: "Nordhavn",
       position: [12.5965, 55.7105],
@@ -234,7 +236,7 @@ export const geo: CaseGeo = {
     {
       id: "loc-shell",
       kind: "suspect",
-      name: "Nordhavn Freight Consulting ApS (fiktivt)",
+      name: "Nordhavn Freight Consulting ApS",
       caseAddress: "Fragtkajen 9, 4. sal (kontorhotel), 2150 Nordhavn",
       realArea: "Nordhavn",
       position: [12.6005, 55.713],

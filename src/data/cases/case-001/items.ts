@@ -513,7 +513,7 @@ export const items: CaseItem[] = [
         sub: ["Vogn 2217 — Kvittering", "Bestilt via app 06.11.2026 21:38"],
         lines: [
           ["Afhentning", "21:41  Kystlunden 4, Hellerup"],
-          ["Aflevering", "22:03  Ravnehusgade 16, Kbh. N"],
+          ["Aflevering", "22:03  Nørrebrogade, Kbh. N"],
           ["Distance", "11,8 km"],
           ["Kunde", "Mikkel Vedel"],
         ],
@@ -526,9 +526,9 @@ export const items: CaseItem[] = [
         columns: ["Tid", "Sted", "Beløb"],
         rows: [
           ["22:03", "Øresund Taxa", "312,00 kr."],
-          ["22:14", "Bodega Ravnen, Ravnehusgade 16", "148,00 kr."],
-          ["23:31", "Bodega Ravnen, Ravnehusgade 16", "236,00 kr."],
-          ["01:48", "Bodega Ravnen, Ravnehusgade 16", "95,00 kr."],
+          ["22:14", "Bodega Ravnen, Nørrebrogade", "148,00 kr."],
+          ["23:31", "Bodega Ravnen, Nørrebrogade", "236,00 kr."],
+          ["01:48", "Bodega Ravnen, Nørrebrogade", "95,00 kr."],
         ],
       },
     ],

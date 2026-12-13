@@ -110,7 +110,7 @@ export function CaseLocationDetails({ loc, data, flags, discovered, a }: { loc: 
         onBack={a.onBack}
         badge={
           <>
-            <Badge tone="red">Fiktivt sagssted</Badge>
+            <Badge tone="red">Sagssted</Badge>
             <Badge tone="outline">{MARKER_COLORS[loc.kind].label}</Badge>
           </>
         }
@@ -124,7 +124,7 @@ export function CaseLocationDetails({ loc, data, flags, discovered, a }: { loc: 
       <Section title="Adresse" icon={<Building2 size={12} />}>
         <dl className="space-y-1.5 text-[13px]">
           <div>
-            <dt className="text-[11px] text-ink-500">Sagsadresse (fiktiv)</dt>
+            <dt className="text-[11px] text-ink-500">Sagsadresse</dt>
             <dd className="text-ink-100">{loc.caseAddress}</dd>
           </div>
           <div>
@@ -140,7 +140,9 @@ export function CaseLocationDetails({ loc, data, flags, discovered, a }: { loc: 
           <Info size={13} className="mt-px shrink-0" />
           {loc.accuracy === "offentligt sted"
             ? "Markøren står på et offentligt sted (vej/kryds). Kameraer, master og registreringer i sagen er fiktive."
-            : "Placeringen er omtrentlig og viser kun området. Markøren udpeger ikke en virkelig bygning, beboer eller virksomhed."}
+            : loc.accuracy === "kulisse"
+              ? "Fiktiv sag. Stedet står, hvor der virkelig ligger et sted af samme slags, men navnet er opdigtet. Det virkelige sted bruges kun som kulisse og har ingen forbindelse til de skildrede hændelser."
+              : "Fiktiv adresse i et virkeligt boligområde. Markøren udpeger ikke en virkelig bygning, beboer eller virksomhed."}
         </p>
       </Section>
       <Section title="I sagen" icon={<FileText size={12} />}>

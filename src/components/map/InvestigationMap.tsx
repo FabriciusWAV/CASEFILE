@@ -113,7 +113,7 @@ export function InvestigationMap() {
     const withObs = new Set(alibiMode ? shownObs.map((o) => o.locationId) : []);
     for (const l of locations) {
       if (!filters.has(l.kind) || withObs.has(l.id)) continue;
-      out.push({ id: `case:${l.id}`, position: l.position, kind: l.kind, title: `${l.name} (fiktivt sagssted)`, selected: selKey === `case:${l.id}`, dimmed: alibiMode && !involved.has(l.id) });
+      out.push({ id: `case:${l.id}`, position: l.position, kind: l.kind, title: l.name, selected: selKey === `case:${l.id}`, dimmed: alibiMode && !involved.has(l.id) });
     }
     for (const r of markersRec) {
       if (!filters.has(r.data.kind)) continue;
@@ -347,7 +347,7 @@ export function InvestigationMap() {
             )}
           </div>
           <p className="mt-1.5 text-[11px] leading-snug text-ink-400">
-            Kortet viser virkelige steder fra OpenStreetMap. Sagens personer, adresser og virksomheder er fiktive – virkelige steder har ingen forbindelse til sagen.
+            Fiktiv sag. Virkelige steder bruges som kulisse og har ingen forbindelse til de skildrede hændelser. Personer, private adresser og virksomheder i sagen er opdigtede.
           </p>
         </div>
         <div role="tablist" aria-label="Kortværktøjer" className="grid grid-cols-4 border-b border-ink-700">
@@ -494,7 +494,7 @@ function MapBtn({ label, active, children, ...rest }: React.ComponentProps<"butt
 function PlacesTab({ locations: locs, markers, onSelect }: { locations: CaseLocation[]; markers: { id: string; data: MarkerData; authorName: string }[]; onSelect: (s: Sel) => void }) {
   return (
     <div className="p-3">
-      <h2 className="px-1 pb-1.5 text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Sagens steder (fiktive)</h2>
+      <h2 className="px-1 pb-1.5 text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Sagens steder</h2>
       <ul className="space-y-0.5">
         {MARKER_ORDER.flatMap((k) => locs.filter((l) => l.kind === k)).map((l) => (
           <li key={l.id}>

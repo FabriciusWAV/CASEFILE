@@ -86,7 +86,7 @@ export const suspects: Suspect[] = [
         sources: ["e-neighbour", "e-sms-mikkel"],
       },
       {
-        text: "Taxa hentede ham på Kystlunden 4 kl. 21:41 og satte ham af på Ravnehusgade kl. 22:03. Kortbetalinger på Bodega Ravnen 22:14, 23:31 og 01:48.",
+        text: "Taxa hentede ham på Kystlunden 4 kl. 21:41 og satte ham af på Nørrebrogade kl. 22:03. Kortbetalinger på Bodega Ravnen 22:14, 23:31 og 01:48.",
         requiresAny: ["viewed:e-taxi"],
         sources: ["e-taxi"],
       },
