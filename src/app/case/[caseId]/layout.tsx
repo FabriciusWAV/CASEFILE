@@ -1,9 +1,10 @@
-"use client";
+import { CASES } from "@/data/cases";
+import { CaseLayoutClient } from "@/components/case/CaseLayoutClient";
 
-import { useParams } from "next/navigation";
-import { CaseShell } from "@/components/case/CaseShell";
+export function generateStaticParams() {
+  return CASES.map((c) => ({ caseId: c.meta.id }));
+}
 
 export default function CaseLayout({ children }: { children: React.ReactNode }) {
-  const { caseId } = useParams<{ caseId: string }>();
-  return <CaseShell caseId={caseId}>{children}</CaseShell>;
+  return <CaseLayoutClient>{children}</CaseLayoutClient>;
 }

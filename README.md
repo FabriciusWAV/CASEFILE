@@ -12,6 +12,12 @@ npm run dev        # http://localhost:3000
 
 Produktion: `npm run build && npm start`.
 
+### GitHub Pages
+
+Workflowet `.github/workflows/pages.yml` bygger en statisk udgave (`GITHUB_PAGES=true`, output i `out/`)
+og udgiver den ved hvert push. Kræver én gang: *Settings → Pages → Source: GitHub Actions*.
+Lokalt: `GITHUB_PAGES=true NEXT_BASE_PATH=/CASEFILE npm run build`.
+
 Øvrige scripts:
 
 | Script | Formål |
