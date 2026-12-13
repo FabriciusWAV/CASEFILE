@@ -9,6 +9,7 @@ const basePath = process.env.NEXT_BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  env: { NEXT_PUBLIC_BASE_PATH: pages ? basePath : "" },
   ...(pages ? { output: "export", trailingSlash: true, basePath, images: { unoptimized: true } } : {}),
 };
 

@@ -30,6 +30,10 @@ jobs:
           GITHUB_PAGES: "true"
           NEXT_BASE_PATH: /${{ github.event.repository.name }}
           NEXT_TELEMETRY_DISABLED: "1"
+          # Public browser config (Supabase project "CASEFILE"); override with repo variables if needed.
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL || 'https://nrwozvnxntbhilycqmkt.supabase.co' }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_OyVD8qdOXpW-KmGa3v9r-A_XPeFf5NW' }}
+          NEXT_PUBLIC_MAPTILER_KEY: ${{ vars.NEXT_PUBLIC_MAPTILER_KEY }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

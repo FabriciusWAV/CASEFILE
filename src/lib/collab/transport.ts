@@ -1,6 +1,6 @@
 /**
  * Realtime transports for shared rooms.
- *  - SupabaseTransport: Postgres table `room_records` + Realtime (postgres_changes + presence).
+ *  - SupabaseTransport: `room_records` via RPC + Realtime Broadcast/Presence.
  *  - LocalTransport:    BroadcastChannel + localStorage. Works with no backend, syncs
  *                       between tabs/windows of the same browser (solo play and offline).
  */
@@ -136,27 +136,29 @@ const fromRow = (r: Row): SharedRecord => ({
 
 export class SupabaseTransport implements RoomTransport {
   readonly kind = "supabase" as const;
-  // Typed loosely so the supabase client stays a lazily loaded chunk.
   private client: import("@supabase/supabase-js").SupabaseClient | null = null;
   private channel: import("@supabase/supabase-js").RealtimeChannel | null = null;
 
+  /**
+   * Records are read and written through security-definer RPCs (the table itself is
+   * closed to API roles), and changes are fanned out on a Realtime Broadcast channel
+   * named after the secret room code. Presence on the same channel lists investigators.
+   */
   async connect(room: string, me: Peer, h: TransportHandlers) {
     h.onStatus("connecting");
     const { createClient } = await import("@supabase/supabase-js");
     this.client = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
-      auth: { persistSession: false },
+      auth: { persistSession: false, autoRefreshToken: false },
       realtime: { params: { eventsPerSecond: 20 } },
     });
-    const { data, error } = await this.client.from("room_records").select("*").eq("room", room);
+    const { data, error } = await this.client.rpc("get_room_records", { p_room: room });
     if (error) {
       h.onStatus("error", error.message);
       throw new Error(error.message);
     }
     this.channel = this.client
-      .channel(`room:${room}`, { config: { presence: { key: me.id } } })
-      .on("postgres_changes", { event: "*", schema: "public", table: "room_records", filter: `room=eq.${room}` }, (payload) => {
-        if (payload.new && "id" in payload.new) h.onRecord(fromRow(payload.new as Row));
-      })
+      .channel(`casefile:${room}`, { config: { broadcast: { self: false }, presence: { key: me.id } } })
+      .on("broadcast", { event: "rec" }, ({ payload }) => h.onRecord(payload as SharedRecord))
       .on("presence", { event: "sync" }, () => {
         const state = this.channel!.presenceState<Peer>();
         const peers = Object.values(state)
@@ -188,6 +190,7 @@ export class SupabaseTransport implements RoomTransport {
       p_deleted: Boolean(r.deleted),
     });
     if (error) throw new Error(error.message);
+    void this.channel?.send({ type: "broadcast", event: "rec", payload: r });
   }
 
   updatePresence(me: Peer) {

@@ -2,9 +2,12 @@
 
 export interface BoardNode {
   id: string;
-  type: "item" | "suspect" | "victim" | "note" | "theory";
-  /** Item id or suspect id for linked node types. */
+  type: "item" | "suspect" | "victim" | "note" | "theory" | "location" | "event" | "period";
+  /** Item, suspect, case-location, marker or timeline-event id for linked node types. */
   refId?: string;
+  /** Location nodes: where the place comes from, and a snapshot for display. */
+  origin?: "case" | "osm" | "pin";
+  subtitle?: string;
   x: number;
   y: number;
   text?: string;
@@ -25,7 +28,7 @@ export interface BoardState {
 
 export interface ActivityEntry {
   at: string; // ISO timestamp
-  type: "start" | "evidence" | "document" | "interrogation" | "unlock" | "board" | "report" | "note";
+  type: "start" | "evidence" | "document" | "interrogation" | "unlock" | "board" | "report" | "note" | "map";
   text: string;
 }
 

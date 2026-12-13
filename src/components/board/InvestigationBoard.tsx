@@ -2,15 +2,27 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  Cable, FileText, Lightbulb, Link2, Maximize2, Minus, Plus, StickyNote, Trash2, Users, X, ZoomIn,
+  Cable, CalendarClock, FileText, Hourglass, Lightbulb, Link2, MapPin, Maximize2, Minus, Plus, StickyNote, Trash2, Users, X, ZoomIn,
 } from "lucide-react";
+import { MARKER_COLORS } from "@/components/map/markerStyle";
+import { isMet } from "@/lib/game/conditions";
+import { visibleTimeline } from "@/lib/game/progression";
+import { formatEventTime } from "@/lib/format";
 import type { BoardEdge, BoardNode, BoardState } from "@/types/progress";
 import type { CaseData } from "@/types/case";
 import { Scene } from "@/components/visuals/Scene";
 import { Portrait } from "@/components/visuals/Portrait";
 import { Button, cx } from "@/components/ui/primitives";
 
-const NODE_W: Record<BoardNode["type"], number> = { item: 176, suspect: 140, victim: 140, note: 190, theory: 240 };
+const NODE_W: Record<BoardNode["type"], number> = { item: 176, suspect: 140, victim: 140, note: 190, theory: 240, location: 184, event: 196, period: 200 };
+
+/** Places investigators added on the map (real places or free pins). */
+export interface BoardPlace {
+  id: string;
+  name: string;
+  subtitle?: string;
+  origin: "osm" | "pin";
+}
 const MIN_ZOOM = 0.3;
 const MAX_ZOOM = 2.2;
 
@@ -20,6 +32,8 @@ interface Props {
   data: CaseData;
   board: BoardState;
   discovered: string[];
+  flags: ReadonlySet<string>;
+  places: BoardPlace[];
   onChange: (b: BoardState, activity?: string) => void;
   onOpenItem: (id: string) => void;
 }
@@ -28,17 +42,24 @@ type Drag =
   | { kind: "pan"; sx: number; sy: number; vx: number; vy: number }
   | { kind: "node"; id: string; sx: number; sy: number; nx: number; ny: number; moved: boolean };
 
-export function InvestigationBoard({ data, board: saved, discovered, onChange, onOpenItem }: Props) {
+export function InvestigationBoard({ data, board: saved, discovered, flags, places, onChange, onOpenItem }: Props) {
   const [board, setBoard] = useState<BoardState>(saved);
   const [selected, setSelected] = useState<{ type: "node" | "edge"; id: string } | null>(null);
   const [linkFrom, setLinkFrom] = useState<string | null>(null);
   const [mouse, setMouse] = useState<{ x: number; y: number } | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
-  const [palette, setPalette] = useState<"items" | "people">("items");
+  const [palette, setPalette] = useState<"items" | "people" | "places">("items");
   const viewportRef = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
   const boardRef = useRef(board);
   boardRef.current = board;
+
+  // Adopt external changes (other investigators, other tabs) unless the user is mid-drag.
+  // The viewport always stays local.
+  useEffect(() => {
+    if (drag.current) return;
+    setBoard((b) => ({ ...saved, viewport: b.viewport }));
+  }, [saved]);
 
   const commit = useCallback(
     (next: BoardState, activity?: string) => {
@@ -176,7 +197,7 @@ export function InvestigationBoard({ data, board: saved, discovered, onChange, o
     const node: BoardNode = { id: uid(), ...center(), ...n };
     commit({ ...board, nodes: [...board.nodes, node] }, `Tavle: tilføjede ${label}`);
     setSelected({ type: "node", id: node.id });
-    if (n.type === "note" || n.type === "theory") setEditing(node.id);
+    if (n.type === "note" || n.type === "theory" || n.type === "period") setEditing(node.id);
   };
 
   const addEdge = (from: string, to: string) => {
@@ -231,20 +252,28 @@ export function InvestigationBoard({ data, board: saved, discovered, onChange, o
     <div className="flex h-[calc(100vh-11rem)] min-h-[560px] overflow-hidden rounded-md border border-ink-700">
       {/* Palette */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-ink-700 bg-ink-900 md:flex">
-        <div className="grid grid-cols-2 border-b border-ink-700">
-          {(["items", "people"] as const).map((p) => (
+        <div className="grid grid-cols-3 border-b border-ink-700">
+          {(["items", "people", "places"] as const).map((p) => (
             <button
               key={p}
               onClick={() => setPalette(p)}
               className={cx("flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium", palette === p ? "bg-ink-800 text-ink-50" : "text-ink-400 hover:text-ink-200")}
             >
-              {p === "items" ? <FileText size={13} /> : <Users size={13} />}
-              {p === "items" ? "Materiale" : "Personer"}
+              {p === "items" ? <FileText size={13} /> : p === "people" ? <Users size={13} /> : <MapPin size={13} />}
+              {p === "items" ? "Materiale" : p === "people" ? "Personer" : "Steder"}
             </button>
           ))}
         </div>
         <div className="flex-1 overflow-y-auto p-2">
-          {palette === "items"
+          {palette === "places" ? (
+            <PlacesPalette
+              data={data}
+              flags={flags}
+              places={places}
+              onBoard={onBoard}
+              onAdd={(n, label) => addNode(n, label)}
+            />
+          ) : palette === "items"
             ? availableItems.map((i) => {
                 const added = onBoard.has(`item:${i.id}`);
                 return (
@@ -278,12 +307,15 @@ export function InvestigationBoard({ data, board: saved, discovered, onChange, o
                 );
               })}
         </div>
-        <div className="space-y-1.5 border-t border-ink-700 p-2">
-          <Button className="w-full justify-start text-xs" onClick={() => addNode({ type: "note", text: "" }, "note")}>
-            <StickyNote size={14} className="text-amber-cf" /> Ny note
+        <div className="grid grid-cols-3 gap-1.5 border-t border-ink-700 p-2">
+          <Button className="flex-col gap-1 px-1 py-2 text-[11px]" onClick={() => addNode({ type: "note", text: "" }, "note")}>
+            <StickyNote size={14} className="text-amber-cf" /> Note
           </Button>
-          <Button className="w-full justify-start text-xs" onClick={() => addNode({ type: "theory", text: "" }, "teori")}>
-            <Lightbulb size={14} className="text-signal-400" /> Ny teori
+          <Button className="flex-col gap-1 px-1 py-2 text-[11px]" onClick={() => addNode({ type: "theory", text: "" }, "teori")}>
+            <Lightbulb size={14} className="text-signal-400" /> Teori
+          </Button>
+          <Button className="flex-col gap-1 px-1 py-2 text-[11px]" onClick={() => addNode({ type: "period", text: "" }, "tidsperiode")}>
+            <Hourglass size={14} className="text-sky-300" /> Tidsperiode
           </Button>
         </div>
       </aside>
@@ -496,6 +528,51 @@ function NodeCard({
         </button>
       </div>
     );
+  } else if (n.type === "location") {
+    const loc = n.origin === "case" ? data.geo.locations.find((l) => l.id === n.refId) : undefined;
+    const color = loc ? MARKER_COLORS[loc.kind].fill : n.origin === "osm" ? "#f4f4f5" : MARKER_COLORS.important.fill;
+    body = (
+      <div className="bg-[#f4f1ea] p-2.5 pt-5 text-paper-ink shadow-[0_8px_20px_rgba(0,0,0,0.55)]">
+        <div className="mb-1.5 flex items-center gap-1.5 text-[10px] font-bold tracking-[0.14em] uppercase text-paper-ink/60">
+          <span className="h-3 w-3 rounded-full border border-black/30" style={{ background: color }} />
+          {n.origin === "case" ? "Sagssted (fiktivt)" : n.origin === "osm" ? "Virkeligt sted · OSM" : "Kortnål"}
+        </div>
+        <div className="text-[12.5px] leading-tight font-semibold">{loc?.name ?? n.text}</div>
+        <div className="mt-0.5 text-[10.5px] leading-snug text-paper-ink/65">{loc?.caseAddress ?? n.subtitle}</div>
+      </div>
+    );
+  } else if (n.type === "event") {
+    const ev = data.timeline.find((t) => t.id === n.refId);
+    body = (
+      <div className="border-l-4 border-sky-600 bg-[#eef1f4] p-2.5 pt-5 text-paper-ink shadow-[0_8px_20px_rgba(0,0,0,0.55)]">
+        <div className="flex items-center gap-1 font-mono text-[10px] font-bold text-sky-800">
+          <CalendarClock size={11} /> {ev ? formatEventTime(ev.at) : ""}
+        </div>
+        <div className="mt-0.5 text-[12px] leading-tight font-semibold">{ev?.title ?? n.text}</div>
+        {ev && <div className="mt-1 text-[10px] text-paper-ink/60 uppercase">{ev.kind === "verified" ? "Dokumenteret" : "Forklaring"}</div>}
+      </div>
+    );
+  } else if (n.type === "period") {
+    body = (
+      <div className="min-h-[86px] border-t-4 border-sky-500 bg-[#dfe9f2] p-3 text-[#13202c] shadow-[0_8px_20px_rgba(0,0,0,0.55)]" onDoubleClick={onEdit}>
+        <div className="mb-1 flex items-center gap-1 text-[10px] font-bold tracking-[0.18em] text-sky-800 uppercase">
+          <Hourglass size={11} /> Tidsperiode
+        </div>
+        {editing ? (
+          <textarea
+            autoFocus
+            value={n.text ?? ""}
+            onChange={(e) => onText(e.target.value)}
+            onBlur={onDoneEdit}
+            rows={3}
+            className="w-full resize-none bg-transparent text-[13px] leading-snug outline-none"
+            placeholder="Fx 22:02–23:16 · bilen væk fra hotellet"
+          />
+        ) : (
+          <p className="text-[13px] leading-snug whitespace-pre-wrap">{n.text || <span className="opacity-50">Dobbeltklik for at skrive …</span>}</p>
+        )}
+      </div>
+    );
   } else if (suspect || n.type === "victim") {
     const p = suspect ?? data.victim;
     body = (
@@ -555,6 +632,58 @@ function NodeCard({
           <X size={12} />
         </button>
       </div>
+    </div>
+  );
+}
+
+function PlacesPalette({
+  data, flags, places, onBoard, onAdd,
+}: {
+  data: CaseData;
+  flags: ReadonlySet<string>;
+  places: BoardPlace[];
+  onBoard: Set<string>;
+  onAdd: (n: Omit<BoardNode, "id" | "x" | "y">, label: string) => void;
+}) {
+  const locations = data.geo.locations.filter((l) => isMet(l, flags));
+  const events = visibleTimeline(data, flags);
+  const row = "mb-1 flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs text-ink-200 hover:bg-ink-800 disabled:opacity-35";
+  return (
+    <div>
+      <div className="px-2 pt-1 pb-1 text-[10px] tracking-widest text-ink-500 uppercase">Sagssteder</div>
+      {locations.map((l) => {
+        const added = onBoard.has(`location:${l.id}`);
+        return (
+          <button key={l.id} disabled={added} className={row} onClick={() => onAdd({ type: "location", refId: l.id, origin: "case", text: l.name, subtitle: l.caseAddress }, l.name)}>
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: MARKER_COLORS[l.kind].fill }} />
+            <span className="flex-1 truncate">{l.name}</span>
+            {!added && <Plus size={13} className="text-ink-500" />}
+          </button>
+        );
+      })}
+      <div className="px-2 pt-3 pb-1 text-[10px] tracking-widest text-ink-500 uppercase">Fra kortet</div>
+      {places.length === 0 && <p className="px-2 pb-1 text-[11px] text-ink-500">Tilføj steder fra efterforskningskortet for at bruge dem her.</p>}
+      {places.map((p) => {
+        const added = onBoard.has(`location:${p.id}`);
+        return (
+          <button key={p.id} disabled={added} className={row} onClick={() => onAdd({ type: "location", refId: p.id, origin: p.origin, text: p.name, subtitle: p.subtitle }, p.name)}>
+            <MapPin size={12} className="shrink-0 text-ink-400" />
+            <span className="flex-1 truncate">{p.name}</span>
+            {!added && <Plus size={13} className="text-ink-500" />}
+          </button>
+        );
+      })}
+      <div className="px-2 pt-3 pb-1 text-[10px] tracking-widest text-ink-500 uppercase">Hændelser</div>
+      {events.map((e) => {
+        const added = onBoard.has(`event:${e.id}`);
+        return (
+          <button key={e.id} disabled={added} className={row} onClick={() => onAdd({ type: "event", refId: e.id, text: e.title }, e.title)}>
+            <span className="w-10 shrink-0 font-mono text-[10px] text-sky-300">{formatEventTime(e.at)}</span>
+            <span className="flex-1 truncate">{e.title}</span>
+            {!added && <Plus size={13} className="text-ink-500" />}
+          </button>
+        );
+      })}
     </div>
   );
 }

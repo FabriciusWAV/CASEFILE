@@ -20,7 +20,9 @@ type Action =
   | { type: "board"; caseId: string; board: BoardState; activity?: string }
   | { type: "submit"; caseId: string; report: SubmittedReport; score: ScoreBreakdown }
   | { type: "tick"; caseId: string; seconds: number }
-  | { type: "reset"; caseId: string };
+  | { type: "reset"; caseId: string }
+  | { type: "mergeFlags"; caseId: string; flags: string[]; from: string }
+  | { type: "activity"; caseId: string; entry: Omit<ActivityEntry, "at"> };
 
 const MAX_ACTIVITY = 150;
 
@@ -127,6 +129,16 @@ function reducer(state: GameSave, action: Action): GameSave {
       return updateCase(state, action.caseId, (p) =>
         p.status === "active" ? { ...p, playSeconds: p.playSeconds + action.seconds } : p,
       );
+    case "mergeFlags":
+      // Team play: discoveries shared by other investigators in the same room.
+      return updateCase(state, action.caseId, (p, data) => {
+        const fresh = action.flags.filter((f) => !p.flags.includes(f));
+        if (fresh.length === 0) return p;
+        const next = withActivity(p, [{ type: "unlock", text: `${action.from} delte ${fresh.length} nye fund med holdet` }]);
+        return applyFlags(data, next, fresh);
+      });
+    case "activity":
+      return updateCase(state, action.caseId, (p) => withActivity(p, [action.entry]));
     case "reset": {
       const cases = { ...state.cases };
       delete cases[action.caseId];
@@ -219,6 +231,8 @@ export function useCase(caseId: string) {
       submit: (report: SubmittedReport, score: ScoreBreakdown) => dispatch({ type: "submit", caseId, report, score }),
       tick: (seconds: number) => dispatch({ type: "tick", caseId, seconds }),
       reset: () => dispatch({ type: "reset", caseId }),
+      mergeFlags: (flags: string[], from: string) => dispatch({ type: "mergeFlags", caseId, flags, from }),
+      logActivity: (entry: Omit<ActivityEntry, "at">) => dispatch({ type: "activity", caseId, entry }),
     }),
     [dispatch, caseId],
   );

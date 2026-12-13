@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
   BookOpen, Clock, FileSearch, FileText, Fingerprint, FolderOpen, Gavel, LayoutGrid, Map, Menu,
-  MessagesSquare, NotebookPen, Route, Skull, Users, X, ChevronLeft,
+  MessagesSquare, NotebookPen, Route, Skull, Users, X, ChevronLeft, MapPinned,
 } from "lucide-react";
 import { useCase } from "@/lib/game/store";
 import { formatClock } from "@/lib/format";
@@ -14,6 +14,8 @@ import { Badge, cx } from "@/components/ui/primitives";
 import { CaseUIContext } from "./CaseContext";
 import { ItemViewer } from "./ItemViewer";
 import { Notebook } from "./Notebook";
+import { useRoom } from "@/lib/collab/RoomProvider";
+import { RoomBadge } from "@/components/collab/RoomPanel";
 
 export const SECTIONS = [
   { slug: "", label: "Sagsoverblik", icon: FolderOpen, n: 1 },
@@ -24,8 +26,9 @@ export const SECTIONS = [
   { slug: "documents", label: "Dokumenter", icon: FileText, n: 6 },
   { slug: "interrogations", label: "Afhøringer", icon: MessagesSquare, n: 7 },
   { slug: "timeline", label: "Tidslinje", icon: Route, n: 8 },
-  { slug: "board", label: "Efterforskningstavle", icon: LayoutGrid, n: 9 },
-  { slug: "report", label: "Slutrapport", icon: Gavel, n: 10 },
+  { slug: "map", label: "Efterforskningskort", icon: MapPinned, n: 9 },
+  { slug: "board", label: "Efterforskningstavle", icon: LayoutGrid, n: 10 },
+  { slug: "report", label: "Slutrapport", icon: Gavel, n: 11 },
 ] as const;
 
 export function CaseShell({ caseId, children }: { caseId: string; children: React.ReactNode }) {
@@ -50,6 +53,12 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
   }, [ready, progress.status, tick]);
 
   useEffect(() => setNavOpen(false), [pathname]);
+
+  const { setView } = useRoom();
+  useEffect(() => {
+    const slug = pathname.split(`/case/${caseId}`)[1]?.split("/").filter(Boolean)[0] ?? "overview";
+    setView(slug);
+  }, [pathname, caseId, setView]);
 
   const openItem = useCallback((id: string) => setOpenItemId(id), []);
   const closeItem = useCallback(() => setOpenItemId(null), []);
@@ -114,6 +123,9 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
             <div className="mt-0.5 text-sm font-semibold text-ink-50">{data.meta.title}</div>
             <div className="mt-1 font-mono text-[10px] text-ink-400">{data.overview.keyFacts[0][1]}</div>
           </div>
+          <div className="mx-4 mb-3">
+            <RoomBadge />
+          </div>
           <div className="flex-1 overflow-y-auto">{nav}</div>
           <div className="space-y-2 border-t border-ink-800 p-3">
             <button
@@ -155,7 +167,13 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
               {progress.status === "closed" ? <Badge tone="green">Afsluttet</Badge> : <Badge tone="red">Aktiv</Badge>}
             </div>
           </header>
-          <main key={pathname} className="mx-auto w-full max-w-[1400px] flex-1 animate-fade-in px-4 py-6 md:px-8 md:py-8">
+          <main
+            key={pathname}
+            className={cx(
+              "w-full flex-1 animate-fade-in",
+              pathname.replace(/\/$/, "").endsWith("/map") ? "min-h-0" : "mx-auto max-w-[1400px] px-4 py-6 md:px-8 md:py-8",
+            )}
+          >
             {children}
           </main>
         </div>

@@ -8,7 +8,7 @@
 import type { LngLat, MarkerKind } from "@/types/geo";
 import type { BoardEdge, BoardNode } from "@/types/progress";
 
-export type Collection = "marker" | "alibiTag" | "alibiNote" | "selection" | "boardNode" | "boardEdge" | "progress";
+export type Collection = "marker" | "locationNote" | "alibiTag" | "alibiNote" | "selection" | "boardNode" | "boardEdge" | "progress";
 
 export interface SharedRecord<T = unknown> {
   room: string;
@@ -63,6 +63,12 @@ export interface AlibiNoteData {
   suspectId: string;
   locationRef?: string; // case location id or marker id
   at?: string; // HH:MM
+  text: string;
+}
+
+/** Shared note on a fictional case location (one per investigator). */
+export interface LocationNoteData {
+  locationId: string;
   text: string;
 }
 

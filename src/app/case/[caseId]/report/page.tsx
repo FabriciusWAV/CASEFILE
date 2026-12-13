@@ -59,7 +59,7 @@ function ReportForm() {
   return (
     <>
       <PageHeader
-        eyebrow="10 · Slutrapport"
+        eyebrow="11 · Slutrapport"
         title="Indstilling til anklagemyndigheden"
         description="Når du indsender rapporten, lukkes sagen, og din opklaring sammenholdes med de faktiske omstændigheder. Rapporten kan ikke ændres efter indsendelse."
       />
@@ -276,7 +276,7 @@ function Debrief() {
 
   return (
     <>
-      <PageHeader eyebrow="10 · Slutrapport · Sagen er lukket" title={s.solved ? "Sagen er opklaret" : "Sagen er ikke opklaret"} description={sol.headline} />
+      <PageHeader eyebrow="11 · Slutrapport · Sagen er lukket" title={s.solved ? "Sagen er opklaret" : "Sagen er ikke opklaret"} description={sol.headline} />
 
       {/* Verdict */}
       <Panel className={cx("mb-6 overflow-hidden", s.solved ? "border-ok/40" : "border-signal-600/60")}>

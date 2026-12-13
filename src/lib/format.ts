@@ -26,3 +26,8 @@ export function relativeTime(iso: string): string {
   if (diff < 86400) return `${Math.floor(diff / 3600)} t siden`;
   return formatTimestamp(iso);
 }
+
+/** "2026-11-06T22:21" → "22:21" (case-local wall-clock time, no timezone conversion). */
+export function formatEventTime(at: string): string {
+  return at.slice(11, 16);
+}
