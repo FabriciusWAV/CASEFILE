@@ -63,7 +63,8 @@ const Marker = ({ x, y, n }: { x: number; y: number; n: string }) => (
   </g>
 );
 
-const SCENES: Record<SceneId, () => React.ReactNode> = {
+/** Drawn fallbacks. Scenes added after the photo pass (smartwatch, alarm panel …) only exist as photos. */
+const SCENES: Partial<Record<SceneId, () => React.ReactNode>> = {
   cover: () => (
     <>
       <defs>

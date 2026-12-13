@@ -343,7 +343,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "jonas.valet",
-        text: "Din bil blev udleveret fra valet kl. 22:02 og afleveret igen kl. 23:16. Hvor kørte du hen?",
+        text: "Du bad om din bil i valet kl. 22:02, og den blev afleveret igen kl. 23:18. Hvor kørte du hen?",
         category: "Konfrontation",
         requires: ["viewed:e-valet"],
         answer: [
@@ -364,7 +364,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "jonas.anpr",
-        text: "Din firmabil er registreret på Strandvejen mod nord kl. 22:21 og mod syd kl. 23:04 – to kilometer fra Henriks hus.",
+        text: "Din firmabil er registreret på Strandvejen mod nord kl. 22:21 og mod syd kl. 23:07 – få minutters kørsel fra Henriks hus.",
         category: "Konfrontation",
         requires: ["viewed:e-anpr"],
         answer: [

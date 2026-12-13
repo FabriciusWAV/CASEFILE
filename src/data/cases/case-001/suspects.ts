@@ -166,7 +166,7 @@ export const suspects: Suspect[] = [
         sources: ["e-email-tonight", "d-it"],
       },
       {
-        text: "Hans bil blev udleveret fra valet kl. 22:02 og afleveret igen kl. 23:16 – han forlod hotellet.",
+        text: "Hans bil blev bestilt i valet kl. 22:02 og afleveret igen kl. 23:18 – han forlod hotellet.",
         requiresAny: ["viewed:e-valet"],
         sources: ["e-valet"],
       },
@@ -181,7 +181,7 @@ export const suspects: Suspect[] = [
         sources: ["e-office"],
       },
       {
-        text: "ANPR registrerer hans firmabil på Strandvejen mod nord kl. 22:21 og mod syd kl. 23:04.",
+        text: "ANPR registrerer hans firmabil på Strandvejen mod nord kl. 22:21 og mod syd kl. 23:07.",
         requiresAny: ["viewed:e-anpr"],
         sources: ["e-anpr"],
       },

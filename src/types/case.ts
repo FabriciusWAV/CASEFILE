@@ -33,7 +33,11 @@ export type SceneId =
   | "anpr-north"
   | "anpr-south"
   | "gala-2148"
-  | "gala-2321";
+  | "gala-2321"
+  | "smartwatch"
+  | "alarmpanel"
+  | "valet"
+  | "printer";
 
 export type PortraitId = "henrik" | "camilla" | "mikkel" | "jonas" | "sofie";
 

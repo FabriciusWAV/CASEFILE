@@ -25,8 +25,8 @@ const solution: CaseSolution = {
   ],
   keyItemNotes: {
     "e-email-tonight": "Henrik inviterede Jonas til villaen kl. 22:30. Jonas åbnede mailen og slettede den – og løj om enhver kontakt fredag.",
-    "e-valet": "Jonas forlod hotellet i sin bil kl. 22:02 og kom tilbage kl. 23:16 – præcis det tidsrum, hvor Henrik døde.",
-    "e-anpr": "Firmabilen blev registreret på vej mod villaen kl. 22:21 og tilbage kl. 23:04.",
+    "e-valet": "Jonas forlod hotellet i sin bil kl. 22:02 og kom tilbage kl. 23:18 – præcis det tidsrum, hvor Henrik døde.",
+    "e-anpr": "Firmabilen blev registreret på vej mod villaen kl. 22:21 og tilbage kl. 23:07 – seks minutter efter, at alarmen blev tilkoblet, præcis hvad turen fra Kystlunden tager.",
     "e-phone-jonas": "Telefonen lå i garderoben ved Kongens Nytorv. Ingen opkald til Singapore – alibiet var konstrueret.",
     "e-alarmlog": "Alarmen blev tilkoblet kl. 23:01 med Sofies kode, mens Sofie talte i telefon i Valby.",
     "d-alarm": "Glasbrudsdetektoren var aktiv efter 23:01 og registrerede intet: ruden var knust, før alarmen blev tilkoblet. Indbruddet var iscenesat af den, der forlod huset.",
@@ -40,7 +40,7 @@ const solution: CaseSolution = {
   summary: [
     "Siden marts 2025 havde økonomidirektør Jonas Brandt godkendt 37 fiktive fakturaer fra Nordhavn Freight Consulting ApS – et tomt selskab ejet af hans svoger, Kasper Mørk. I alt blev 11,42 mio. kr. trukket ud af Vedel Maritime.",
     "Henrik Vedel opdagede svindlen i oktober. Fredag eftermiddag skrev han til Jonas og bad ham komme til villaen kl. 22:30, efter at han havde vist sig til gallaen. Han meldte selv afbud til gallaen for at være alene. Mandag ville han gå til advokat og politi.",
-    "Jonas brugte gallaen som alibi. Han lod sin telefon ligge i frakken i garderoben, hentede bilen i valet kl. 22:02 og kørte til Hellerup. Henrik lukkede ham ind ad hoveddøren og skænkede to glas whisky i arbejdsværelset. Kl. ca. 22:50 – da Henrik vendte sig mod reolen – slog Jonas ham to gange i baghovedet med bronzestatuetten.",
+    "Jonas brugte gallaen som alibi. Han lod sin telefon ligge i frakken i garderoben, bad om bilen i valet kl. 22:02 og kørte til Hellerup. Henrik lukkede ham ind ad hoveddøren og skænkede to glas whisky i arbejdsværelset. Kl. ca. 22:50 – da Henrik vendte sig mod reolen – slog Jonas ham to gange i baghovedet med bronzestatuetten.",
     "Derefter iscenesatte han et indbrud: Han tog de printede fakturaer og urene fra det åbne pengeskab, rev skufferne ud, tørrede sit glas af og knuste terrassedørens rude indefra. På vej ud tilkoblede han alarmen med Sofie Lunds kode, som han havde fået på mail i oktober – i den tro, at et tilkoblet hus ville få indbruddet til at se ud, som om det skete senere på natten.",
     "Det blev hans fejl: Glasbrudsdetektoren var aktiv fra 23:01 og registrerede intet. Ruden var altså knust, mens huset var frakoblet – af den person, der tilkoblede alarmen og gik ud ad hoveddøren.",
   ],
@@ -49,14 +49,14 @@ const solution: CaseSolution = {
     { time: "16:31", text: "Henrik melder afbud til gallaen med en påstået migræne." },
     { time: "18:52", text: "Henrik printer fakturaoversigten for Nordhavn Freight Consulting." },
     { time: "21:05–21:41", text: "Mikkel besøger sin far, bliver nægtet penge, tager 20.000 kr. fra kommoden og kører i taxa." },
-    { time: "22:02", text: "Jonas henter bilen i valet og efterlader telefonen i garderoben." },
+    { time: "22:02", text: "Jonas beder om bilen i valet og efterlader telefonen i garderoben." },
     { time: "22:21", text: "ANPR registrerer bilen på Strandvejen mod nord. Det er begyndt at regne." },
-    { time: "22:26", text: "Jonas parkerer på hjørnet ved Kystlunden og går gennem regnen til hoveddøren. Henrik lukker ham ind." },
+    { time: "22:27", text: "Jonas parkerer på hjørnet ved Kystlunden og går gennem regnen til hoveddøren. Henrik lukker ham ind." },
     { time: "22:30–22:48", text: "Samtale i arbejdsværelset med to glas whisky. Henrik konfronterer ham med de printede fakturaer." },
     { time: "22:49–22:51", text: "Jonas slår Henrik ned bagfra med bronzestatuetten. Henriks puls topper og falder." },
     { time: "22:52–23:01", text: "Jonas iscenesætter indbruddet, tager fakturaer, ure og statuetten og tilkobler alarmen med Sofies kode." },
-    { time: "23:04", text: "ANPR registrerer bilen på vej tilbage mod byen." },
-    { time: "23:16–23:21", text: "Bilen afleveres i valet. Jonas henter telefonen og stiller sig gennemblødt op ved fotovæggen." },
+    { time: "23:07", text: "ANPR registrerer bilen på vej tilbage mod byen." },
+    { time: "23:18–23:21", text: "Bilen afleveres i valet. Jonas henter telefonen og stiller sig gennemblødt op ved fotovæggen." },
   ],
   cleared: {
     camilla:

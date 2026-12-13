@@ -44,6 +44,10 @@ Lokalt: `GITHUB_PAGES=true NEXT_BASE_PATH=/CASEFILE npm run build`.
 - **Efterforskningstavle** – træk/slip, snor mellem kort, navngivne forbindelser, noter, teorier, zoom/panorering.
 - **Slutrapport** – gerningsperson, motiv, fremgangsmåde, afgørende bevis og understøttende beviser.
   Evalueres mod den fastlagte sandhed med score, oversete spor og fuld rekonstruktion.
+- **Hints** – trinvise hints, der følger sagens spor (`data/cases/<sag>/hints.ts`). Et puf er gratis,
+  et konkret hint koster 2 point (højst 10). Hints er personlige og deles ikke med holdet.
+- **Introduktion** – en kort guide i seks trin første gang, en sag åbnes ("Sådan spiller du" i menuen).
+- **Stemningslyd** – regn og rumtone, syntetiseret med Web Audio. Slået fra som standard.
 - **Gem** – al fremdrift gemmes automatisk i `localStorage`.
 
 ## Arkitektur

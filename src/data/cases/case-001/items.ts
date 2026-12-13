@@ -204,6 +204,7 @@ export const items: CaseItem[] = [
     location: "Båret af afdøde",
     source: "Politiets IT-efterforskning (udlæsning af ur og tilknyttet app)",
     summary: "Pulsmålinger fra afdødes smartur fredag aften.",
+    thumbnail: "smartwatch",
     observations: [
       "Uret måler puls hvert 5. minut i hvile og løbende ved forhøjet puls.",
       "Forhøjet puls 21:05–21:35 (95–112 slag/min).",
@@ -211,6 +212,7 @@ export const items: CaseItem[] = [
       "Fra kl. 22:52 registrerer uret 'Intet pulssignal', mens det stadig har hudkontakt.",
     ],
     content: [
+      { type: "image", scene: "smartwatch", caption: "Fig. 7 — Afdødes smartur, sikret og forseglet.", stamp: "NSJ-2026-11-0417 / FOTO 31" },
       {
         type: "chart",
         title: "Puls (slag/min) — fredag 6. november",
@@ -238,12 +240,14 @@ export const items: CaseItem[] = [
     location: "Alarmcentral, Nordisk Alarmservice A/S",
     source: "Udleveret af Nordisk Alarmservice A/S",
     summary: "Hændelseslog fra villaens tyverialarm, fredag morgen til lørdag morgen.",
+    thumbnail: "alarmpanel",
     observations: [
       "Fire hændelser i perioden. Ingen alarmer udløst.",
       "Tilkobling kl. 23:01:37 er foretaget med bruger 4 på panelet i entréen.",
       "Se D-04 for brugerliste og beskrivelse af zonerne.",
     ],
     content: [
+      { type: "image", scene: "alarmpanel", caption: "Fig. 8 — Alarmpanelet i entréen, hvor anlægget blev tilkoblet.", stamp: "NSJ-2026-11-0417 / FOTO 22" },
       { type: "heading", text: "Hændelseslog — Anlæg 20-4471-H (Kystlunden 4)" },
       {
         type: "table",
@@ -330,7 +334,7 @@ export const items: CaseItem[] = [
       },
       {
         type: "paragraph",
-        text: "Ved halv elleve-tiden, 'lige efter vejrudsigten', lukkede hun hunden ud i forhaven. Det regnede. Hun lagde mærke til en mørk bil, der holdt parkeret ved hækken på hjørnet af Kystlunden og Strandvejen, med slukkede lygter. Hun så ingen i bilen. Hun har ikke set bilen før.",
+        text: "Ved halv elleve-tiden, 'lige efter vejrudsigten', lukkede hun hunden ud i forhaven. Det regnede. Hun lagde mærke til en mørk bil, der holdt parkeret ved hækken på hjørnet af Kystlunden og Sundvænget, med slukkede lygter. Hun så ingen i bilen. Hun har ikke set bilen før.",
       },
       {
         type: "paragraph",
@@ -576,12 +580,15 @@ export const items: CaseItem[] = [
     source: "Hotellets receptionschef (udleveret efter anmodning)",
     summary: "Hotellets log over valet-parkerede biler under gallaen.",
     requiresAny: ["jonas_drove"],
+    thumbnail: "valet",
     observations: [
       "Loggen føres manuelt af valet-medarbejderen og indtastes på tablet. Tidspunkter er systemtid.",
+      "»Udleveret« er tidspunktet, hvor gæsten beder om bilen. Bilerne står i hotellets parkeringskælder, så der går typisk 5–7 minutter, før bilen holder ved indgangen.",
       "Valet-medarbejder Ali Demir husker, at gæsten med billet 118 'bad om bilen, fordi han lige skulle hente noget', og at han kom tilbage 'gennemblødt'.",
       "Ingen andre biler blev hentet og returneret i løbet af aftenen.",
     ],
     content: [
+      { type: "image", scene: "valet", caption: "Valet-standen ved hotellets hovedindgang. Bilerne holder i parkeringskælderen." },
       { type: "heading", text: "VALET — Galla, Havnens Børnefond — 06.11.2026" },
       {
         type: "table",
@@ -589,7 +596,7 @@ export const items: CaseItem[] = [
         rows: [
           ["112", "BV 22 104", "Hr. Aagaard", "18:58", "—", "—", "00:40"],
           ["115", "DK 90 311", "Fru Winther", "19:05", "—", "—", "23:58"],
-          ["118", "CX 41 872", "J. Brandt", "19:22", "22:02", "23:16", "00:12"],
+          ["118", "CX 41 872", "J. Brandt", "19:22", "22:02", "23:18", "00:12"],
           ["121", "AF 55 870", "Hr. Ibsen", "19:31", "—", "—", "00:05"],
           ["124", "CU 13 226", "Fru Holck", "19:40", "—", "—", "23:47"],
         ],
@@ -604,7 +611,7 @@ export const items: CaseItem[] = [
     kind: "evidence",
     title: "ANPR-registreringer – CX 41 872",
     category: "Overvågning",
-    datetime: "Fre. 6. nov. 2026, 22:09 – 23:09",
+    datetime: "Fre. 6. nov. 2026, 22:15 – 23:12",
     location: "Østerbrogade / Strandvejen",
     source: "Rigspolitiet, ANPR-søgning (nummerpladegenkendelse)",
     summary: "Automatiske nummerpladekameraer har registreret bilen fire gange.",
@@ -612,7 +619,7 @@ export const items: CaseItem[] = [
     thumbnail: "anpr-north",
     observations: [
       "Søgningen er foretaget på reg.nr. CX 41 872 for perioden 18:00–02:00.",
-      "Kameraet ved Tuborg Havnevej ligger ca. 1,7 km syd for villaen i Kystlunden (ad Strandvejen).",
+      "Kameraet ved Tuborg Havnevej ligger ca. 1,7 km i luftlinje syd for villaen i Kystlunden (ca. 2,5 km ad vejen).",
       "Billedkvaliteten tillader ikke identifikation af føreren.",
     ],
     content: [
@@ -622,14 +629,14 @@ export const items: CaseItem[] = [
         caption: "Hits på CX 41 872",
         columns: ["Tid", "Kamera", "Placering", "Retning"],
         rows: [
-          ["22:09:31", "ØBG-02", "Østerbrogade v/ Trianglen", "Nord"],
+          ["22:15:46", "ØBG-02", "Østerbrogade v/ Trianglen", "Nord"],
           ["22:21:48", "STV-07", "Strandvejen v/ Tuborg Havnevej", "Nord"],
-          ["23:04:13", "STV-07", "Strandvejen v/ Tuborg Havnevej", "Syd"],
-          ["23:09:02", "ØBG-02", "Østerbrogade v/ Trianglen", "Syd"],
+          ["23:07:21", "STV-07", "Strandvejen v/ Tuborg Havnevej", "Syd"],
+          ["23:12:10", "ØBG-02", "Østerbrogade v/ Trianglen", "Syd"],
         ],
         emphasis: [1, 2],
       },
-      { type: "image", scene: "anpr-south", caption: "ANPR STV-07 — retning syd, 23:04:13.", stamp: "CAM STV-07  23:04:13" },
+      { type: "image", scene: "anpr-south", caption: "ANPR STV-07 — retning syd, 23:07:21.", stamp: "CAM STV-07  23:07:21" },
     ],
     linkedSuspects: ["jonas"],
   },
@@ -747,11 +754,13 @@ export const items: CaseItem[] = [
     source: "Politiets IT-efterforskning",
     summary: "Udskriftsjob på printeren i arbejdsværelset fredag.",
     requiresAny: ["viewed:d-it"],
+    thumbnail: "printer",
     observations: [
       "Ingen af de 14 sider fra kl. 18:52 er fundet i huset, i affaldet eller i afdødes taske.",
       "Papirerne på gulvet i arbejdsværelset er ældre korrespondance fra skufferne.",
     ],
     content: [
+      { type: "image", scene: "printer", caption: "Printeren i arbejdsværelset. Udbakken var tom ved politiets ankomst.", stamp: "NSJ-2026-11-0417 / FOTO 26" },
       {
         type: "table",
         columns: ["Tid", "Bruger", "Dokument", "Sider"],

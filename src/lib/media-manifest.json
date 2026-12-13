@@ -18,7 +18,11 @@
     "anpr-north",
     "anpr-south",
     "gala-2148",
-    "gala-2321"
+    "gala-2321",
+    "smartwatch",
+    "alarmpanel",
+    "valet",
+    "printer"
   ],
   "locations": [
     "loc-anpr-obg",
