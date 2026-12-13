@@ -1,0 +1,23 @@
+{
+  "portraits": [
+    "henrik",
+    "camilla",
+    "mikkel",
+    "jonas",
+    "sofie"
+  ],
+  "scenes": [
+    "cover",
+    "study",
+    "terrace",
+    "safe",
+    "glasses",
+    "shoeprint",
+    "shelf",
+    "bureau",
+    "anpr-north",
+    "anpr-south",
+    "gala-2148",
+    "gala-2321"
+  ]
+}

@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import type { PortraitId } from "@/types/case";
+import { portraitPhoto } from "@/lib/media";
 
 interface Look {
   skin: string;
@@ -63,6 +64,15 @@ const LOOKS: Record<PortraitId, Look> = {
 export function Portrait({ id, className = "" }: { id: PortraitId; className?: string }) {
   const l = LOOKS[id];
   const uid = useId().replace(/:/g, "");
+  const photo = portraitPhoto(id);
+  if (photo) {
+    return (
+      <div className={`relative block aspect-[4/5] w-full overflow-hidden bg-ink-900 ${className}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp */}
+        <img src={photo} alt={`Portræt: ${id}`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
+      </div>
+    );
+  }
   return (
     <svg viewBox="0 0 240 300" className={`block w-full h-auto ${className}`} role="img" aria-label={`Portræt: ${id}`}>
       <defs>

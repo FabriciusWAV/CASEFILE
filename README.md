@@ -93,6 +93,16 @@ virksomhed. Virkelige steder fra søgning mærkes "Virkeligt sted · OpenStreetM
 erklæring om, at de ikke har forbindelse til sagen. Ruteberegninger vises som nutidige estimater og
 holdes adskilt fra sagens dokumenterede forhold (ANPR-tider, vejr osv.).
 
+## Billeder (Higgsfield)
+
+Portrætter og sagsfotos i `public/media/` er AI-genererede med Higgsfield (GPT Image 2.6) og viser **opdigtede personer og steder**. `src/lib/media-manifest.json` lister hvilke billeder der findes; `Portrait` og `Scene` viser fotoet og falder tilbage til de tegnede SVG-illustrationer, hvis et billede mangler.
+
+Regler for nye billeder:
+- Ingen ligheder med virkelige, navngivne personer – kun opdigtede ansigter.
+- Virkelige steder kun som generiske kulisser uden rigtige skilte og logoer.
+- Billedet skal matche sagens spor (fx glasskår udenfor terrassedøren, våde skuldre på gallafotoet kl. 23:21).
+- Gem som webp (portrætter 640 px brede, scener 1344 px) i `public/media/portraits/<id>.webp` eller `public/media/scenes/<id>.webp`, og tilføj id'et i manifestet.
+
 ## Ny sag
 
 Opret `src/data/cases/case-00X/` med samme struktur, registrér den i `src/data/cases/index.ts`, og kør

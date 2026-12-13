@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import type { SceneId } from "@/types/case";
+import { scenePhoto } from "@/lib/media";
 
 /**
  * Procedurally drawn evidence imagery (SVG). Rendered with film grain,
@@ -12,6 +13,24 @@ export function Scene({ id, className = "" }: { id: SceneId; className?: string 
   const grain = `g${uid}`;
   const vig = `v${uid}`;
   const mono = id.startsWith("anpr");
+  const photo = scenePhoto(id);
+  if (photo) {
+    const aspect = /(^|\s)aspect-/.test(className) ? "" : "aspect-[16/10]";
+    return (
+      <div className={`relative block w-full overflow-hidden bg-ink-900 ${aspect} ${className}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp */}
+        <img
+          src={photo}
+          alt={id}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+          style={mono ? { filter: "grayscale(1) contrast(1.15)" } : undefined}
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_55%,rgba(0,0,0,0.55)_100%)]" />
+      </div>
+    );
+  }
   return (
     <svg viewBox="0 0 800 500" className={`block w-full h-auto ${className}`} role="img" aria-label={id} preserveAspectRatio="xMidYMid slice">
       <defs>
