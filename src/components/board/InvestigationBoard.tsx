@@ -1,0 +1,552 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  Cable, FileText, Lightbulb, Link2, Maximize2, Minus, Plus, StickyNote, Trash2, Users, X, ZoomIn,
+} from "lucide-react";
+import type { BoardEdge, BoardNode, BoardState } from "@/types/progress";
+import type { CaseData } from "@/types/case";
+import { Scene } from "@/components/visuals/Scene";
+import { Portrait } from "@/components/visuals/Portrait";
+import { Button, cx } from "@/components/ui/primitives";
+
+const NODE_W: Record<BoardNode["type"], number> = { item: 176, suspect: 140, victim: 140, note: 190, theory: 240 };
+const MIN_ZOOM = 0.3;
+const MAX_ZOOM = 2.2;
+
+const uid = () => Math.random().toString(36).slice(2, 10);
+
+interface Props {
+  data: CaseData;
+  board: BoardState;
+  discovered: string[];
+  onChange: (b: BoardState, activity?: string) => void;
+  onOpenItem: (id: string) => void;
+}
+
+type Drag =
+  | { kind: "pan"; sx: number; sy: number; vx: number; vy: number }
+  | { kind: "node"; id: string; sx: number; sy: number; nx: number; ny: number; moved: boolean };
+
+export function InvestigationBoard({ data, board: saved, discovered, onChange, onOpenItem }: Props) {
+  const [board, setBoard] = useState<BoardState>(saved);
+  const [selected, setSelected] = useState<{ type: "node" | "edge"; id: string } | null>(null);
+  const [linkFrom, setLinkFrom] = useState<string | null>(null);
+  const [mouse, setMouse] = useState<{ x: number; y: number } | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [palette, setPalette] = useState<"items" | "people">("items");
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<Drag | null>(null);
+  const boardRef = useRef(board);
+  boardRef.current = board;
+
+  const commit = useCallback(
+    (next: BoardState, activity?: string) => {
+      setBoard(next);
+      onChange(next, activity);
+    },
+    [onChange],
+  );
+
+  const { x: vx, y: vy, zoom } = board.viewport;
+
+  const toWorld = useCallback(
+    (clientX: number, clientY: number) => {
+      const rect = viewportRef.current!.getBoundingClientRect();
+      const v = boardRef.current.viewport;
+      return { x: (clientX - rect.left - v.x) / v.zoom, y: (clientY - rect.top - v.y) / v.zoom };
+    },
+    [],
+  );
+
+  /* ---------------- Zoom ---------------- */
+  const zoomAt = useCallback(
+    (factor: number, cx?: number, cy?: number) => {
+      const el = viewportRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const px = cx ?? rect.width / 2;
+      const py = cy ?? rect.height / 2;
+      const v = boardRef.current.viewport;
+      const z = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, v.zoom * factor));
+      const k = z / v.zoom;
+      const next = { ...boardRef.current, viewport: { zoom: z, x: px - (px - v.x) * k, y: py - (py - v.y) * k } };
+      setBoard(next);
+      return next;
+    },
+    [],
+  );
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    let t: ReturnType<typeof setTimeout>;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const rect = el.getBoundingClientRect();
+      const next = zoomAt(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX - rect.left, e.clientY - rect.top);
+      clearTimeout(t);
+      t = setTimeout(() => next && onChange(boardRef.current), 300);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [zoomAt, onChange]);
+
+  /* ---------------- Keyboard ---------------- */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === "TEXTAREA" || tag === "INPUT") return;
+      if (e.key === "Escape") {
+        setLinkFrom(null);
+        setSelected(null);
+      }
+      if ((e.key === "Delete" || e.key === "Backspace") && selected) {
+        e.preventDefault();
+        removeSelected();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  /* ---------------- Pointer ---------------- */
+  const onBgPointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0) return;
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    drag.current = { kind: "pan", sx: e.clientX, sy: e.clientY, vx, vy };
+    setSelected(null);
+    setEditing(null);
+  };
+
+  const onNodePointerDown = (e: React.PointerEvent, n: BoardNode) => {
+    if (e.button !== 0) return;
+    const target = e.target as HTMLElement;
+    if (target.closest("textarea, input, button, [data-nodrag]")) return;
+    e.stopPropagation();
+    if (linkFrom) {
+      if (linkFrom !== n.id) addEdge(linkFrom, n.id);
+      setLinkFrom(null);
+      return;
+    }
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    drag.current = { kind: "node", id: n.id, sx: e.clientX, sy: e.clientY, nx: n.x, ny: n.y, moved: false };
+    setSelected({ type: "node", id: n.id });
+  };
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (linkFrom) setMouse(toWorld(e.clientX, e.clientY));
+    const d = drag.current;
+    if (!d) return;
+    if (d.kind === "pan") {
+      setBoard((b) => ({ ...b, viewport: { ...b.viewport, x: d.vx + (e.clientX - d.sx), y: d.vy + (e.clientY - d.sy) } }));
+    } else {
+      const dx = (e.clientX - d.sx) / zoom;
+      const dy = (e.clientY - d.sy) / zoom;
+      if (Math.abs(dx) + Math.abs(dy) > 2) d.moved = true;
+      setBoard((b) => ({ ...b, nodes: b.nodes.map((n) => (n.id === d.id ? { ...n, x: Math.round(d.nx + dx), y: Math.round(d.ny + dy) } : n)) }));
+    }
+  };
+
+  const onPointerUp = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d) return;
+    if (d.kind === "pan" || d.moved) onChange(boardRef.current);
+  };
+
+  /* ---------------- Mutations ---------------- */
+  const center = () => {
+    const el = viewportRef.current!;
+    const rect = el.getBoundingClientRect();
+    const w = toWorld(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    const jitter = () => Math.round((Math.random() - 0.5) * 120);
+    return { x: Math.round(w.x - 90 + jitter()), y: Math.round(w.y - 80 + jitter()) };
+  };
+
+  const addNode = (n: Omit<BoardNode, "id" | "x" | "y">, label: string) => {
+    const node: BoardNode = { id: uid(), ...center(), ...n };
+    commit({ ...board, nodes: [...board.nodes, node] }, `Tavle: tilføjede ${label}`);
+    setSelected({ type: "node", id: node.id });
+    if (n.type === "note" || n.type === "theory") setEditing(node.id);
+  };
+
+  const addEdge = (from: string, to: string) => {
+    if (board.edges.some((e) => (e.from === from && e.to === to) || (e.from === to && e.to === from))) return;
+    const edge: BoardEdge = { id: uid(), from, to, label: "" };
+    commit({ ...board, edges: [...board.edges, edge] }, "Tavle: ny forbindelse");
+    setSelected({ type: "edge", id: edge.id });
+  };
+
+  const removeSelected = () => {
+    if (!selected) return;
+    if (selected.type === "node") {
+      commit({ ...board, nodes: board.nodes.filter((n) => n.id !== selected.id), edges: board.edges.filter((e) => e.from !== selected.id && e.to !== selected.id) });
+    } else {
+      commit({ ...board, edges: board.edges.filter((e) => e.id !== selected.id) });
+    }
+    setSelected(null);
+  };
+
+  const updateNodeText = (id: string, text: string) => commit({ ...board, nodes: board.nodes.map((n) => (n.id === id ? { ...n, text } : n)) });
+  const updateEdgeLabel = (id: string, label: string) => commit({ ...board, edges: board.edges.map((e) => (e.id === id ? { ...e, label } : e)) });
+
+  const fitAll = () => {
+    const el = viewportRef.current;
+    if (!el || board.nodes.length === 0) {
+      commit({ ...board, viewport: { x: 0, y: 0, zoom: 1 } });
+      return;
+    }
+    const rect = el.getBoundingClientRect();
+    const minX = Math.min(...board.nodes.map((n) => n.x)) - 40;
+    const minY = Math.min(...board.nodes.map((n) => n.y)) - 40;
+    const maxX = Math.max(...board.nodes.map((n) => n.x + NODE_W[n.type])) + 40;
+    const maxY = Math.max(...board.nodes.map((n) => n.y + 220)) + 40;
+    const z = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.min(rect.width / (maxX - minX), rect.height / (maxY - minY))));
+    commit({ ...board, viewport: { zoom: z, x: -minX * z + (rect.width - (maxX - minX) * z) / 2, y: -minY * z + (rect.height - (maxY - minY) * z) / 2 } });
+  };
+
+  const clearBoard = () => {
+    if (!confirm("Ryd hele tavlen? Alle kort, noter og forbindelser fjernes.")) return;
+    commit({ nodes: [], edges: [], viewport: { x: 0, y: 0, zoom: 1 } }, "Tavle: ryddet");
+  };
+
+  /* ---------------- Geometry ---------------- */
+  const pin = (n: BoardNode) => ({ x: n.x + NODE_W[n.type] / 2, y: n.y + 8 });
+  const nodeById = (id: string) => board.nodes.find((n) => n.id === id);
+  const onBoard = new Set(board.nodes.filter((n) => n.refId).map((n) => `${n.type}:${n.refId}`));
+
+  const availableItems = data.items.filter((i) => discovered.includes(i.id));
+  const selectedEdge = selected?.type === "edge" ? board.edges.find((e) => e.id === selected.id) : undefined;
+
+  return (
+    <div className="flex h-[calc(100vh-11rem)] min-h-[560px] overflow-hidden rounded-md border border-ink-700">
+      {/* Palette */}
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-ink-700 bg-ink-900 md:flex">
+        <div className="grid grid-cols-2 border-b border-ink-700">
+          {(["items", "people"] as const).map((p) => (
+            <button
+              key={p}
+              onClick={() => setPalette(p)}
+              className={cx("flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium", palette === p ? "bg-ink-800 text-ink-50" : "text-ink-400 hover:text-ink-200")}
+            >
+              {p === "items" ? <FileText size={13} /> : <Users size={13} />}
+              {p === "items" ? "Materiale" : "Personer"}
+            </button>
+          ))}
+        </div>
+        <div className="flex-1 overflow-y-auto p-2">
+          {palette === "items"
+            ? availableItems.map((i) => {
+                const added = onBoard.has(`item:${i.id}`);
+                return (
+                  <button
+                    key={i.id}
+                    disabled={added}
+                    onClick={() => addNode({ type: "item", refId: i.id }, `${i.code} ${i.title}`)}
+                    className="mb-1 flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs text-ink-200 hover:bg-ink-800 disabled:opacity-35"
+                  >
+                    <span className="w-9 shrink-0 font-mono text-[10px] text-signal-400">{i.code}</span>
+                    <span className="flex-1 truncate">{i.title}</span>
+                    {!added && <Plus size={13} className="text-ink-500" />}
+                  </button>
+                );
+              })
+            : [{ id: "victim", name: data.victim.name, role: "Offer", type: "victim" as const }, ...data.suspects.map((s) => ({ id: s.id, name: s.name, role: s.role, type: "suspect" as const }))].map((p) => {
+                const added = onBoard.has(`${p.type}:${p.id}`);
+                return (
+                  <button
+                    key={p.id}
+                    disabled={added}
+                    onClick={() => addNode({ type: p.type, refId: p.id }, p.name)}
+                    className="mb-1 flex w-full items-center gap-2 rounded px-2 py-2 text-left text-xs text-ink-200 hover:bg-ink-800 disabled:opacity-35"
+                  >
+                    <span className="flex-1">
+                      <span className="block text-ink-100">{p.name}</span>
+                      <span className="text-ink-500">{p.role}</span>
+                    </span>
+                    {!added && <Plus size={13} className="text-ink-500" />}
+                  </button>
+                );
+              })}
+        </div>
+        <div className="space-y-1.5 border-t border-ink-700 p-2">
+          <Button className="w-full justify-start text-xs" onClick={() => addNode({ type: "note", text: "" }, "note")}>
+            <StickyNote size={14} className="text-amber-cf" /> Ny note
+          </Button>
+          <Button className="w-full justify-start text-xs" onClick={() => addNode({ type: "theory", text: "" }, "teori")}>
+            <Lightbulb size={14} className="text-signal-400" /> Ny teori
+          </Button>
+        </div>
+      </aside>
+
+      {/* Canvas */}
+      <div className="relative flex-1">
+        <div
+          ref={viewportRef}
+          className={cx("cork absolute inset-0 touch-none overflow-hidden select-none", linkFrom ? "cursor-crosshair" : "cursor-grab active:cursor-grabbing")}
+          onPointerDown={onBgPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+        >
+          <div className="absolute top-0 left-0 origin-top-left" style={{ transform: `translate(${vx}px, ${vy}px) scale(${zoom})` }}>
+            {/* Strings */}
+            <svg className="pointer-events-none absolute top-0 left-0 overflow-visible" width="1" height="1">
+              {board.edges.map((e) => {
+                const a = nodeById(e.from);
+                const b = nodeById(e.to);
+                if (!a || !b) return null;
+                const p1 = pin(a);
+                const p2 = pin(b);
+                const mx = (p1.x + p2.x) / 2;
+                const my = (p1.y + p2.y) / 2 + Math.min(60, Math.hypot(p2.x - p1.x, p2.y - p1.y) * 0.12);
+                const sel = selected?.type === "edge" && selected.id === e.id;
+                return (
+                  <g key={e.id}>
+                    <path d={`M${p1.x} ${p1.y} Q${mx} ${my} ${p2.x} ${p2.y}`} stroke="rgba(0,0,0,0.45)" strokeWidth="4" fill="none" transform="translate(2 3)" />
+                    <path d={`M${p1.x} ${p1.y} Q${mx} ${my} ${p2.x} ${p2.y}`} stroke={sel ? "#ff7b82" : "#c8323a"} strokeWidth={sel ? 3.5 : 2.5} fill="none" />
+                    <path
+                      d={`M${p1.x} ${p1.y} Q${mx} ${my} ${p2.x} ${p2.y}`}
+                      stroke="transparent"
+                      strokeWidth="16"
+                      fill="none"
+                      className="pointer-events-auto cursor-pointer"
+                      onPointerDown={(ev) => {
+                        ev.stopPropagation();
+                        setSelected({ type: "edge", id: e.id });
+                      }}
+                    />
+                    {e.label && (
+                      <g transform={`translate(${(p1.x + 2 * mx + p2.x) / 4} ${(p1.y + 2 * my + p2.y) / 4})`}>
+                        <rect x={-e.label.length * 3.4 - 8} y={-11} width={e.label.length * 6.8 + 16} height={22} rx="2" fill="#f4efe2" stroke="#7d1a20" />
+                        <text textAnchor="middle" y="4" fontSize="11.5" fill="#1f1d1a" fontFamily="Inter, sans-serif" fontWeight={600}>
+                          {e.label}
+                        </text>
+                      </g>
+                    )}
+                  </g>
+                );
+              })}
+              {linkFrom && mouse && nodeById(linkFrom) && (
+                <line x1={pin(nodeById(linkFrom)!).x} y1={pin(nodeById(linkFrom)!).y} x2={mouse.x} y2={mouse.y} stroke="#e0525a" strokeWidth="2" strokeDasharray="6 4" />
+              )}
+            </svg>
+
+            {/* Nodes */}
+            {board.nodes.map((n) => (
+              <NodeCard
+                key={n.id}
+                n={n}
+                data={data}
+                selected={selected?.type === "node" && selected.id === n.id}
+                linking={linkFrom === n.id}
+                linkTarget={!!linkFrom && linkFrom !== n.id}
+                editing={editing === n.id}
+                onPointerDown={(e) => onNodePointerDown(e, n)}
+                onStartLink={() => setLinkFrom(n.id)}
+                onOpen={() => n.refId && n.type === "item" && onOpenItem(n.refId)}
+                onEdit={() => setEditing(n.id)}
+                onText={(t) => updateNodeText(n.id, t)}
+                onDoneEdit={() => setEditing(null)}
+                onDelete={() => {
+                  setSelected({ type: "node", id: n.id });
+                  commit({ ...board, nodes: board.nodes.filter((x) => x.id !== n.id), edges: board.edges.filter((e) => e.from !== n.id && e.to !== n.id) });
+                }}
+              />
+            ))}
+          </div>
+
+          {board.nodes.length === 0 && (
+            <div className="pointer-events-none absolute inset-0 grid place-items-center">
+              <div className="max-w-sm rounded-md border border-ink-700 bg-ink-900/90 p-6 text-center">
+                <Cable className="mx-auto mb-2 text-signal-400" />
+                <div className="text-sm font-medium text-ink-100">Tavlen er tom</div>
+                <p className="mt-1 text-xs leading-relaxed text-ink-400">
+                  Tilføj materiale og personer fra panelet til venstre. Forbind kort med snor via <Link2 size={11} className="inline" />-knappen, og skriv noter og teorier.
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Toolbar */}
+        <div className="absolute top-3 left-3 flex items-center gap-1 rounded-md border border-ink-700 bg-ink-900/95 p-1 shadow-lg">
+          <ToolBtn label="Zoom ind" onClick={() => { const n = zoomAt(1.2); if (n) onChange(n); }}>
+            <Plus size={15} />
+          </ToolBtn>
+          <span className="w-12 text-center font-mono text-[11px] text-ink-300 tabular">{Math.round(zoom * 100)}%</span>
+          <ToolBtn label="Zoom ud" onClick={() => { const n = zoomAt(1 / 1.2); if (n) onChange(n); }}>
+            <Minus size={15} />
+          </ToolBtn>
+          <ToolBtn label="Vis alt" onClick={fitAll}>
+            <Maximize2 size={14} />
+          </ToolBtn>
+          <span className="mx-1 h-5 w-px bg-ink-700" />
+          <ToolBtn label="Ny note" onClick={() => addNode({ type: "note", text: "" }, "note")}>
+            <StickyNote size={14} />
+          </ToolBtn>
+          <ToolBtn label="Ny teori" onClick={() => addNode({ type: "theory", text: "" }, "teori")}>
+            <Lightbulb size={14} />
+          </ToolBtn>
+          <ToolBtn label="Ryd tavle" onClick={clearBoard} disabled={board.nodes.length === 0}>
+            <Trash2 size={14} />
+          </ToolBtn>
+        </div>
+
+        {linkFrom && (
+          <div className="absolute top-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-md border border-signal-600 bg-signal-700/90 px-3 py-1.5 text-xs text-white shadow-lg">
+            <Link2 size={13} /> Klik på det kort, der skal forbindes. <kbd className="rounded bg-black/30 px-1">Esc</kbd> annullerer.
+            <button onClick={() => setLinkFrom(null)} aria-label="Annullér">
+              <X size={13} />
+            </button>
+          </div>
+        )}
+
+        {selectedEdge && (
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-md border border-ink-600 bg-ink-900/95 p-2 shadow-lg" onPointerDown={(e) => e.stopPropagation()}>
+            <Cable size={14} className="text-signal-400" />
+            <input
+              autoFocus
+              value={selectedEdge.label ?? ""}
+              key={selectedEdge.id}
+              placeholder="Beskriv forbindelsen …"
+              maxLength={40}
+              onChange={(e) => updateEdgeLabel(selectedEdge.id, e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
+              className="focus-ring w-56 rounded border border-ink-600 bg-ink-950 px-2 py-1 text-sm text-ink-100"
+            />
+            <Button variant="danger" className="px-2 py-1 text-xs" onClick={removeSelected}>
+              <Trash2 size={13} /> Fjern
+            </Button>
+          </div>
+        )}
+
+        <div className="pointer-events-none absolute right-3 bottom-3 hidden items-center gap-1.5 rounded bg-black/50 px-2 py-1 font-mono text-[10px] text-ink-300 lg:flex">
+          <ZoomIn size={11} /> Scroll for zoom · træk baggrund for at panorere · Del fjerner valgt
+        </div>
+
+        {/* Mobile palette quick-add */}
+        <div className="absolute right-3 bottom-3 flex gap-1 md:hidden">
+          <Button className="text-xs" onClick={() => addNode({ type: "note", text: "" }, "note")}>
+            <StickyNote size={13} /> Note
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ToolBtn({ label, children, ...rest }: React.ComponentProps<"button"> & { label: string }) {
+  return (
+    <button title={label} aria-label={label} className="focus-ring grid h-7 w-7 place-items-center rounded text-ink-200 hover:bg-ink-700 disabled:opacity-30" {...rest}>
+      {children}
+    </button>
+  );
+}
+
+function NodeCard({
+  n, data, selected, linking, linkTarget, editing, onPointerDown, onStartLink, onOpen, onEdit, onText, onDoneEdit, onDelete,
+}: {
+  n: BoardNode;
+  data: CaseData;
+  selected: boolean;
+  linking: boolean;
+  linkTarget: boolean;
+  editing: boolean;
+  onPointerDown: (e: React.PointerEvent) => void;
+  onStartLink: () => void;
+  onOpen: () => void;
+  onEdit: () => void;
+  onText: (t: string) => void;
+  onDoneEdit: () => void;
+  onDelete: () => void;
+}) {
+  const w = NODE_W[n.type];
+  const rot = ((n.id.charCodeAt(0) + n.id.charCodeAt(1)) % 5) - 2;
+  const item = n.type === "item" ? data.items.find((i) => i.id === n.refId) : undefined;
+  const suspect = n.type === "suspect" ? data.suspects.find((s) => s.id === n.refId) : undefined;
+
+  let body: React.ReactNode;
+  if (item) {
+    body = (
+      <div className="bg-[#f4f1ea] p-2 pb-2.5 text-paper-ink shadow-[0_8px_20px_rgba(0,0,0,0.55)]">
+        {item.thumbnail ? (
+          <Scene id={item.thumbnail} className="aspect-[4/3] w-full" />
+        ) : (
+          <div className="flex aspect-[4/3] w-full flex-col gap-1 bg-paper p-2.5">
+            <div className="h-1.5 w-2/3 bg-paper-ink/40" />
+            {Array.from({ length: 7 }).map((_, i) => (
+              <div key={i} className="h-1 bg-paper-ink/15" style={{ width: `${92 - ((i * 17) % 40)}%` }} />
+            ))}
+          </div>
+        )}
+        <div className="mt-1.5 font-mono text-[10px] font-bold text-signal-600">{item.code}</div>
+        <div className="text-[11.5px] leading-tight font-semibold">{item.title}</div>
+        <button data-nodrag onClick={onOpen} className="mt-1 text-[10px] font-semibold text-paper-ink/60 underline hover:text-paper-ink">
+          Åbn
+        </button>
+      </div>
+    );
+  } else if (suspect || n.type === "victim") {
+    const p = suspect ?? data.victim;
+    body = (
+      <div className="bg-[#f4f1ea] p-2 pb-3 text-paper-ink shadow-[0_8px_20px_rgba(0,0,0,0.55)]">
+        <Portrait id={p.portrait} />
+        <div className="mt-1.5 text-center text-[12px] font-semibold">{p.name}</div>
+        <div className="text-center text-[10px] text-paper-ink/60 uppercase">{suspect ? suspect.role : "Offer"}</div>
+      </div>
+    );
+  } else {
+    const isTheory = n.type === "theory";
+    body = (
+      <div
+        className={cx(
+          "min-h-[110px] p-3 shadow-[0_8px_20px_rgba(0,0,0,0.55)]",
+          isTheory ? "border-t-4 border-signal-600 bg-[#f4efe2] text-paper-ink" : "bg-[#e9d675] text-[#2a2410]",
+        )}
+        onDoubleClick={onEdit}
+      >
+        <div className={cx("mb-1 text-[10px] font-bold tracking-[0.18em] uppercase", isTheory ? "text-signal-600" : "text-[#2a2410]/60")}>
+          {isTheory ? "Teori" : "Note"}
+        </div>
+        {editing ? (
+          <textarea
+            autoFocus
+            value={n.text ?? ""}
+            onChange={(e) => onText(e.target.value)}
+            onBlur={onDoneEdit}
+            rows={isTheory ? 6 : 4}
+            className="w-full resize-none bg-transparent text-[13px] leading-snug outline-none"
+            placeholder={isTheory ? "Hvem, hvorfor, hvordan …" : "Skriv en note …"}
+          />
+        ) : (
+          <p className="text-[13px] leading-snug whitespace-pre-wrap" style={{ fontFamily: isTheory ? undefined : "'Segoe Print', 'Bradley Hand', cursive" }}>
+            {n.text || <span className="opacity-50">Dobbeltklik for at skrive …</span>}
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={cx("group absolute", linkTarget && "cursor-crosshair")}
+      style={{ left: n.x, top: n.y, width: w, transform: `rotate(${rot * 0.6}deg)` }}
+      onPointerDown={onPointerDown}
+    >
+      <div className={cx("relative transition-shadow", selected && "outline-2 outline-offset-4 outline-signal-400", linking && "outline-2 outline-offset-4 outline-dashed outline-signal-400", linkTarget && "hover:outline-2 hover:outline-offset-4 hover:outline-signal-300")}>
+        {body}
+        <span className="absolute top-1 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full border border-black/40 bg-[radial-gradient(circle_at_35%_35%,#ff8a8f,#a4232b_60%)] shadow-[0_2px_3px_rgba(0,0,0,0.6)]" />
+      </div>
+      <div className={cx("absolute -top-3 -right-3 flex gap-1 transition-opacity", selected ? "opacity-100" : "opacity-0 group-hover:opacity-100")}>
+        <button data-nodrag title="Forbind" aria-label="Forbind" onClick={onStartLink} className="grid h-6 w-6 place-items-center rounded-full border border-ink-600 bg-ink-900 text-ink-100 shadow hover:bg-signal-600">
+          <Link2 size={12} />
+        </button>
+        <button data-nodrag title="Fjern" aria-label="Fjern fra tavle" onClick={onDelete} className="grid h-6 w-6 place-items-center rounded-full border border-ink-600 bg-ink-900 text-ink-100 shadow hover:bg-signal-700">
+          <X size={12} />
+        </button>
+      </div>
+    </div>
+  );
+}

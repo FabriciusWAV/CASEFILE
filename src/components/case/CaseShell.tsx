@@ -1,0 +1,167 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import {
+  BookOpen, Clock, FileSearch, FileText, Fingerprint, FolderOpen, Gavel, LayoutGrid, Map, Menu,
+  MessagesSquare, NotebookPen, Route, Skull, Users, X, ChevronLeft,
+} from "lucide-react";
+import { useCase } from "@/lib/game/store";
+import { formatClock } from "@/lib/format";
+import { Logo } from "@/components/ui/Logo";
+import { Badge, cx } from "@/components/ui/primitives";
+import { CaseUIContext } from "./CaseContext";
+import { ItemViewer } from "./ItemViewer";
+import { Notebook } from "./Notebook";
+
+export const SECTIONS = [
+  { slug: "", label: "Sagsoverblik", icon: FolderOpen, n: 1 },
+  { slug: "scene", label: "Gerningssted", icon: Map, n: 2 },
+  { slug: "victim", label: "Offer", icon: Skull, n: 3 },
+  { slug: "suspects", label: "Mistænkte", icon: Users, n: 4 },
+  { slug: "evidence", label: "Beviser", icon: Fingerprint, n: 5 },
+  { slug: "documents", label: "Dokumenter", icon: FileText, n: 6 },
+  { slug: "interrogations", label: "Afhøringer", icon: MessagesSquare, n: 7 },
+  { slug: "timeline", label: "Tidslinje", icon: Route, n: 8 },
+  { slug: "board", label: "Efterforskningstavle", icon: LayoutGrid, n: 9 },
+  { slug: "report", label: "Slutrapport", icon: Gavel, n: 10 },
+] as const;
+
+export function CaseShell({ caseId, children }: { caseId: string; children: React.ReactNode }) {
+  const { ready, data, progress, start, tick } = useCase(caseId);
+  const pathname = usePathname();
+  const [openItemId, setOpenItemId] = useState<string | null>(null);
+  const [notebookOpen, setNotebookOpen] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
+
+  // Opening a case directly via URL starts the investigation.
+  useEffect(() => {
+    if (ready && progress.status === "not_started") start();
+  }, [ready, progress.status, start]);
+
+  // Playtime: counts while the tab is visible.
+  useEffect(() => {
+    if (!ready || progress.status !== "active") return;
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible") tick(1);
+    }, 1000);
+    return () => clearInterval(id);
+  }, [ready, progress.status, tick]);
+
+  useEffect(() => setNavOpen(false), [pathname]);
+
+  const openItem = useCallback((id: string) => setOpenItemId(id), []);
+  const closeItem = useCallback(() => setOpenItemId(null), []);
+  const openNotebook = useCallback(() => setNotebookOpen(true), []);
+
+  if (!data) return <div className="p-10 text-ink-300">Sagen findes ikke.</div>;
+  if (!ready) return <div className="grid min-h-screen place-items-center font-mono text-xs tracking-widest text-ink-500 uppercase">Indlæser sagsmappe …</div>;
+
+  const base = `/case/${caseId}`;
+  const newItems = progress.discovered.filter((id) => !progress.viewed.includes(id));
+  const newEvidence = newItems.filter((id) => data.items.find((i) => i.id === id)?.kind === "evidence").length;
+  const newDocs = newItems.length - newEvidence;
+  const badges: Record<string, number> = { evidence: newEvidence, documents: newDocs };
+
+  const nav = (
+    <nav className="flex flex-col gap-0.5 px-2">
+      {SECTIONS.map((s) => {
+        const href = s.slug ? `${base}/${s.slug}` : base;
+        const active = s.slug ? pathname.startsWith(href) : pathname === base;
+        const Icon = s.icon;
+        const count = badges[s.slug] ?? 0;
+        return (
+          <Link
+            key={s.slug}
+            href={href}
+            className={cx(
+              "focus-ring group flex items-center gap-3 rounded-[4px] px-3 py-2 text-[13px] transition-colors",
+              active ? "bg-ink-750 text-ink-50" : "text-ink-300 hover:bg-ink-800 hover:text-ink-100",
+            )}
+          >
+            <span className={cx("w-4 font-mono text-[10px] tabular", active ? "text-signal-400" : "text-ink-500")}>{String(s.n).padStart(2, "0")}</span>
+            <Icon size={15} className={active ? "text-signal-400" : "text-ink-400 group-hover:text-ink-200"} />
+            <span className="flex-1">{s.label}</span>
+            {count > 0 && <span className="rounded-full bg-signal-600 px-1.5 text-[10px] font-semibold text-white tabular">{count}</span>}
+            {s.slug === "report" && progress.status === "closed" && <Badge tone="green">Indsendt</Badge>}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+
+  return (
+    <CaseUIContext.Provider value={{ caseId, openItem, openNotebook }}>
+      <div className="flex min-h-screen">
+        {/* Sidebar */}
+        <aside
+          className={cx(
+            "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-ink-800 bg-ink-900 transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
+            navOpen ? "translate-x-0" : "-translate-x-full",
+          )}
+        >
+          <div className="flex items-center justify-between px-4 py-4">
+            <Link href="/" className="focus-ring rounded">
+              <Logo size="sm" />
+            </Link>
+            <button className="lg:hidden text-ink-300" onClick={() => setNavOpen(false)} aria-label="Luk menu">
+              <X size={18} />
+            </button>
+          </div>
+          <div className="mx-4 mb-4 rounded-[4px] border border-ink-700 bg-ink-850 p-3">
+            <div className="font-mono text-[10px] tracking-widest text-signal-400">{data.meta.number}</div>
+            <div className="mt-0.5 text-sm font-semibold text-ink-50">{data.meta.title}</div>
+            <div className="mt-1 font-mono text-[10px] text-ink-400">{data.overview.keyFacts[0][1]}</div>
+          </div>
+          <div className="flex-1 overflow-y-auto">{nav}</div>
+          <div className="space-y-2 border-t border-ink-800 p-3">
+            <button
+              onClick={openNotebook}
+              className="focus-ring flex w-full items-center gap-2 rounded-[4px] px-3 py-2 text-[13px] text-ink-300 hover:bg-ink-800 hover:text-ink-100"
+            >
+              <NotebookPen size={15} /> Notesbog
+            </button>
+            <Link href="/" className="focus-ring flex items-center gap-2 rounded-[4px] px-3 py-2 text-[13px] text-ink-400 hover:bg-ink-800 hover:text-ink-100">
+              <ChevronLeft size={15} /> Til oversigten
+            </Link>
+          </div>
+        </aside>
+        {navOpen && <div className="fixed inset-0 z-30 bg-black/60 lg:hidden" onClick={() => setNavOpen(false)} />}
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          {/* Top bar */}
+          <header className="sticky top-0 z-20 flex h-12 items-center gap-3 border-b border-ink-800 bg-ink-950/85 px-4 backdrop-blur">
+            <button className="text-ink-300 lg:hidden" onClick={() => setNavOpen(true)} aria-label="Åbn menu">
+              <Menu size={18} />
+            </button>
+            <div className="hidden items-center gap-2 font-mono text-[11px] tracking-wider text-ink-400 sm:flex">
+              <FileSearch size={13} /> NSJ-2026-11-0417
+              <span className="text-ink-600">/</span>
+              <span className="text-ink-200">{SECTIONS.find((s) => (s.slug ? pathname.startsWith(`${base}/${s.slug}`) : pathname === base))?.label}</span>
+            </div>
+            <div className="ml-auto flex items-center gap-4 text-xs">
+              <span className="hidden items-center gap-1.5 text-ink-400 sm:flex">
+                <BookOpen size={13} />
+                <span className="tabular">
+                  {progress.viewed.length}/{data.items.length}
+                </span>
+                materiale gennemgået
+              </span>
+              <span className="flex items-center gap-1.5 font-mono text-ink-300 tabular">
+                <Clock size={13} className={progress.status === "active" ? "text-signal-400" : ""} />
+                {formatClock(progress.playSeconds)}
+              </span>
+              {progress.status === "closed" ? <Badge tone="green">Afsluttet</Badge> : <Badge tone="red">Aktiv</Badge>}
+            </div>
+          </header>
+          <main key={pathname} className="mx-auto w-full max-w-[1400px] flex-1 animate-fade-in px-4 py-6 md:px-8 md:py-8">
+            {children}
+          </main>
+        </div>
+      </div>
+      {openItemId && <ItemViewer caseId={caseId} itemId={openItemId} onClose={closeItem} />}
+      {notebookOpen && <Notebook caseId={caseId} onClose={() => setNotebookOpen(false)} onOpenItem={(id) => { setNotebookOpen(false); setOpenItemId(id); }} />}
+    </CaseUIContext.Provider>
+  );
+}

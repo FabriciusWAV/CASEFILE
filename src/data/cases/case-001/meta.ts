@@ -1,0 +1,154 @@
+import type { CaseMeta, CaseOverview, CrimeScene, ReportForm, Victim } from "@/types/case";
+
+export const meta: CaseMeta = {
+  id: "case-001",
+  number: "SAG 001",
+  title: "Den sidste nat",
+  crimeType: "Drab",
+  date: "6.–7. november 2026",
+  location: "Strandvejen 214, Hellerup",
+  difficulty: 3,
+  difficultyLabel: "Øvet",
+  cover: "cover",
+  tagline:
+    "En velhavende rederidirektør findes død i sit arbejdsværelse. Terrassedøren er knust, og pengeskabet står åbent. Det ligner et indbrud. Men flere detaljer passer ikke sammen.",
+  estimatedTime: "60–120 min",
+};
+
+export const overview: CaseOverview = {
+  briefingFrom: "Vicepolitiinspektør Lene Thorsen — Nordsjællands Politi, Afdeling for Personfarlig Kriminalitet",
+  briefing: [
+    "Lørdag den 7. november kl. 08:44 ringede Camilla Vedel 1-1-2 og meddelte, at hun havde fundet sin mand, Henrik Vedel (61), død i arbejdsværelset i parrets villa på Strandvejen i Hellerup.",
+    "Den første patrulje fandt en knust rude i terrassedøren, et åbent pengeskab og et gennemrodet skrivebord. Tre armbåndsure mangler fra pengeskabet. Patruljerapporten klassificerer hændelsen som et indbrud, der er eskaleret.",
+    "Jeg er ikke overbevist. Intet andet af værdi er rørt, computeren står stadig på skrivebordet, og de personer, der stod Henrik Vedel nærmest, havde alle noget at vinde – eller noget at skjule. Du har den fulde sagsmappe: kriminalteknik, obduktion, teledata og de første forklaringer.",
+    "Afhør de fire personer af interesse, byg din teori på tavlen, og indsend din slutrapport, når du kan bevise, hvem der gjorde det – og hvordan. Lad være med at gætte. Anklagemyndigheden vil have beviser.",
+  ],
+  objectives: [
+    "Fastlæg det præcise dødstidspunkt.",
+    "Afgør, om indbruddet er ægte.",
+    "Efterprøv eller bryd alibiet for hver person af interesse.",
+    "Identificér gerningspersonen, motivet og fremgangsmåden – og de beviser, der dokumenterer det.",
+  ],
+  keyFacts: [
+    ["Journalnummer", "NSJ-2026-11-0417"],
+    ["Afdøde", "Henrik Vedel, 61 år"],
+    ["Fundet", "Lør. 7. nov. 2026, kl. 08:44"],
+    ["Findested", "Arbejdsværelse, stueetagen"],
+    ["Anmelder", "Camilla Vedel (ægtefælle)"],
+    ["Foreløbig klassifikation", "Indbrud / manddrab"],
+  ],
+};
+
+export const victim: Victim = {
+  name: "Henrik Vedel",
+  age: 61,
+  portrait: "henrik",
+  personal: [
+    ["Født", "14. marts 1965, Esbjerg"],
+    ["Stilling", "Stifter og adm. direktør, Vedel Maritime A/S"],
+    ["Bopæl", "Strandvejen 214, 2900 Hellerup"],
+    ["Civilstand", "Gift med Camilla Vedel (2014)"],
+    ["Børn", "Mikkel Vedel (27), fra første ægteskab"],
+    ["Højde / vægt", "182 cm / 88 kg"],
+  ],
+  background: [
+    "Stiftede Vedel Maritime i 1998 med to befragtede skibe. I dag håndterer selskabet havnelogistik og speditionsopgaver fra hovedkontoret i Nordhavn og har 340 ansatte.",
+    "Hans første hustru, Anne Vedel, døde i 2011. Han giftede sig med Camilla (født Strand), tidligere galleriansvarlig, i 2014.",
+    "Beskrives af kolleger som omhyggelig, privat og kompromisløs over for uærlighed. Han ejede 88 % af Vedel Maritime; økonomidirektør Jonas Brandt ejer de resterende 12 %.",
+    "Protektor for Havnens Børnefond, hvis efterårsgalla Camilla var vært for den aften, han døde. Han meldte afbud samme eftermiddag.",
+  ],
+  lastKnown: [
+    "16:31 — Ringer til Camilla og siger, at han har migræne og springer gallaen over.",
+    "18:52 — Printer et dokument på 14 sider på printeren i arbejdsværelset.",
+    "21:05–21:35 — Får besøg af en yngre mand. Naboen hører hævede stemmer.",
+    "21:52 — Sender en sms til Mikkel.",
+  ],
+  causeOfDeath: "Stumpt traume mod baghovedet (to slag).",
+  foundBy: "Camilla Vedel, lørdag den 7. november ca. kl. 08:42.",
+  linkedItems: ["d-autopsy", "e-smartwatch", "e-study", "d-patrol"],
+};
+
+export const scene: CrimeScene = {
+  address: "Strandvejen 214, 2900 Hellerup — fritliggende villa i to plan med have ned mod Øresund.",
+  description: [
+    "Afdøde blev fundet liggende på maven på gulvet i arbejdsværelset i stueetagen, mellem skrivebordet og bogreolen. Skrivebordsstolen var skubbet tilbage. Skrivebordsskufferne var trukket ud, og papirer lå spredt.",
+    "Arbejdsværelset har en glasdør ud til haveterrassen. En rude ved håndtaget var knust, og døren blev fundet ulåst. Vægpengeskabet bag skrivebordet stod åbent uden tegn på opbrud.",
+    "Hoveddøren var låst (selvlåsende). Tyverialarmen var tilkoblet i tilstanden 'Ude', da Camilla Vedel kom hjem og frakoblede den.",
+  ],
+  zones: [
+    {
+      id: "study",
+      name: "Arbejdsværelse",
+      description: "Afdødes placering, skrivebord, to glas på sidebordet, delvist skoaftryk på parketgulvet.",
+      items: ["e-study", "e-glasses", "e-shoeprint", "e-shelf"],
+      markers: ["1 — Afdøde", "2 — Sidebord / glas", "3 — Skoaftryk", "4 — Bogreol"],
+    },
+    {
+      id: "terrace",
+      name: "Terrassedør",
+      description: "Knust rude ved håndtaget. Glassets fordeling er dokumenteret af kriminalteknikerne.",
+      items: ["e-terrace"],
+      markers: ["5 — Knust rude", "6 — Glas på terrassefliserne"],
+    },
+    {
+      id: "safe",
+      name: "Vægpengeskab",
+      description: "Åbent. Urbakkerne er tomme. Dokumenter ligger stadig i skabet.",
+      items: ["e-safe", "e-insurance"],
+      markers: ["7 — Pengeskab"],
+    },
+    {
+      id: "desk",
+      name: "Skrivebord og skuffer",
+      description: "Skufferne er trukket ud. En aflåst nederste skuffe er urørt.",
+      items: ["e-paternity", "e-lawyer"],
+      markers: ["8 — Aflåst skuffe"],
+    },
+    {
+      id: "hall",
+      name: "Entré",
+      description: "Alarmpanel, antik kommode, stuen med ét brugt glas.",
+      items: ["e-bureau", "e-alarmlog"],
+      markers: ["9 — Kommode", "10 — Alarmpanel"],
+    },
+  ],
+};
+
+export const report: ReportForm = {
+  maxSupportingEvidence: 5,
+  motives: [
+    { id: "inheritance", label: "At sikre en arv, før testamentet blev ændret" },
+    { id: "insurance", label: "At få udbetalt livsforsikringen" },
+    { id: "debt", label: "Desperation efter at være blevet nægtet penge til spillegæld" },
+    { id: "embezzlement", label: "At forhindre afdøde i at afsløre økonomisk svindel i virksomheden" },
+    { id: "affair", label: "Jalousi eller en skjult affære" },
+    { id: "paternity", label: "Vrede over et skjult faderskab" },
+    { id: "robbery", label: "Tyveri af værdigenstande (urene)" },
+  ],
+  methods: [
+    {
+      id: "intruder",
+      label:
+        "En indbrudstyv brød ind gennem terrassedøren i løbet af natten, blev overrasket af afdøde og slog ham ned, før pengeskabet blev tømt.",
+    },
+    {
+      id: "argument",
+      label:
+        "Afdøde blev slået ned under et ophedet skænderi omkring kl. 21:20 og døde kort efter; indbruddet blev iscenesat senere på natten.",
+    },
+    {
+      id: "staged-visitor",
+      label:
+        "En besøgende, som afdøde selv havde inviteret, blev modtaget i arbejdsværelset og slået ned bagfra med den forsvundne bronzestatuette omkring kl. 22:50. Gerningspersonen iscenesatte derefter et indbrud indefra – knuste ruden og tømte pengeskabet – og tilkoblede alarmen med en andens kode på vej ud.",
+    },
+    {
+      id: "key-night",
+      label:
+        "En person med nøgle og alarmkode kom ind efter midnat, dræbte afdøde og forlod huset inden morgenen.",
+    },
+    {
+      id: "poison",
+      label: "Afdødes whisky var tilsat et bedøvende middel, og han blev slået ned, da han mistede bevidstheden.",
+    },
+  ],
+};

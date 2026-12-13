@@ -1,0 +1,80 @@
+/** Player progress types. Shape is storage-agnostic (localStorage now, Supabase later). */
+
+export interface BoardNode {
+  id: string;
+  type: "item" | "suspect" | "victim" | "note" | "theory";
+  /** Item id or suspect id for linked node types. */
+  refId?: string;
+  x: number;
+  y: number;
+  text?: string;
+}
+
+export interface BoardEdge {
+  id: string;
+  from: string;
+  to: string;
+  label?: string;
+}
+
+export interface BoardState {
+  nodes: BoardNode[];
+  edges: BoardEdge[];
+  viewport: { x: number; y: number; zoom: number };
+}
+
+export interface ActivityEntry {
+  at: string; // ISO timestamp
+  type: "start" | "evidence" | "document" | "interrogation" | "unlock" | "board" | "report" | "note";
+  text: string;
+}
+
+export interface SubmittedReport {
+  culpritId: string;
+  motiveId: string;
+  methodId: string;
+  decisiveItemId: string;
+  supportingItemIds: string[];
+  narrative: string;
+  submittedAt: string;
+}
+
+export interface ScoreBreakdown {
+  culprit: { correct: boolean; points: number; max: number };
+  motive: { correct: boolean; points: number; max: number };
+  method: { correct: boolean; points: number; max: number };
+  decisive: { correct: boolean; points: number; max: number };
+  evidence: { matched: string[]; points: number; max: number };
+  thoroughness: { percent: number; points: number; max: number };
+  total: number;
+  solved: boolean;
+  rank: string;
+  overlooked: string[];
+}
+
+export interface CaseProgress {
+  caseId: string;
+  status: "not_started" | "active" | "closed";
+  startedAt?: string;
+  lastPlayedAt?: string;
+  playSeconds: number;
+  flags: string[];
+  /** Items that have been unlocked (discovered). */
+  discovered: string[];
+  /** Items opened at least once. */
+  viewed: string[];
+  relevant: string[];
+  notes: Record<string, string>;
+  notebook: string;
+  askedQuestions: string[];
+  board: BoardState;
+  report?: SubmittedReport;
+  score?: ScoreBreakdown;
+  activity: ActivityEntry[];
+}
+
+export interface GameSave {
+  version: 1;
+  currentCaseId?: string;
+  cases: Record<string, CaseProgress>;
+}

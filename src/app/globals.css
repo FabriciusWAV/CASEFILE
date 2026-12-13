@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-ink-950: #08090b;
+  --color-ink-900: #0d0f12;
+  --color-ink-850: #121418;
+  --color-ink-800: #171a1f;
+  --color-ink-750: #1c2026;
+  --color-ink-700: #252a31;
+  --color-ink-600: #323840;
+  --color-ink-500: #4a515b;
+  --color-ink-400: #6b737e;
+  --color-ink-300: #8f97a2;
+  --color-ink-200: #b9bfc7;
+  --color-ink-100: #dfe2e6;
+  --color-ink-50: #f1f2f4;
+
+  --color-signal-700: #7d1a20;
+  --color-signal-600: #a4232b;
+  --color-signal-500: #c8323a;
+  --color-signal-400: #e0525a;
+  --color-signal-300: #f08a8f;
+
+  --color-amber-cf: #c9a14a;
+  --color-ok: #4f9d74;
+
+  --color-paper: #ebe7de;
+  --color-paper-ink: #1f1d1a;
+  --color-paper-line: #cfc9bc;
+
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-slide-up: slide-up 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+html, body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+}
+
+body {
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--color-signal-600); color: white; }
+
+/* Scrollbars */
+* { scrollbar-width: thin; scrollbar-color: var(--color-ink-600) transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: var(--color-ink-600); border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.paper {
+  background-color: var(--color-paper);
+  color: var(--color-paper-ink);
+  background-image: radial-gradient(rgba(0,0,0,0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 20px 50px -20px rgba(0,0,0,0.8);
+}
+
+.cork {
+  background-color: #1a1713;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1.5px),
+    radial-gradient(rgba(0,0,0,0.25) 1px, transparent 1.5px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+.focus-ring { outline: none; }
+.focus-ring:focus-visible { box-shadow: 0 0 0 2px var(--color-signal-500); }
