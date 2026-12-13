@@ -1,0 +1,220 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Crown, Send, Vote, Users } from "lucide-react";
+import { useRoom } from "@/lib/collab/RoomProvider";
+import { majority, useLeader, useVotes } from "@/lib/collab/team";
+import type { TeamReportData, VoteData } from "@/lib/collab/types";
+import { useCase } from "@/lib/game/store";
+import { scoreReport } from "@/lib/game/scoring";
+import type { SubmittedReport } from "@/types/progress";
+import type { CaseData } from "@/types/case";
+import { Button, Panel, PanelHeader, cx } from "@/components/ui/primitives";
+
+/** When the leader hands in the team report, every member's case closes with that report. */
+export function TeamReportSync({ caseId }: { caseId: string }) {
+  const room = useRoom();
+  const { data, progress, ready, submit, logActivity } = useCase(caseId);
+  const rec = room.records.get("teamReport:final");
+  const busy = useRef(false);
+
+  useEffect(() => {
+    if (!room.shared || !ready || !data || !rec || rec.deleted || progress.report || busy.current) return;
+    const team = rec.data as TeamReportData;
+    // A player who restarted the case after the team report keeps playing their new round.
+    if (progress.startedAt && team.report.submittedAt < progress.startedAt) return;
+    busy.current = true;
+    data
+      .loadSolution()
+      .then((solution) => {
+        submit(team.report, scoreReport(data, solution, team.report, progress));
+        logActivity({ type: "report", text: `Holdets slutrapport afleveret af ${team.submittedBy}` });
+      })
+      .finally(() => {
+        busy.current = false;
+      });
+  }, [room.shared, ready, data, rec, progress, submit, logActivity]);
+
+  return null;
+}
+
+export function useTeamReport() {
+  const room = useRoom();
+  const rec = room.records.get("teamReport:final");
+  return rec && !rec.deleted ? (rec.data as TeamReportData) : null;
+}
+
+export interface ReportDraft {
+  culprit: string;
+  motive: string;
+  method: string;
+  decisive: string;
+  supporting: string[];
+}
+
+/**
+ * Team version of the report sidebar: everybody votes with their own draft,
+ * the leader sees the tally and hands in one report for the whole team.
+ */
+export function TeamVotePanel({
+  data,
+  draft,
+  narrative,
+  onApply,
+}: {
+  data: CaseData;
+  draft: ReportDraft;
+  narrative: string;
+  onApply: (d: ReportDraft) => void;
+}) {
+  const room = useRoom();
+  const lead = useLeader();
+  const { votes, mine, cast, withdraw } = useVotes();
+  const [confirming, setConfirming] = useState(false);
+  const [justVoted, setJustVoted] = useState(false);
+
+  const culpritTally = majority(votes.map((v) => v.data.culpritId));
+  const top = {
+    culprit: culpritTally.value ?? "",
+    motive: majority(votes.map((v) => v.data.motiveId)).value ?? "",
+    method: majority(votes.map((v) => v.data.methodId)).value ?? "",
+    decisive: majority(votes.map((v) => v.data.decisiveItemId)).value ?? "",
+    // Supporting evidence: the items most voters cited, up to the case maximum.
+    supporting: (() => {
+      const c = new Map<string, number>();
+      votes.forEach((v) => v.data.supportingItemIds?.forEach((id) => c.set(id, (c.get(id) ?? 0) + 1)));
+      return [...c.entries()].sort((a, b) => b[1] - a[1]).slice(0, data.report.maxSupportingEvidence).map(([id]) => id);
+    })(),
+  };
+
+  const vote: VoteData = {
+    culpritId: draft.culprit,
+    motiveId: draft.motive || undefined,
+    methodId: draft.method || undefined,
+    decisiveItemId: draft.decisive || undefined,
+    supportingItemIds: draft.supporting,
+  };
+  const voteChanged =
+    !!mine &&
+    (mine.data.culpritId !== vote.culpritId ||
+      mine.data.motiveId !== vote.motiveId ||
+      mine.data.methodId !== vote.methodId ||
+      mine.data.decisiveItemId !== vote.decisiveItemId ||
+      (mine.data.supportingItemIds ?? []).join() !== draft.supporting.join());
+
+  const complete = draft.culprit && draft.motive && draft.method && draft.decisive && draft.supporting.length > 0;
+  const onlineIds = new Set([room.me.id, ...room.peers.map((p) => p.id)]);
+  const onlineVoted = votes.filter((v) => onlineIds.has(v.author)).length;
+  const name = (id: string) => data.suspects.find((s) => s.id === id)?.name ?? id;
+
+  const submitTeam = () => {
+    const report: SubmittedReport = {
+      culpritId: draft.culprit,
+      motiveId: draft.motive,
+      methodId: draft.method,
+      decisiveItemId: draft.decisive,
+      supportingItemIds: draft.supporting,
+      narrative,
+      submittedAt: new Date().toISOString(),
+    };
+    room.upsert<TeamReportData>("teamReport", "final", { report, submittedBy: room.me.name, votes: votes.length });
+  };
+
+  return (
+    <Panel data-testid="team-vote">
+      <PanelHeader title="Holdets afstemning" icon={<Users size={13} />} />
+      <div className="space-y-4 p-4 text-sm">
+        <div>
+          <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold tracking-[0.14em] text-ink-500 uppercase">
+            Gerningsperson
+            <span className="font-normal tracking-normal normal-case">
+              {votes.length} stemme{votes.length === 1 ? "" : "r"} · {onlineVoted}/{onlineIds.size} online har stemt
+            </span>
+          </div>
+          {votes.length === 0 ? (
+            <p className="text-xs text-ink-500">Ingen har stemt endnu.</p>
+          ) : (
+            <ul className="space-y-1.5" data-testid="vote-tally">
+              {data.suspects
+                .map((s) => ({ s, voters: votes.filter((v) => v.data.culpritId === s.id) }))
+                .filter((x) => x.voters.length > 0)
+                .sort((a, b) => b.voters.length - a.voters.length)
+                .map(({ s, voters }) => (
+                  <li key={s.id}>
+                    <div className="flex items-center justify-between text-[13px] text-ink-100">
+                      {s.name}
+                      <span className="font-mono text-xs text-ink-300">{voters.length}</span>
+                    </div>
+                    <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-ink-800">
+                      <div className="h-full bg-signal-500" style={{ width: `${(voters.length / votes.length) * 100}%` }} />
+                    </div>
+                    <div className="mt-0.5 truncate text-[11px] text-ink-500">{voters.map((v) => (v.author === room.me.id ? "dig" : v.authorName)).join(", ")}</div>
+                  </li>
+                ))}
+            </ul>
+          )}
+        </div>
+
+        <div className="space-y-2">
+          <Button
+            className="w-full"
+            disabled={!draft.culprit || (!!mine && !voteChanged)}
+            onClick={() => {
+              cast(vote);
+              setJustVoted(true);
+              setTimeout(() => setJustVoted(false), 1600);
+            }}
+            data-testid="cast-vote"
+          >
+            <Vote size={15} /> {justVoted ? "Stemme afgivet" : mine ? (voteChanged ? "Opdatér min stemme" : "Du har stemt") : "Afgiv stemme"}
+          </Button>
+          {mine && (
+            <button onClick={withdraw} className="w-full text-center text-[11px] text-ink-500 hover:text-ink-300">
+              Træk min stemme tilbage
+            </button>
+          )}
+          {!draft.culprit && <p className="text-[11px] text-ink-500">Vælg mindst en gerningsperson for at stemme.</p>}
+          {votes.length > 0 && (
+            <Button variant="ghost" className="w-full border-ink-700 text-xs" onClick={() => onApply(top)} data-testid="apply-majority">
+              Udfyld med holdets flertal
+            </Button>
+          )}
+        </div>
+
+        <div className="border-t border-ink-700 pt-4">
+          {lead.isLeader ? (
+            !confirming ? (
+              <Button variant="primary" className="w-full" disabled={!complete || votes.length === 0} onClick={() => setConfirming(true)} data-testid="submit-team">
+                <Crown size={15} /> Indsend holdets rapport
+              </Button>
+            ) : (
+              <div className="space-y-2 animate-fade-in">
+                {top.culprit && draft.culprit !== top.culprit && (
+                  <p className="text-xs text-signal-300">Rapporten peger på {name(draft.culprit)}, men flertallet stemte på {name(top.culprit)}.</p>
+                )}
+                {onlineVoted < onlineIds.size && <p className="text-xs text-amber-cf">Ikke alle online har stemt endnu.</p>}
+                <p className="text-xs text-amber-cf">Sagen lukkes for hele holdet, og rapporten kan ikke ændres.</p>
+                <div className="flex gap-2">
+                  <Button variant="primary" className="flex-1" onClick={submitTeam} data-testid="confirm-team">
+                    <Send size={14} /> Ja, indsend
+                  </Button>
+                  <Button variant="ghost" onClick={() => setConfirming(false)}>
+                    Annullér
+                  </Button>
+                </div>
+              </div>
+            )
+          ) : (
+            <p className={cx("flex items-start gap-2 text-xs", lead.leader ? "text-ink-400" : "text-amber-cf")}>
+              <Crown size={13} className="mt-0.5 shrink-0" />
+              {lead.leader
+                ? `${lead.leader.name} er holdets leder og afleverer rapporten med det, I er blevet enige om.`
+                : "Holdet har ingen leder. Åbn Hold i topbjælken for at blive leder."}
+            </p>
+          )}
+          {lead.isLeader && !complete && <p className="mt-2 text-[11px] text-ink-500">Udfyld punkt 1–5 – fx med holdets flertal – før du indsender.</p>}
+        </div>
+      </div>
+    </Panel>
+  );
+}

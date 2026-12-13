@@ -63,6 +63,10 @@ export function RoomProvider({ caseId, children }: { caseId: string; children: R
   const [statusDetail, setStatusDetail] = useState<string>();
   const [view, setView] = useState("overview");
   const transportRef = useRef<RoomTransport | null>(null);
+  /** Set by createRoom: the creator becomes team leader once the new room is live. */
+  const pendingLeader = useRef(false);
+  /** The room whose connection is actually live (status alone may still describe the previous room). */
+  const [liveRoom, setLiveRoom] = useState<string | null>(null);
   const meRef = useRef<Investigator | null>(null);
   meRef.current = me;
 
@@ -106,6 +110,7 @@ export function RoomProvider({ caseId, children }: { caseId: string; children: R
         if (!alive) return;
         setStatus(s);
         setStatusDetail(d);
+        setLiveRoom(s === "live" ? room : null);
       },
     })
       .then((initial) => {
@@ -156,6 +161,12 @@ export function RoomProvider({ caseId, children }: { caseId: string; children: R
   );
 
   const upsert = useCallback(<T,>(c: Collection, id: string, data: T) => write(c, id, data), [write]);
+
+  useEffect(() => {
+    if (status !== "live" || liveRoom !== room || !pendingLeader.current || !me || !shared) return;
+    pendingLeader.current = false;
+    write("role", "leader", { investigatorId: me.id, name: me.name });
+  }, [status, liveRoom, room, me, shared, write]);
   const remove = useCallback((c: Collection, id: string) => write(c, id, null, true), [write]);
 
   const list = useCallback(
@@ -208,6 +219,7 @@ export function RoomProvider({ caseId, children }: { caseId: string; children: R
 
   const createRoom = useCallback(() => {
     const c = newRoomCode();
+    pendingLeader.current = true;
     joinRoom(c);
     return c;
   }, [joinRoom]);

@@ -37,6 +37,11 @@ Lokalt: `GITHUB_PAGES=true NEXT_BASE_PATH=/CASEFILE npm run build`.
   tidsfilter, egne markeringer og kortnåle, "Til tavle" for ethvert sted.
 - **Multiplayer** – delte rum med rumkode/invitationslink: markeringer, noter, alibi-vurderinger,
   efterforskningstavlen og fund synkroniseres live (Supabase Realtime), og man ser hinandens valgte steder.
+  - **Holdchat** (knappen "Hold" i topbjælken) med ulæst-tæller; koder som E-20 bliver til links.
+  - **Kommentarer** på sagens steder, egne markeringer og kort på tavlen.
+  - **Roller**: den, der opretter rummet, er leder og kan give rollen videre. Er lederen væk, kan en anden tage over.
+  - **Fælles slutrapport**: alle stemmer, lederen kan udfylde med holdets flertal og indsender én rapport,
+    som lukker sagen for hele holdet.
 - **Bevissystem** – 28 beviser og 9 dokumenter i original form (rapporter, mails, sms, kvitteringer, logs,
   pulsgraf, fotos). Markér som relevant, skriv noter. Nyt materiale låses op gennem efterforskningen.
 - **Afhøringer** – forgrenede spørgsmål (45 i alt). Svar åbner nye spørgsmål, konfrontationer og beviser.

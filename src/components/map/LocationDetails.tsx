@@ -18,6 +18,7 @@ import { locationPhoto } from "@/lib/media";
 import { Portrait } from "@/components/visuals/Portrait";
 import { Badge, Button, cx } from "@/components/ui/primitives";
 import { MARKER_COLORS } from "./markerStyle";
+import { Comments } from "@/components/collab/Chat";
 
 export interface DetailActions {
   onBack: () => void;
@@ -232,6 +233,11 @@ export function CaseLocationDetails({ loc, data, flags, discovered, a }: { loc: 
           className="focus-ring w-full resize-y rounded-[4px] border border-ink-700 bg-ink-850 p-2 text-[13px] text-ink-100 placeholder:text-ink-500"
         />
       </Section>
+      {room.shared && (
+        <div className="border-t border-ink-800 px-4 py-3">
+          <Comments target={{ kind: "location", id: loc.id, label: loc.name }} />
+        </div>
+      )}
     </div>
   );
 }
@@ -388,6 +394,11 @@ export function MarkerDetails({ id, data, discovered, a }: { id: string; data: C
           className="focus-ring w-full resize-y rounded-[4px] border border-ink-700 bg-ink-850 p-2 text-[13px] text-ink-100 placeholder:text-ink-500"
         />
       </Section>
+      {room.shared && (
+        <div className="border-b border-ink-800 px-4 py-3">
+          <Comments target={{ kind: "marker", id, label: m.name }} />
+        </div>
+      )}
       <div className="px-4 py-3">
         <Button
           variant="danger"

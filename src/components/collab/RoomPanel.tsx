@@ -136,7 +136,7 @@ export function RoomDialog({ onClose }: { onClose: () => void }) {
               <p className="flex items-start gap-2 rounded-[4px] border border-ink-700 p-2.5 text-xs text-ink-400">
                 <Radio size={14} className="mt-0.5 shrink-0 text-ink-300" />
                 {room.transport === "supabase"
-                  ? "Kortmarkeringer, alibi-vurderinger, tavlen og fund synkroniseres live mellem alle i rummet."
+                  ? "Kortmarkeringer, alibi-vurderinger, tavlen, fund, chat og stemmer synkroniseres live mellem alle i rummet."
                   : "Supabase er ikke konfigureret i denne build – rummet synkroniserer kun mellem faner i denne browser."}
                 {room.status === "error" && <span className="text-signal-300"> Forbindelsesfejl: {room.statusDetail}</span>}
               </p>
@@ -147,7 +147,7 @@ export function RoomDialog({ onClose }: { onClose: () => void }) {
           ) : (
             <div className="space-y-3">
               <p className="text-ink-300">
-                Efterforsk sammen: alle i et rum deler kortmarkeringer, alibi-vurderinger, efterforskningstavlen og nye fund i realtid. Slutrapporten skriver hver efterforsker selv.
+                Efterforsk sammen: alle i et rum deler kortmarkeringer, alibi-vurderinger, efterforskningstavlen og nye fund i realtid, og I kan skrive sammen i holdchatten. Den, der opretter rummet, bliver leder. Alle stemmer om gerningspersonen, og lederen indsender holdets slutrapport.
               </p>
               <Button variant="primary" className="w-full" onClick={() => room.createRoom()}>
                 <Users size={14} /> Opret delt rum

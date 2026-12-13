@@ -11,6 +11,8 @@ import { investigationProgress } from "@/lib/game/progression";
 import { formatDuration } from "@/lib/format";
 import { Portrait } from "@/components/visuals/Portrait";
 import { Badge, Button, ButtonLink, PageHeader, Panel, PanelHeader, cx } from "@/components/ui/primitives";
+import { useRoom } from "@/lib/collab/RoomProvider";
+import { TeamVotePanel, useTeamReport } from "@/components/collab/TeamReport";
 
 export default function ReportPage() {
   const { progress } = useActiveCase();
@@ -23,6 +25,7 @@ export default function ReportPage() {
 
 function ReportForm() {
   const { data, progress, submit } = useActiveCase();
+  const room = useRoom();
   const [culprit, setCulprit] = useState("");
   const [motive, setMotive] = useState("");
   const [method, setMethod] = useState("");
@@ -61,7 +64,11 @@ function ReportForm() {
       <PageHeader
         eyebrow="11 · Slutrapport"
         title="Indstilling til anklagemyndigheden"
-        description="Når du indsender rapporten, lukkes sagen, og din opklaring sammenholdes med de faktiske omstændigheder. Rapporten kan ikke ændres efter indsendelse."
+        description={
+          room.shared
+            ? "I et delt rum stemmer alle på deres bud, og lederen indsender én rapport for hele holdet. Derefter lukkes sagen for alle og sammenholdes med de faktiske omstændigheder."
+            : "Når du indsender rapporten, lukkes sagen, og din opklaring sammenholdes med de faktiske omstændigheder. Rapporten kan ikke ændres efter indsendelse."
+        }
       />
 
       {p.percent < 60 && (
@@ -169,6 +176,7 @@ function ReportForm() {
               <Summary label="Afgørende" value={data.items.find((i) => i.id === decisive)?.code} />
               <Summary label="Beviser" value={supporting.length ? supporting.map((id) => data.items.find((i) => i.id === id)?.code).join(", ") : undefined} />
             </dl>
+            {!room.shared && (
             <div className="border-t border-ink-700 p-4">
               {!confirming ? (
                 <Button variant="primary" className="w-full" disabled={!complete} onClick={() => setConfirming(true)}>
@@ -189,7 +197,26 @@ function ReportForm() {
               )}
               {!complete && <p className="mt-2 text-[11px] text-ink-500">Udfyld punkt 1–5 for at indsende.</p>}
             </div>
+            )}
           </Panel>
+          {room.shared && (
+            <div className="mt-4">
+              <TeamVotePanel
+                data={data}
+                narrative={narrative}
+                draft={{ culprit, motive, method, decisive, supporting }}
+                onApply={(d) => {
+                  setCulprit(d.culprit);
+                  setMotive(d.motive);
+                  setMethod(d.method);
+                  // Only material this player has unlocked can be selected.
+                  const own = new Set(progress.discovered);
+                  setDecisive(own.has(d.decisive) ? d.decisive : "");
+                  setSupporting(d.supporting.filter((id) => own.has(id)).slice(0, max));
+                }}
+              />
+            </div>
+          )}
           <div className="mt-3 flex items-center gap-2 px-1 text-[11px] text-ink-500">
             <Lock size={11} /> Løsningen er forseglet indtil indsendelse.
           </div>
@@ -260,6 +287,7 @@ function Debrief() {
 
   const r = progress.report!;
   const s = progress.score!;
+  const team = useTeamReport();
   if (!sol) return <div className="py-20 text-center font-mono text-xs tracking-widest text-ink-500 uppercase">Åbner forseglet løsning …</div>;
 
   const culprit = data.suspects.find((x) => x.id === sol.culpritId)!;
@@ -301,6 +329,11 @@ function Debrief() {
             <div className="mt-4 flex flex-wrap gap-4 text-xs text-ink-400">
               <span>Efterforskningstid: <span className="text-ink-200">{formatDuration(progress.playSeconds)}</span></span>
               <span>Materiale gennemgået: <span className="text-ink-200">{s.thoroughness.percent}%</span></span>
+              {team && (
+                <span data-testid="team-report-note">
+                  Holdets rapport: <span className="text-ink-200">afleveret af {team.submittedBy} · {team.votes} stemme{team.votes === 1 ? "" : "r"}</span>
+                </span>
+              )}
               {s.hints && s.hints.used > 0 && (
                 <span data-testid="hint-penalty">
                   Konkrete hints: <span className="text-ink-200">{s.hints.used} (−{s.hints.points} point)</span>

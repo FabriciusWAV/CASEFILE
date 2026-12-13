@@ -17,6 +17,8 @@ import { Notebook } from "./Notebook";
 import { HintDialog } from "./HintDialog";
 import { IntroDialog, introSeen } from "./IntroDialog";
 import { AmbienceToggle } from "./AmbienceToggle";
+import { TeamButton } from "@/components/collab/Chat";
+import { TeamReportSync } from "@/components/collab/TeamReport";
 import { useRoom } from "@/lib/collab/RoomProvider";
 import { RoomBadge } from "@/components/collab/RoomPanel";
 
@@ -192,6 +194,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
                 </span>
                 materiale gennemgået
               </span>
+              <TeamButton />
               <AmbienceToggle />
               <span className="flex items-center gap-1.5 font-mono text-ink-300 tabular">
                 <Clock size={13} className={progress.status === "active" ? "text-signal-400" : ""} />
@@ -212,6 +215,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
         </div>
       </div>
       {openItemId && <ItemViewer caseId={caseId} itemId={openItemId} onClose={closeItem} />}
+      <TeamReportSync caseId={caseId} />
       {introOpen && <IntroDialog onClose={() => setIntroOpen(false)} />}
       {hintOpen && <HintDialog caseId={caseId} onClose={() => setHintOpen(false)} />}
       {notebookOpen && <Notebook caseId={caseId} onClose={() => setNotebookOpen(false)} onOpenItem={(id) => { setNotebookOpen(false); setOpenItemId(id); }} />}

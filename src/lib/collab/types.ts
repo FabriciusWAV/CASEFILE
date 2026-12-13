@@ -6,9 +6,11 @@
  * different markers never overwrite each other.
  */
 import type { LngLat, MarkerKind } from "@/types/geo";
-import type { BoardEdge, BoardNode } from "@/types/progress";
+import type { BoardEdge, BoardNode, SubmittedReport } from "@/types/progress";
 
-export type Collection = "marker" | "locationNote" | "alibiTag" | "alibiNote" | "selection" | "boardNode" | "boardEdge" | "progress";
+export type Collection =
+  | "marker" | "locationNote" | "alibiTag" | "alibiNote" | "selection" | "boardNode" | "boardEdge" | "progress"
+  | "chat" | "role" | "vote" | "teamReport";
 
 export interface SharedRecord<T = unknown> {
   room: string;
@@ -86,3 +88,39 @@ export interface ProgressData {
 
 export type BoardNodeData = BoardNode;
 export type BoardEdgeData = BoardEdge;
+
+/* ---------------- team play ---------------- */
+
+/** What a chat message or comment is about. Comments are chat messages with a ref. */
+export interface ChatRef {
+  kind: "location" | "marker" | "node" | "item";
+  id: string;
+  label: string;
+}
+
+export interface ChatData {
+  text: string;
+  ref?: ChatRef;
+}
+
+/** Record "role"/"leader": who leads the team. The leader hands in the team report. */
+export interface LeaderData {
+  investigatorId: string;
+  name: string;
+}
+
+/** One vote per investigator (record id = investigator id). */
+export interface VoteData {
+  culpritId: string;
+  motiveId?: string;
+  methodId?: string;
+  decisiveItemId?: string;
+  supportingItemIds?: string[];
+}
+
+/** Record "teamReport"/"final": the report the leader handed in for the whole team. */
+export interface TeamReportData {
+  report: SubmittedReport;
+  submittedBy: string;
+  votes: number;
+}

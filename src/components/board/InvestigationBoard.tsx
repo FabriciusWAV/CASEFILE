@@ -13,6 +13,9 @@ import type { CaseData } from "@/types/case";
 import { Scene } from "@/components/visuals/Scene";
 import { Portrait } from "@/components/visuals/Portrait";
 import { Button, cx } from "@/components/ui/primitives";
+import { Comments } from "@/components/collab/Chat";
+import { useRoom } from "@/lib/collab/RoomProvider";
+import { useComments } from "@/lib/collab/team";
 
 const NODE_W: Record<BoardNode["type"], number> = { item: 176, suspect: 140, victim: 140, note: 190, theory: 240, location: 184, event: 196, period: 200 };
 
@@ -247,6 +250,18 @@ export function InvestigationBoard({ data, board: saved, discovered, flags, plac
 
   const availableItems = data.items.filter((i) => discovered.includes(i.id));
   const selectedEdge = selected?.type === "edge" ? board.edges.find((e) => e.id === selected.id) : undefined;
+  const selectedNode = selected?.type === "node" ? board.nodes.find((n) => n.id === selected.id) : undefined;
+  const nodeLabel = (n: BoardNode) => {
+    if (n.type === "item") {
+      const i = data.items.find((x) => x.id === n.refId);
+      return i ? `${i.code} ${i.title}` : "Materiale";
+    }
+    if (n.type === "suspect") return data.suspects.find((x) => x.id === n.refId)?.name ?? "Person";
+    if (n.type === "victim") return data.victim.name;
+    const t = (n.text ?? n.subtitle ?? "").trim();
+    const kind = n.type === "note" ? "Note" : n.type === "theory" ? "Teori" : n.type === "location" ? "Sted" : n.type === "event" ? "Hændelse" : "Kort";
+    return t ? `${kind}: ${t.slice(0, 40)}` : kind;
+  };
 
   return (
     <div className="flex h-[calc(100vh-11rem)] min-h-[560px] overflow-hidden rounded-md border border-ink-700">
@@ -462,6 +477,8 @@ export function InvestigationBoard({ data, board: saved, discovered, flags, plac
           </div>
         )}
 
+        {selectedNode && <NodeComments node={selectedNode} label={nodeLabel(selectedNode)} />}
+
         <div className="pointer-events-none absolute right-3 bottom-3 hidden items-center gap-1.5 rounded bg-black/50 px-2 py-1 font-mono text-[10px] text-ink-300 lg:flex">
           <ZoomIn size={11} /> Scroll for zoom · træk baggrund for at panorere · Del fjerner valgt
         </div>
@@ -473,6 +490,27 @@ export function InvestigationBoard({ data, board: saved, discovered, flags, plac
           </Button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Team comments on the selected card (shared rooms only). */
+function NodeComments({ node, label }: { node: BoardNode; label: string }) {
+  const room = useRoom();
+  const [open, setOpen] = useState(false);
+  const { thread } = useComments({ kind: "node", id: node.id });
+  if (!room.shared) return null;
+  return (
+    <div className="absolute bottom-3 left-3 z-10 w-80 max-w-[calc(100%-1.5rem)] rounded-md border border-ink-600 bg-ink-900/95 shadow-lg" onPointerDown={(e) => e.stopPropagation()} onWheel={(e) => e.stopPropagation()}>
+      <button onClick={() => setOpen(!open)} className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-ink-200" data-testid="node-comments-toggle">
+        <span className="truncate font-medium">{label}</span>
+        <span className="ml-auto shrink-0 text-ink-400">{thread.length ? `${thread.length} kommentar${thread.length === 1 ? "" : "er"}` : "Kommentér"}</span>
+      </button>
+      {open && (
+        <div className="border-t border-ink-700 p-3">
+          <Comments target={{ kind: "node", id: node.id, label }} />
+        </div>
+      )}
     </div>
   );
 }
@@ -618,6 +656,7 @@ function NodeCard({
     <div
       className={cx("group absolute", linkTarget && "cursor-crosshair")}
       style={{ left: n.x, top: n.y, width: w, transform: `rotate(${rot * 0.6}deg)` }}
+      data-node-id={n.id}
       onPointerDown={onPointerDown}
     >
       <div className={cx("relative transition-shadow", selected && "outline-2 outline-offset-4 outline-signal-400", linking && "outline-2 outline-offset-4 outline-dashed outline-signal-400", linkTarget && "hover:outline-2 hover:outline-offset-4 hover:outline-signal-300")}>

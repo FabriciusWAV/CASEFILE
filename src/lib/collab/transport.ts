@@ -138,6 +138,8 @@ export class SupabaseTransport implements RoomTransport {
   readonly kind = "supabase" as const;
   private client: import("@supabase/supabase-js").SupabaseClient | null = null;
   private channel: import("@supabase/supabase-js").RealtimeChannel | null = null;
+  private me: Peer | null = null;
+  private heartbeat: ReturnType<typeof setInterval> | null = null;
 
   /**
    * Records are read and written through security-definer RPCs (the table itself is
@@ -170,11 +172,28 @@ export class SupabaseTransport implements RoomTransport {
       .subscribe((status) => {
         if (status === "SUBSCRIBED") {
           h.onStatus("live", "supabase");
-          void this.channel?.track(me);
+          this.me = this.me ?? me;
+          void this.channel?.track(this.me);
+          // Close the gap between the initial read and the subscription: anything written
+          // in between was broadcast before we listened.
+          void this.resync(room, h, true);
+          // Presence joins are occasionally missed; re-announcing keeps every member's list complete.
+          // and a periodic re-read catches any record whose broadcast was missed (last-writer-wins merges it).
+          if (!this.heartbeat)
+            this.heartbeat = setInterval(() => {
+              if (this.me) void this.channel?.track(this.me);
+              void this.resync(room, h);
+            }, 20000);
         } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") h.onStatus("error", status);
         else if (status === "CLOSED") h.onStatus("offline");
       });
     return ((data ?? []) as Row[]).map(fromRow);
+  }
+
+  private async resync(room: string, h: TransportHandlers, force = false) {
+    if (!this.client || (!force && typeof document !== "undefined" && document.visibilityState !== "visible")) return;
+    const { data, error } = await this.client.rpc("get_room_records", { p_room: room });
+    if (!error) ((data ?? []) as Row[]).forEach((row) => h.onRecord(fromRow(row)));
   }
 
   async publish(r: SharedRecord) {
@@ -194,10 +213,13 @@ export class SupabaseTransport implements RoomTransport {
   }
 
   updatePresence(me: Peer) {
+    this.me = me;
     void this.channel?.track(me);
   }
 
   disconnect() {
+    if (this.heartbeat) clearInterval(this.heartbeat);
+    this.heartbeat = null;
     if (this.channel) void this.client?.removeChannel(this.channel);
     this.channel = null;
   }
