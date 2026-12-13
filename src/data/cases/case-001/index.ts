@@ -4,6 +4,7 @@ import { suspects } from "./suspects";
 import { items } from "./items";
 import { interrogations } from "./interrogations";
 import { timeline } from "./timeline";
+import { geo } from "./geo";
 
 export const case001: CaseData = {
   meta,
@@ -15,6 +16,7 @@ export const case001: CaseData = {
   interrogations,
   timeline,
   report,
+  geo,
   // Separate chunk: the truth is never shipped to the UI before submission.
   loadSolution: () => import("./solution").then((m) => m.default),
 };

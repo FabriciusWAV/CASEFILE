@@ -10,6 +10,8 @@
  * explicitly by interrogation answers (`setsFlags`).
  */
 
+import type { CaseGeo } from "./geo";
+
 export type Flag = string;
 
 export interface Condition {
@@ -299,6 +301,8 @@ export interface CaseData {
   interrogations: Interrogation[];
   timeline: TimelineEvent[];
   report: ReportForm;
+  /** Real-world geography of the case (fictional locations on real coordinates). */
+  geo: CaseGeo;
   /** Loaded lazily, only after a report has been submitted. */
   loadSolution: () => Promise<CaseSolution>;
 }

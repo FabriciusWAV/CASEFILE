@@ -232,7 +232,7 @@ export const items: CaseItem[] = [
     id: "e-alarmlog",
     code: "E-08",
     kind: "evidence",
-    title: "Alarmlog – Strandvejen 214",
+    title: "Alarmlog – Kystlunden 4",
     category: "Digitalt spor",
     datetime: "Fre. 6. – lør. 7. nov. 2026",
     location: "Alarmcentral, Nordisk Alarmservice A/S",
@@ -244,7 +244,7 @@ export const items: CaseItem[] = [
       "Se D-04 for brugerliste og beskrivelse af zonerne.",
     ],
     content: [
-      { type: "heading", text: "Hændelseslog — Anlæg 20-4471-H (Strandvejen 214)" },
+      { type: "heading", text: "Hændelseslog — Anlæg 20-4471-H (Kystlunden 4)" },
       {
         type: "table",
         columns: ["Dato", "Tid", "Hændelse", "Bruger", "Panel"],
@@ -302,7 +302,7 @@ export const items: CaseItem[] = [
     title: "Vidneforklaring: Ellen Krogh (nabo)",
     category: "Vidneudsagn",
     datetime: "Lør. 7. nov. 2026, 12:30",
-    location: "Strandvejen 216",
+    location: "Kystlunden 6",
     source: "Politiassistent M. Juhl",
     summary: "Naboen hørte et skænderi, så en taxa og senere en parkeret bil.",
     observations: [
@@ -315,7 +315,7 @@ export const items: CaseItem[] = [
         type: "fields",
         rows: [
           ["Vidne", "Ellen Krogh, f. 1955"],
-          ["Adresse", "Strandvejen 216, 2900 Hellerup"],
+          ["Adresse", "Kystlunden 6, 2900 Hellerup"],
           ["Afhørt af", "Politiassistent Mette Juhl"],
           ["Tid/sted", "07.11.2026 kl. 12:30, vidnets bopæl"],
         ],
@@ -330,7 +330,7 @@ export const items: CaseItem[] = [
       },
       {
         type: "paragraph",
-        text: "Ved halv elleve-tiden, 'lige efter vejrudsigten', lukkede hun hunden ud i forhaven. Det regnede. Hun lagde mærke til en mørk bil, der holdt parkeret ved hækken på hjørnet af Skovgårdsvej, med slukkede lygter. Hun så ingen i bilen. Hun har ikke set bilen før.",
+        text: "Ved halv elleve-tiden, 'lige efter vejrudsigten', lukkede hun hunden ud i forhaven. Det regnede. Hun lagde mærke til en mørk bil, der holdt parkeret ved hækken på hjørnet af Kystlunden og Strandvejen, med slukkede lygter. Hun så ingen i bilen. Hun har ikke set bilen før.",
       },
       {
         type: "paragraph",
@@ -512,8 +512,8 @@ export const items: CaseItem[] = [
         merchant: "ØRESUND TAXA ApS",
         sub: ["Vogn 2217 — Kvittering", "Bestilt via app 06.11.2026 21:38"],
         lines: [
-          ["Afhentning", "21:41  Strandvejen 214, Hellerup"],
-          ["Aflevering", "22:03  Nørrebrogade 160, Kbh. N"],
+          ["Afhentning", "21:41  Kystlunden 4, Hellerup"],
+          ["Aflevering", "22:03  Ravnehusgade 16, Kbh. N"],
           ["Distance", "11,8 km"],
           ["Kunde", "Mikkel Vedel"],
         ],
@@ -526,9 +526,9 @@ export const items: CaseItem[] = [
         columns: ["Tid", "Sted", "Beløb"],
         rows: [
           ["22:03", "Øresund Taxa", "312,00 kr."],
-          ["22:14", "Bodega Ravnen, Nørrebrogade 160", "148,00 kr."],
-          ["23:31", "Bodega Ravnen, Nørrebrogade 160", "236,00 kr."],
-          ["01:48", "Bodega Ravnen, Nørrebrogade 160", "95,00 kr."],
+          ["22:14", "Bodega Ravnen, Ravnehusgade 16", "148,00 kr."],
+          ["23:31", "Bodega Ravnen, Ravnehusgade 16", "236,00 kr."],
+          ["01:48", "Bodega Ravnen, Ravnehusgade 16", "95,00 kr."],
         ],
       },
     ],
@@ -612,7 +612,7 @@ export const items: CaseItem[] = [
     thumbnail: "anpr-north",
     observations: [
       "Søgningen er foretaget på reg.nr. CX 41 872 for perioden 18:00–02:00.",
-      "Kameraet ved Tuborg Havnevej ligger ca. 2,1 km syd for Strandvejen 214.",
+      "Kameraet ved Tuborg Havnevej ligger ca. 1,7 km syd for villaen i Kystlunden (ad Strandvejen).",
       "Billedkvaliteten tillader ikke identifikation af føreren.",
     ],
     content: [
@@ -653,13 +653,13 @@ export const items: CaseItem[] = [
         type: "table",
         columns: ["Tid", "Type", "Modpart", "Varighed", "Mast"],
         rows: [
-          ["21:31:10", "Sms ud", "Line Mørk Brandt", "—", "KBH-K Kgs. Nytorv 3"],
-          ["21:58:42", "Opkald ind", "Havnens Børnefond (sekretariat)", "00:01:12", "KBH-K Kgs. Nytorv 3"],
-          ["22:03:05", "Data", "Baggrundssynk.", "—", "KBH-K Kgs. Nytorv 3"],
-          ["22:31:47", "Data", "Baggrundssynk.", "—", "KBH-K Kgs. Nytorv 3"],
-          ["23:01:52", "Data", "Baggrundssynk.", "—", "KBH-K Kgs. Nytorv 3"],
-          ["23:19:20", "Sms ud", "Line Mørk Brandt", "—", "KBH-K Kgs. Nytorv 3"],
-          ["23:26:03", "Opkald ud", "Taxa (forudbestilling)", "00:00:48", "KBH-K Kgs. Nytorv 3"],
+          ["21:31:10", "Sms ud", "Line Mørk Brandt", "—", "KBH-K Kgs. Nytorv S3"],
+          ["21:58:42", "Opkald ind", "Havnens Børnefond (sekretariat)", "00:01:12", "KBH-K Kgs. Nytorv S3"],
+          ["22:03:05", "Data", "Baggrundssynk.", "—", "KBH-K Kgs. Nytorv S3"],
+          ["22:31:47", "Data", "Baggrundssynk.", "—", "KBH-K Kgs. Nytorv S3"],
+          ["23:01:52", "Data", "Baggrundssynk.", "—", "KBH-K Kgs. Nytorv S3"],
+          ["23:19:20", "Sms ud", "Line Mørk Brandt", "—", "KBH-K Kgs. Nytorv S3"],
+          ["23:26:03", "Opkald ud", "Taxa (forudbestilling)", "00:00:48", "KBH-K Kgs. Nytorv S3"],
         ],
         emphasis: [2, 3, 4],
       },
@@ -804,8 +804,8 @@ export const items: CaseItem[] = [
     summary: "Beskeder mellem Camilla Vedel og kunsthandler Frederik Holm.",
     requiresAny: ["camilla_affair"],
     observations: [
-      "Frederik Holm (49), kunsthandler, Classensgade, Østerbro. Bekræfter, at Camilla Vedel ankom ca. 23:55 og blev til kl. 08:20.",
-      "Taxaselskabet bekræfter en tur Kongens Nytorv → Classensgade kl. 23:43–23:54.",
+      "Frederik Holm (49), kunsthandler, Østerbro. Bekræfter, at Camilla Vedel ankom ca. 23:55 og blev til kl. 08:20.",
+      "Taxaselskabet bekræfter en tur Kongens Nytorv → Østerbro (Frederik Holms lejlighed) kl. 23:43–23:54.",
     ],
     content: [
       {
@@ -835,7 +835,7 @@ export const items: CaseItem[] = [
     requiresAny: ["sofie_alibi"],
     observations: [
       "Ét samlet opkald på 1 time og 48 minutter. Telefonen er på mast ved Valby Langgade i hele perioden.",
-      "Afstand fra Valby Langgade til Strandvejen 214: ca. 14 km.",
+      "Afstand fra Valby Langgade til villaen i Kystlunden: ca. 12 km ad vej.",
       "Birgit Lund bekræfter samtalen.",
     ],
     content: [
@@ -843,9 +843,9 @@ export const items: CaseItem[] = [
         type: "table",
         columns: ["Tid", "Type", "Modpart", "Varighed", "Mast"],
         rows: [
-          ["21:12:30", "Sms ind", "Birgit Lund", "—", "VAL Valby Langgade 2"],
-          ["22:08:14", "Opkald ud", "Birgit Lund (Aarhus)", "01:48:48", "VAL Valby Langgade 2"],
-          ["00:02:40", "Sms ind", "Birgit Lund", "—", "VAL Valby Langgade 2"],
+          ["21:12:30", "Sms ind", "Birgit Lund", "—", "VAL-14 Valby Langgade"],
+          ["22:08:14", "Opkald ud", "Birgit Lund (Aarhus)", "01:48:48", "VAL-14 Valby Langgade"],
+          ["00:02:40", "Sms ind", "Birgit Lund", "—", "VAL-14 Valby Langgade"],
         ],
         emphasis: [1],
       },
@@ -906,7 +906,7 @@ export const items: CaseItem[] = [
           ["Journalnr.", "NSJ-2026-11-0417"],
           ["Anmeldt", "07.11.2026 kl. 08:44 (1-1-2)"],
           ["Ankomst", "07.11.2026 kl. 08:58"],
-          ["Adresse", "Strandvejen 214, 2900 Hellerup"],
+          ["Adresse", "Kystlunden 4, 2900 Hellerup"],
           ["Patrulje", "Vogn 3-21: J. Mørch, A. Kaya"],
         ],
       },
@@ -1176,7 +1176,7 @@ export const items: CaseItem[] = [
           ["Navn", "Nordhavn Freight Consulting ApS"],
           ["CVR-nr.", "44 71 90 12"],
           ["Stiftet", "3. februar 2025"],
-          ["Adresse", "Sundkaj 9, 4. sal (kontorhotel), 2150 Nordhavn"],
+          ["Adresse", "Fragtkajen 9, 4. sal (kontorhotel), 2150 Nordhavn"],
           ["Branche", "Rådgivning inden for transport og logistik"],
           ["Ansatte", "0"],
           ["Direktør", "Kasper Mørk"],

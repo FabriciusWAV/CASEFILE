@@ -66,6 +66,34 @@ for (const c of CASES) {
   });
   c.suspects.forEach((s) => [...s.findings, ...s.contradictions].forEach((f, n) => isMet(f, flags) || fail(`${s.id} fact ${n} never visible`)));
 
+  // Geography: references, coordinates inside the test area, conditions reachable
+  const g = c.geo;
+  const [w, s, e, n] = g.area.bounds;
+  const inArea = ([lng, lat]: [number, number]) => lng >= w && lng <= e && lat >= s && lat <= n;
+  const locIds = new Set(g.locations.map((l) => l.id));
+  const tIds = new Set(c.timeline.map((t) => t.id));
+  if (!inArea(g.area.crimeScene)) fail("geo: crime scene outside test area");
+  if (!g.locations.some((l) => l.kind === "crime-scene")) fail("geo: no crime-scene location");
+  g.locations.forEach((l) => {
+    if (!inArea(l.position)) fail(`geo ${l.id}: outside test area`);
+    l.items.forEach((id) => checkItem(`geo ${l.id}`, id));
+    l.surveillance?.forEach((id) => l.items.includes(id) || fail(`geo ${l.id}: surveillance ${id} not in items`));
+    l.suspects.forEach((sid) => suspectIds.has(sid) || fail(`geo ${l.id}: unknown suspect ${sid}`));
+    l.events.forEach((t) => tIds.has(t) || fail(`geo ${l.id}: unknown event ${t}`));
+    checkCond(`geo ${l.id}`, l);
+    if (!isMet(l, flags)) fail(`geo ${l.id}: never visible`);
+  });
+  g.alibis.forEach((a) => {
+    if (!suspectIds.has(a.suspectId)) fail(`alibi: unknown suspect ${a.suspectId}`);
+    [...a.claims, ...a.observations].forEach((x) => {
+      if (!locIds.has(x.locationId)) fail(`alibi ${x.id}: unknown location ${x.locationId}`);
+      checkCond(`alibi ${x.id}`, x);
+      if (!isMet(x, flags)) fail(`alibi ${x.id}: never visible`);
+    });
+    a.observations.forEach((o) => o.sources.forEach((id) => checkItem(`alibi ${o.id}`, id)));
+  });
+  g.travelNotes.forEach((t) => { t.sources.forEach((id) => checkItem(`travel ${t.id}`, id)); checkCond(`travel ${t.id}`, t); });
+
   const sol = (await c.loadSolution());
   if (!suspectIds.has(sol.culpritId)) fail("solution culprit unknown");
   if (!c.report.motives.some((m) => m.id === sol.motiveId)) fail("solution motive not an option");
@@ -73,7 +101,7 @@ for (const c of CASES) {
   [...sol.keyItemIds, ...sol.decisiveItemIds, ...Object.keys(sol.keyItemNotes)].forEach((id) => checkItem("solution", id));
   sol.keyItemIds.forEach((id) => sol.keyItemNotes[id] || fail(`no key note for ${id}`));
 
-  console.log(`  items ${c.items.length}, questions ${qIds.size}, timeline ${c.timeline.length}, simulation rounds ${rounds}`);
+  console.log(`  items ${c.items.length}, questions ${qIds.size}, timeline ${c.timeline.length}, locations ${g.locations.length}, simulation rounds ${rounds}`);
 }
 if (errors) { console.error(`\n${errors} problem(s) found.`); process.exit(1); }
 console.log("\n✓ All case data consistent and fully reachable.");

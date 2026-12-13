@@ -23,7 +23,7 @@ export default function ScenePage() {
 
   return (
     <>
-      <PageHeader eyebrow="02 · Gerningssted" title="Strandvejen 214" description={data.scene.address} />
+      <PageHeader eyebrow="02 · Gerningssted" title="Kystlunden 4" description={data.scene.address} />
       <div className="grid gap-6 xl:grid-cols-[1.1fr_1fr]">
         <div className="space-y-6">
           <Panel>

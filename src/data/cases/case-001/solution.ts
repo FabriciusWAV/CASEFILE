@@ -51,7 +51,7 @@ const solution: CaseSolution = {
     { time: "21:05–21:41", text: "Mikkel besøger sin far, bliver nægtet penge, tager 20.000 kr. fra kommoden og kører i taxa." },
     { time: "22:02", text: "Jonas henter bilen i valet og efterlader telefonen i garderoben." },
     { time: "22:21", text: "ANPR registrerer bilen på Strandvejen mod nord. Det er begyndt at regne." },
-    { time: "22:26", text: "Jonas parkerer ved Skovgårdsvej og går gennem regnen til hoveddøren. Henrik lukker ham ind." },
+    { time: "22:26", text: "Jonas parkerer på hjørnet ved Kystlunden og går gennem regnen til hoveddøren. Henrik lukker ham ind." },
     { time: "22:30–22:48", text: "Samtale i arbejdsværelset med to glas whisky. Henrik konfronterer ham med de printede fakturaer." },
     { time: "22:49–22:51", text: "Jonas slår Henrik ned bagfra med bronzestatuetten. Henriks puls topper og falder." },
     { time: "22:52–23:01", text: "Jonas iscenesætter indbruddet, tager fakturaer, ure og statuetten og tilkobler alarmen med Sofies kode." },

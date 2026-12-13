@@ -6,7 +6,7 @@ export const meta: CaseMeta = {
   title: "Den sidste nat",
   crimeType: "Drab",
   date: "6.–7. november 2026",
-  location: "Strandvejen 214, Hellerup",
+  location: "Kystlunden 4, Hellerup",
   difficulty: 3,
   difficultyLabel: "Øvet",
   cover: "cover",
@@ -18,7 +18,7 @@ export const meta: CaseMeta = {
 export const overview: CaseOverview = {
   briefingFrom: "Vicepolitiinspektør Lene Thorsen — Nordsjællands Politi, Afdeling for Personfarlig Kriminalitet",
   briefing: [
-    "Lørdag den 7. november kl. 08:44 ringede Camilla Vedel 1-1-2 og meddelte, at hun havde fundet sin mand, Henrik Vedel (61), død i arbejdsværelset i parrets villa på Strandvejen i Hellerup.",
+    "Lørdag den 7. november kl. 08:44 ringede Camilla Vedel 1-1-2 og meddelte, at hun havde fundet sin mand, Henrik Vedel (61), død i arbejdsværelset i parrets villa i Kystlunden ved Strandvejen i Hellerup.",
     "Den første patrulje fandt en knust rude i terrassedøren, et åbent pengeskab og et gennemrodet skrivebord. Tre armbåndsure mangler fra pengeskabet. Patruljerapporten klassificerer hændelsen som et indbrud, der er eskaleret.",
     "Jeg er ikke overbevist. Intet andet af værdi er rørt, computeren står stadig på skrivebordet, og de personer, der stod Henrik Vedel nærmest, havde alle noget at vinde – eller noget at skjule. Du har den fulde sagsmappe: kriminalteknik, obduktion, teledata og de første forklaringer.",
     "Afhør de fire personer af interesse, byg din teori på tavlen, og indsend din slutrapport, når du kan bevise, hvem der gjorde det – og hvordan. Lad være med at gætte. Anklagemyndigheden vil have beviser.",
@@ -46,7 +46,7 @@ export const victim: Victim = {
   personal: [
     ["Født", "14. marts 1965, Esbjerg"],
     ["Stilling", "Stifter og adm. direktør, Vedel Maritime A/S"],
-    ["Bopæl", "Strandvejen 214, 2900 Hellerup"],
+    ["Bopæl", "Kystlunden 4, 2900 Hellerup"],
     ["Civilstand", "Gift med Camilla Vedel (2014)"],
     ["Børn", "Mikkel Vedel (27), fra første ægteskab"],
     ["Højde / vægt", "182 cm / 88 kg"],
@@ -69,7 +69,7 @@ export const victim: Victim = {
 };
 
 export const scene: CrimeScene = {
-  address: "Strandvejen 214, 2900 Hellerup — fritliggende villa i to plan med have ned mod Øresund.",
+  address: "Kystlunden 4, 2900 Hellerup — fritliggende villa i to plan med have ned mod Øresund.",
   description: [
     "Afdøde blev fundet liggende på maven på gulvet i arbejdsværelset i stueetagen, mellem skrivebordet og bogreolen. Skrivebordsstolen var skubbet tilbage. Skrivebordsskufferne var trukket ud, og papirer lå spredt.",
     "Arbejdsværelset har en glasdør ud til haveterrassen. En rude ved håndtaget var knust, og døren blev fundet ulåst. Vægpengeskabet bag skrivebordet stod åbent uden tegn på opbrud.",
