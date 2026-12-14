@@ -2,6 +2,8 @@
 
 Et browserbaseret efterforskningsspil, hvor du er efterforsker i dansk politi. Sager:
 
+- **ØVELSE — Bageriets kasse** (Odense, Fyns Politi): valgfri øvelsessag på 10–20 minutter. Weekendens kontanter er væk
+  fra et bageri. En guide i hjørnet viser næste trin, hints er gratis, og sagen tæller ikke med i statistikken.
 - **SAG 001 — Den sidste nat** (Hellerup, Nordsjællands Politi): rederidirektør Henrik Vedel er fundet død i sin villa.
 - **SAG 002 — Strømmen** (Randers, Østjyllands Politi): vognmand Jesper Kragh er fundet druknet i havnen
   efter firmaets julefrokost. Politiet tror, det var en ulykke.
@@ -62,6 +64,7 @@ Lokalt: `GITHUB_PAGES=true NEXT_BASE_PATH=/CASEFILE npm run build`.
 - **Hints** – trinvise hints, der følger sagens spor (`data/cases/<sag>/hints.ts`). Et puf er gratis,
   et konkret hint koster 2 point (højst 10). Hints er personlige og deles ikke med holdet.
 - **Introduktion** – en kort guide i seks trin første gang, en sag åbnes ("Sådan spiller du" i menuen).
+  Øvelsessagen (`meta.tutorial`) har i stedet en trin-for-trin-guide (`TutorialCoach`), der krydser af af sig selv.
 - **Stemningslyd** – regn og rumtone, syntetiseret med Web Audio. Slået fra som standard.
 - **Gem** – al fremdrift gemmes automatisk i `localStorage`.
 - **Om, kilder, privatliv og vilkår** (`/om`) – kildeangivelser for kort og data, AI-billeder, hvad der gemmes hvor,

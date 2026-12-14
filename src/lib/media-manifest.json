@@ -9,7 +9,11 @@
     "maria",
     "nikolaj",
     "kenneth",
-    "sara"
+    "sara",
+    "ida",
+    "mads",
+    "kasper",
+    "lene"
   ],
   "scenes": [
     "cover",
@@ -39,7 +43,12 @@
     "r-scan",
     "r-pickup",
     "r-jetty",
-    "r-carmat"
+    "r-carmat",
+    "t-cover",
+    "t-office",
+    "t-staff",
+    "t-party",
+    "t-kiosk-cam"
   ],
   "locations": [
     "loc-anpr-obg",
@@ -67,6 +76,9 @@
     "loc-r-mast-s",
     "loc-r-mast-v",
     "loc-r-nikolaj",
-    "loc-r-sara"
+    "loc-r-sara",
+    "loc-t-kasper",
+    "loc-t-lene",
+    "loc-t-mads"
   ]
 }
