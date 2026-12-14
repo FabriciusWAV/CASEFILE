@@ -33,7 +33,7 @@ export default function VictimPage() {
           <div className="grid gap-4 md:grid-cols-2">
             <Panel className="border-signal-700/50 bg-signal-700/10 p-4">
               <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.16em] text-signal-300 uppercase">
-                <HeartPulse size={13} /> Dødsårsag
+                <HeartPulse size={13} /> {v.causeLabel ?? "Dødsårsag"}
               </div>
               <p className="mt-2 text-sm text-ink-100">{v.causeOfDeath}</p>
             </Panel>

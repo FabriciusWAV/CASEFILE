@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
   BookOpen, Clock, FileSearch, FileText, Fingerprint, FolderOpen, Gavel, LayoutGrid, Map, Menu,
-  MessagesSquare, NotebookPen, Route, Skull, Users, X, ChevronLeft, MapPinned, Lightbulb, CircleHelp, MessageSquareText,
+  MessagesSquare, NotebookPen, Route, Skull, UserRound, Users, X, ChevronLeft, MapPinned, Lightbulb, CircleHelp, MessageSquareText,
 } from "lucide-react";
 import { useCase } from "@/lib/game/store";
 import { formatClock } from "@/lib/format";
@@ -16,6 +16,7 @@ import { ItemViewer } from "./ItemViewer";
 import { Notebook } from "./Notebook";
 import { HintDialog } from "./HintDialog";
 import { IntroDialog, introSeen } from "./IntroDialog";
+import { TutorialCoach } from "./TutorialCoach";
 import { FeedbackDialog } from "@/components/ui/FeedbackDialog";
 import { AmbienceToggle } from "./AmbienceToggle";
 import { TeamButton } from "@/components/collab/Chat";
@@ -63,10 +64,11 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
 
   useEffect(() => setNavOpen(false), [pathname]);
 
-  // First visit: a short how-to-play guide (once per browser).
+  // First visit: a short how-to-play guide (once per browser). The practice case has its own guide.
+  const tutorial = Boolean(data?.meta.tutorial);
   useEffect(() => {
-    if (ready && !introSeen()) setIntroOpen(true);
-  }, [ready]);
+    if (ready && !tutorial && !introSeen()) setIntroOpen(true);
+  }, [ready, tutorial]);
 
   const { setView } = useRoom();
   useEffect(() => {
@@ -92,7 +94,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
       {SECTIONS.map((s) => {
         const href = s.slug ? `${base}/${s.slug}` : base;
         const active = s.slug ? pathname.startsWith(href) : pathname === base;
-        const Icon = s.icon;
+        const Icon = s.slug === "victim" && data.meta.tutorial ? UserRound : s.icon;
         const count = badges[s.slug] ?? 0;
         return (
           <Link
@@ -228,6 +230,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
       </div>
       {openItemId && <ItemViewer caseId={caseId} itemId={openItemId} onClose={closeItem} />}
       <TeamReportSync caseId={caseId} />
+      {data.meta.tutorial && <TutorialCoach caseId={caseId} />}
       {introOpen && <IntroDialog task={data.overview.task} onClose={() => setIntroOpen(false)} />}
       {hintOpen && <HintDialog caseId={caseId} onClose={() => setHintOpen(false)} />}
       {feedbackOpen && <FeedbackDialog caseId={caseId} onClose={() => setFeedbackOpen(false)} />}

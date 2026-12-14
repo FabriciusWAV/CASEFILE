@@ -19,7 +19,8 @@ export function HintDialog({ caseId, onClose }: { caseId: string; onClose: () =>
   if (!data) return null;
   const hint = nextHint(data, flags);
   const level = hint ? revealedLevel(progress, hint.id) : 0;
-  const penalty = hintPenalty(progress);
+  const penalty = hintPenalty(progress, data);
+  const free = Boolean(data.meta.tutorial);
   const closed = Boolean(progress.report);
   const capped = penalty.points >= HINT_MAX_PENALTY;
 
@@ -73,7 +74,7 @@ export function HintDialog({ caseId, onClose }: { caseId: string; onClose: () =>
               ) : (
                 level >= 1 && (
                   <Button variant="ghost" className="w-full justify-center border-ink-700" onClick={() => revealHint(hint.id, 2)}>
-                    {capped ? "Vis konkret hint" : `Vis konkret hint (−${HINT_COST} point)`}
+                    {capped || free ? "Vis konkret hint" : `Vis konkret hint (−${HINT_COST} point)`}
                   </Button>
                 )
               )}
@@ -81,8 +82,12 @@ export function HintDialog({ caseId, onClose }: { caseId: string; onClose: () =>
           )}
 
           <p className="border-t border-ink-800 pt-3 text-xs text-ink-400">
-            Et puf er gratis. Et konkret hint koster {HINT_COST} point i slutrapporten, højst {HINT_MAX_PENALTY} i alt.
-            {penalty.used > 0 && (
+            {free ? (
+              "I øvelsessagen er alle hints gratis. I de rigtige sager koster et konkret hint point."
+            ) : (
+              <>Et puf er gratis. Et konkret hint koster {HINT_COST} point i slutrapporten, højst {HINT_MAX_PENALTY} i alt.</>
+            )}
+            {!free && penalty.used > 0 && (
               <>
                 {" "}Du har brugt {penalty.used} {penalty.used === 1 ? "konkret hint" : "konkrete hints"} (−{penalty.points} point).
               </>

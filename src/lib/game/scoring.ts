@@ -43,7 +43,7 @@ export function scoreReport(
   const methodPts = methodOk ? sideMax : 0;
   const decisivePts = decisiveOk ? 10 : 0;
 
-  const hints = hintPenalty(progress);
+  const hints = hintPenalty(progress, data);
   const total = Math.max(0, culpritPts + motivePts + methodPts + decisivePts + questionPts + evidencePoints + thoroughPoints - hints.points);
   const solved = culpritOk;
 

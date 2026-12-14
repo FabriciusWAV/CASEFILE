@@ -50,9 +50,15 @@ export type SceneId =
   | "r-scan"
   | "r-pickup"
   | "r-jetty"
-  | "r-carmat";
+  | "r-carmat"
+  // practice case
+  | "t-cover"
+  | "t-office"
+  | "t-staff"
+  | "t-party"
+  | "t-kiosk-cam";
 
-export type PortraitId = "henrik" | "camilla" | "mikkel" | "jonas" | "sofie" | "jesper" | "maria" | "nikolaj" | "kenneth" | "sara";
+export type PortraitId = "henrik" | "camilla" | "mikkel" | "jonas" | "sofie" | "jesper" | "maria" | "nikolaj" | "kenneth" | "sara" | "ida" | "mads" | "kasper" | "lene";
 
 /* ------------------------------------------------------------------ */
 /* Document content blocks                                             */
@@ -185,6 +191,8 @@ export interface Victim {
   personal: [string, string][];
   background: string[];
   lastKnown: string[];
+  /** Label for causeOfDeath; defaults to "Dødsårsag" (e.g. "Hvad skete der" in a theft). */
+  causeLabel?: string;
   causeOfDeath: string;
   foundBy: string;
   linkedItems: string[];
@@ -324,6 +332,8 @@ export interface CaseProfile {
 export interface CaseMeta {
   id: string;
   number: string;
+  /** The optional practice case: listed apart, free hints, guided by the coach, not in statistics. */
+  tutorial?: boolean;
   /** Police district and journal number shown on documents. */
   police: string;
   journal: string;

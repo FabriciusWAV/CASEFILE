@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Activity, Archive, ArrowRight, Clock, FolderOpen, Gauge, MapPin, RotateCcw, ShieldAlert } from "lucide-react";
-import { CASES } from "@/data/cases";
+import { Activity, Archive, ArrowRight, Clock, FolderOpen, Gauge, GraduationCap, MapPin, RotateCcw, ShieldAlert } from "lucide-react";
+import { CASES, REAL_CASES } from "@/data/cases";
 import { useGame } from "@/lib/game/store";
 import { emptyProgress, investigationProgress } from "@/lib/game/progression";
 import { formatDuration, relativeTime } from "@/lib/format";
@@ -19,11 +19,14 @@ export default function Dashboard() {
   const { save, ready, dispatch } = useGame();
   const router = useRouter();
 
-  const rows = CASES.map((c) => ({ data: c, progress: save.cases[c.meta.id] ?? emptyProgress(c.meta.id) }));
+  const rowOf = (c: (typeof CASES)[number]) => ({ data: c, progress: save.cases[c.meta.id] ?? emptyProgress(c.meta.id) });
+  // The practice case is listed on its own and never counts in the statistics.
+  const rows = REAL_CASES.map(rowOf);
+  const practice = CASES.filter((c) => c.meta.tutorial).map(rowOf);
   const active = rows.filter((r) => r.progress.status === "active");
   const closed = rows.filter((r) => r.progress.status === "closed");
   const totalTime = rows.reduce((n, r) => n + r.progress.playSeconds, 0);
-  const activity = rows
+  const activity = [...rows, ...practice]
     .flatMap((r) => r.progress.activity.map((a) => ({ ...a, caseNo: r.data.meta.number })))
     .sort((a, b) => b.at.localeCompare(a.at))
     .slice(0, 12);
@@ -68,8 +71,19 @@ export default function Dashboard() {
           <section>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-[11px] font-semibold tracking-[0.18em] text-ink-300 uppercase">Tilgængelige sager</h2>
-              <span className="text-xs text-ink-400">{CASES.length} {CASES.length === 1 ? "sag" : "sager"} i betaen</span>
+              <span className="text-xs text-ink-400">{REAL_CASES.length} {REAL_CASES.length === 1 ? "sag" : "sager"} i betaen</span>
             </div>
+            {practice.map(({ data, progress }) => (
+              <PracticeCard
+                key={data.meta.id}
+                data={data}
+                progress={progress}
+                onOpen={() => router.push(progress.status === "closed" ? `/case/${data.meta.id}/report` : `/case/${data.meta.id}`)}
+                onReset={() => {
+                  if (confirm("Start øvelsen forfra? Al fremdrift i øvelsen slettes.")) dispatch({ type: "reset", caseId: data.meta.id });
+                }}
+              />
+            ))}
             {rows.map(({ data, progress }) => {
               const p = investigationProgress(data, progress);
               const href = `/case/${data.meta.id}`;
@@ -176,6 +190,56 @@ export default function Dashboard() {
         </div>
       </main>
       <SiteFooter />
+    </div>
+  );
+}
+
+function PracticeCard({
+  data,
+  progress,
+  onOpen,
+  onReset,
+}: {
+  data: (typeof CASES)[number];
+  progress: ReturnType<typeof emptyProgress>;
+  onOpen: () => void;
+  onReset: () => void;
+}) {
+  const p = investigationProgress(data, progress);
+  return (
+    <div className="mb-4 flex flex-col gap-4 rounded-md border border-dashed border-ink-600 bg-ink-900/60 p-4 sm:flex-row sm:items-center" data-testid="practice-card">
+      <Link href={`/case/${data.meta.id}`} className="group relative block shrink-0 overflow-hidden rounded-[4px] sm:w-44" aria-label={`Åbn øvelsen ${data.meta.title}`}>
+        <Scene id={data.meta.cover} sizes="176px" className="aspect-[16/10] w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+      </Link>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.18em] text-signal-400 uppercase">
+            <GraduationCap size={14} /> Ny her? Øvelsessag
+          </span>
+          <Badge tone="outline">Valgfri</Badge>
+          {progress.status !== "not_started" && <Badge tone={progress.status === "closed" ? "green" : "red"}>{STATUS_LABEL[progress.status]}</Badge>}
+        </div>
+        <div className="mt-1 text-lg font-semibold text-ink-50">{data.meta.title}</div>
+        <p className="mt-1 text-sm leading-relaxed text-ink-300">
+          En kort og nem sag, hvor en guide viser dig, hvordan spillet virker. {data.meta.estimatedTime}. Hints er gratis, og øvelsen tæller ikke med i din statistik.
+        </p>
+        {progress.status === "active" && (
+          <div className="mt-2 max-w-sm">
+            <ProgressBar value={p.percent} />
+          </div>
+        )}
+      </div>
+      <div className="flex shrink-0 flex-wrap gap-2">
+        <Button variant={progress.status === "not_started" ? "primary" : "ghost"} onClick={onOpen} data-testid="practice-start">
+          {progress.status === "not_started" ? "Prøv øvelsen" : progress.status === "active" ? "Fortsæt øvelsen" : "Se opklaring"}
+          <ArrowRight size={15} />
+        </Button>
+        {progress.status !== "not_started" && (
+          <Button variant="ghost" onClick={onReset} aria-label="Start øvelsen forfra">
+            <RotateCcw size={14} />
+          </Button>
+        )}
+      </div>
     </div>
   );
 }

@@ -27,7 +27,9 @@ export function revealedLevel(progress: CaseProgress, hintId: string): 0 | HintL
   return 0;
 }
 
-export function hintPenalty(progress: CaseProgress): { used: number; points: number } {
+/** Concrete hints cost points – except in the practice case, where every hint is free. */
+export function hintPenalty(progress: CaseProgress, data?: CaseData): { used: number; points: number } {
   const used = (progress.hints ?? []).filter((k) => k.endsWith(":2")).length;
+  if (data?.meta.tutorial) return { used, points: 0 };
   return { used, points: Math.min(HINT_MAX_PENALTY, used * HINT_COST) };
 }

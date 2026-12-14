@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Award, CheckCircle2, CloudOff, Cloud, KeyRound, LogOut, Mail, RefreshCw, Trophy, UserRound, Users } from "lucide-react";
-import { CASES } from "@/data/cases";
+import { CASES, REAL_CASES } from "@/data/cases";
 import { useGame } from "@/lib/game/store";
 import { authErrorText, useAuth } from "@/lib/cloud/AuthProvider";
 import { useSync } from "@/lib/cloud/CloudSync";
@@ -306,17 +306,18 @@ function SignedIn() {
 
 function CaseOverview() {
   const { save, ready } = useGame();
-  const history = [...(save.history ?? [])].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+  const meta = (id: string) => CASES.find((c) => c.meta.id === id)?.meta;
+  // The practice case is not part of the statistics or the list of closed cases.
+  const history = [...(save.history ?? [])].filter((h) => !meta(h.caseId)?.tutorial).sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
   const best = new Map<string, number>();
   history.forEach((h) => best.set(h.caseId, Math.max(best.get(h.caseId) ?? 0, h.total)));
   const solvedCases = new Set(history.filter((h) => h.solved).map((h) => h.caseId));
-  const meta = (id: string) => CASES.find((c) => c.meta.id === id)?.meta;
 
   return (
     <section data-testid="case-overview">
       <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Indsendte rapporter" value={ready ? history.length : "–"} sub="Alle forsøg" icon={<Award size={14} />} />
-        <Stat label="Opklarede sager" value={ready ? `${solvedCases.size} / ${CASES.length}` : "–"} sub="Mindst én korrekt rapport" icon={<CheckCircle2 size={14} />} />
+        <Stat label="Opklarede sager" value={ready ? `${solvedCases.size} / ${REAL_CASES.length}` : "–"} sub="Mindst én korrekt rapport" icon={<CheckCircle2 size={14} />} />
         <Stat label="Bedste point" value={ready && best.size ? Math.max(...best.values()) : "–"} sub="Af 100" icon={<Trophy size={14} />} />
         <Stat label="Spilletid i alt" value={ready ? formatDuration(history.reduce((n, h) => n + h.playSeconds, 0)) : "–"} sub="Afsluttede sager" icon={<Users size={14} />} />
       </div>
