@@ -3,6 +3,7 @@
 import type { CaseItem, DocBlock } from "@/types/case";
 import { Scene } from "@/components/visuals/Scene";
 import { cx } from "@/components/ui/primitives";
+import { PhoneView, Transcript, VideoClip } from "./Phone";
 
 /** Renders the "original" of a case item: paper documents, photos, phones, receipts, charts. */
 export function DocumentRenderer({ item, police }: { item: CaseItem; police: string }) {
@@ -41,7 +42,7 @@ export function DocumentRenderer({ item, police }: { item: CaseItem; police: str
 function groupBlocks(blocks: DocBlock[]) {
   const groups: { paper: boolean; blocks: DocBlock[] }[] = [];
   for (const b of blocks) {
-    const paper = !(b.type === "image" || b.type === "sms" || b.type === "chart" || b.type === "receipt" || b.type === "email");
+    const paper = !(b.type === "image" || b.type === "sms" || b.type === "chart" || b.type === "receipt" || b.type === "email" || b.type === "phone" || b.type === "video");
     const last = groups[groups.length - 1];
     if (last && last.paper === paper) last.blocks.push(b);
     else groups.push({ paper, blocks: [b] });
@@ -137,6 +138,16 @@ function Block({ block: b, paper }: { block: DocBlock; paper?: boolean }) {
           {b.caption && <figcaption className="border-t border-ink-700 bg-ink-900 px-3 py-2 text-xs text-ink-300">{b.caption}</figcaption>}
         </figure>
       );
+    case "video":
+      return (
+        <figure className="overflow-hidden rounded-[3px] border border-ink-700 bg-black">
+          <VideoClip video={b.video} poster={b.poster} stamp={b.stamp} />
+          {b.caption && <figcaption className="border-t border-ink-700 bg-ink-900 px-3 py-2 text-xs text-ink-300">{b.caption}</figcaption>}
+          {b.transcript && <Transcript lines={b.transcript} />}
+        </figure>
+      );
+    case "phone":
+      return <PhoneView block={b} />;
     case "email":
       return (
         <div className="overflow-hidden rounded-md border border-ink-600 bg-[#f7f7f5] text-[#1d1d1f] shadow-xl">

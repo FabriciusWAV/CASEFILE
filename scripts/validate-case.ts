@@ -38,6 +38,14 @@ for (const c of CASES) {
   // Flag references must be producible
   const producible = new Set<string>();
   c.items.forEach((i) => producible.add(`viewed:${i.id}`));
+  // Finds inside a searchable phone: set when the player opens the thread, photo or app.
+  const phoneFlags = (i: (typeof c.items)[number]) =>
+    i.content.flatMap((b) =>
+      b.type === "phone"
+        ? [...(b.apps.messages ?? []).map((t) => t.flag), ...(b.apps.photos ?? []).map((m) => m.flag), b.apps.health?.flag, ...(b.apps.notes ?? []).map((n) => n.flag)].filter((f): f is string => Boolean(f))
+        : [],
+    );
+  c.items.forEach((i) => phoneFlags(i).forEach((f) => producible.add(f)));
   c.interrogations.forEach((i) => i.questions.forEach((q) => { producible.add(`asked:${q.id}`); q.setsFlags?.forEach((f) => producible.add(f)); }));
   const checkCond = (ctx: string, cond: { requires?: string[]; requiresAny?: string[] }) =>
     [...(cond.requires ?? []), ...(cond.requiresAny ?? [])].forEach((f) => producible.has(f) || fail(`${ctx}: flag "${f}" can never be set`));
@@ -61,7 +69,7 @@ for (const c of CASES) {
   while (changed) {
     changed = false;
     rounds++;
-    for (const i of c.items) if (isMet(i, flags) && !flags.has(`viewed:${i.id}`)) { flags.add(`viewed:${i.id}`); changed = true; }
+    for (const i of c.items) if (isMet(i, flags) && !flags.has(`viewed:${i.id}`)) { flags.add(`viewed:${i.id}`); phoneFlags(i).forEach((f) => flags.add(f)); changed = true; }
     for (const inter of c.interrogations)
       for (const q of inter.questions)
         if (isMet(q, flags) && !flags.has(`asked:${q.id}`)) { flags.add(`asked:${q.id}`); q.setsFlags?.forEach((f) => flags.add(f)); changed = true; }

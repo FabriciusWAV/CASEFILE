@@ -13,7 +13,14 @@
     "ida",
     "mads",
     "kasper",
-    "lene"
+    "lene",
+    "rasmus",
+    "anders",
+    "thomas",
+    "simon",
+    "emil",
+    "louise",
+    "kim"
   ],
   "scenes": [
     "cover",
@@ -48,7 +55,13 @@
     "t-office",
     "t-staff",
     "t-party",
-    "t-kiosk-cam"
+    "t-kiosk-cam",
+    "l-cover",
+    "l-house",
+    "l-cap",
+    "l-group",
+    "l-terrace",
+    "l-bunker-video"
   ],
   "locations": [
     "loc-anpr-obg",
@@ -80,5 +93,8 @@
     "loc-t-kasper",
     "loc-t-lene",
     "loc-t-mads"
+  ],
+  "videos": [
+    "v-terrace"
   ]
 }

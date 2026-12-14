@@ -16,6 +16,8 @@ type Action =
   | { type: "start"; caseId: string }
   | { type: "view"; caseId: string; itemId: string }
   | { type: "ask"; caseId: string; suspectId: string; questionId: string }
+  /** Something found while searching a phone (sets a flag that can unlock new material). */
+  | { type: "find"; caseId: string; flag: string; text: string }
   | { type: "toggleRelevant"; caseId: string; itemId: string }
   | { type: "note"; caseId: string; key: string; text: string }
   | { type: "notebook"; caseId: string; text: string }
@@ -99,6 +101,11 @@ function reducer(state: GameSave, action: Action): GameSave {
         let next: CaseProgress = { ...p, askedQuestions: [...p.askedQuestions, q.id] };
         next = withActivity(next, [{ type: "interrogation", text: `Afhøring af ${suspect.name}: »${q.text}«` }]);
         return applyFlags(data, next, [askedFlag(q.id), ...(q.setsFlags ?? [])]);
+      });
+    case "find":
+      return updateCase(state, action.caseId, (p, data) => {
+        if (p.flags.includes(action.flag)) return p;
+        return applyFlags(data, withActivity(p, [{ type: "evidence", text: action.text }]), [action.flag]);
       });
     case "toggleRelevant":
       return updateCase(state, action.caseId, (p) => {
@@ -255,6 +262,7 @@ export function useCase(caseId: string) {
       start: () => dispatch({ type: "start", caseId }),
       view: (itemId: string) => dispatch({ type: "view", caseId, itemId }),
       ask: (suspectId: string, questionId: string) => dispatch({ type: "ask", caseId, suspectId, questionId }),
+      find: (flag: string, text: string) => dispatch({ type: "find", caseId, flag, text }),
       toggleRelevant: (itemId: string) => dispatch({ type: "toggleRelevant", caseId, itemId }),
       setNote: (key: string, text: string) => dispatch({ type: "note", caseId, key, text }),
       setNotebook: (text: string) => dispatch({ type: "notebook", caseId, text }),

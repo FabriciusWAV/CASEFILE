@@ -10,6 +10,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const portraits = new Set<string>(photos.portraits);
 const scenes = new Set<string>(photos.scenes);
 const locations = new Set<string>(photos.locations ?? []);
+const videos = new Set<string>((photos as { videos?: string[] }).videos ?? []);
 
 export function portraitPhoto(id: PortraitId): string | null {
   return portraits.has(id) ? `${base}/media/portraits/${id}.webp` : null;
@@ -27,4 +28,9 @@ export function photoSrcSet(src: string, smallWidth: number, fullWidth: number):
 /** Establishing shot of a map location (case location id, e.g. "loc-hotel"). */
 export function locationPhoto(id: string): string | null {
   return locations.has(id) ? `${base}/media/locations/${id}.webp` : null;
+}
+
+/** A video clip (public/media/videos/<id>.mp4), or null when the file does not exist. */
+export function videoSrc(id: string): string | null {
+  return videos.has(id) ? `${base}/media/videos/${id}.mp4` : null;
 }

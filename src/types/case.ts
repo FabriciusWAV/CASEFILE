@@ -56,9 +56,16 @@ export type SceneId =
   | "t-office"
   | "t-staff"
   | "t-party"
-  | "t-kiosk-cam";
+  | "t-kiosk-cam"
+  | "l-cover"
+  | "l-house"
+  | "l-cap"
+  | "l-group"
+  | "l-terrace"
+  | "l-bunker-video"
+  | "l-bunker";
 
-export type PortraitId = "henrik" | "camilla" | "mikkel" | "jonas" | "sofie" | "jesper" | "maria" | "nikolaj" | "kenneth" | "sara" | "ida" | "mads" | "kasper" | "lene";
+export type PortraitId = "henrik" | "camilla" | "mikkel" | "jonas" | "sofie" | "jesper" | "maria" | "nikolaj" | "kenneth" | "sara" | "ida" | "mads" | "kasper" | "lene" | "rasmus" | "anders" | "thomas" | "simon" | "emil" | "louise" | "kim";
 
 /* ------------------------------------------------------------------ */
 /* Document content blocks                                             */
@@ -111,7 +118,53 @@ export type DocBlock =
       note?: string;
     }
   | { type: "signature"; name: string; role: string; date?: string }
+  /** A video clip (public/media/videos/<video>.mp4) with a still as poster. */
+  | { type: "video"; video: string; poster: SceneId; caption?: string; stamp?: string; transcript?: string[] }
+  /** A seized phone the player can search. Opening a flagged thread, photo or app sets its flag. */
+  | { type: "phone"; owner: string; device: string; note?: string; apps: PhoneApps }
   | { type: "redacted"; label: string };
+
+/** Content of a searchable phone. Every app is optional. */
+export interface PhoneApps {
+  messages?: PhoneThread[];
+  photos?: PhoneMedia[];
+  calls?: { time: string; contact: string; dir: "in" | "out" | "missed"; duration: string }[];
+  health?: PhoneHealth;
+  notes?: { title: string; time: string; text: string; flag?: Flag }[];
+}
+
+export interface PhoneThread {
+  id: string;
+  contact: string;
+  /** Shown instead of messages when the thread has been deleted on the device. */
+  deletedNote?: string;
+  /** Set when the player opens the thread. */
+  flag?: Flag;
+  messages: { dir: "in" | "out"; time: string; text: string; from?: string; status?: string }[];
+}
+
+export interface PhoneMedia {
+  id: string;
+  kind: "photo" | "video";
+  scene: SceneId;
+  /** Video file id (public/media/videos/<id>.mp4). */
+  video?: string;
+  time: string;
+  caption: string;
+  /** File information (time, place, device …) shown under "Info". */
+  meta?: [string, string][];
+  transcript?: string[];
+  /** Set when the player opens the photo or video. */
+  flag?: Flag;
+}
+
+export interface PhoneHealth {
+  title: string;
+  unit: string;
+  points: { t: string; v: number }[];
+  summary: [string, string][];
+  flag?: Flag;
+}
 
 /* ------------------------------------------------------------------ */
 /* Case file items (evidence + documents)                              */
