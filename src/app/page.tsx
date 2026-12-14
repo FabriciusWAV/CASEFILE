@@ -9,6 +9,7 @@ import { emptyProgress, investigationProgress } from "@/lib/game/progression";
 import { formatDuration, relativeTime } from "@/lib/format";
 import { Logo } from "@/components/ui/Logo";
 import { AccountChip } from "@/components/ui/AccountChip";
+import { SiteFooter } from "@/components/ui/SiteFooter";
 import { Scene } from "@/components/visuals/Scene";
 import { Badge, Button, Panel, PanelHeader, ProgressBar, Stat } from "@/components/ui/primitives";
 
@@ -37,7 +38,7 @@ export default function Dashboard() {
           <div className="flex items-center gap-5 text-xs text-ink-400">
             <span className="hidden md:inline">{today.charAt(0).toUpperCase() + today.slice(1)}</span>
             <AccountChip />
-            <Badge tone="outline">Pre-alpha</Badge>
+            <Badge tone="outline">Beta</Badge>
           </div>
         </div>
       </header>
@@ -67,7 +68,7 @@ export default function Dashboard() {
           <section>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-[11px] font-semibold tracking-[0.18em] text-ink-300 uppercase">Tilgængelige sager</h2>
-              <span className="text-xs text-ink-400">{CASES.length} {CASES.length === 1 ? "sag" : "sager"} i pre-alpha</span>
+              <span className="text-xs text-ink-400">{CASES.length} {CASES.length === 1 ? "sag" : "sager"} i betaen</span>
             </div>
             {rows.map(({ data, progress }) => {
               const p = investigationProgress(data, progress);
@@ -174,6 +175,7 @@ export default function Dashboard() {
           </aside>
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }

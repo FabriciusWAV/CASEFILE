@@ -19,6 +19,8 @@ interface AuthValue {
   /** Returns true when the account still has to be confirmed by e-mail. */
   signUp: (email: string, password: string, name: string) => Promise<boolean>;
   signOut: () => Promise<void>;
+  /** Deletes the account and everything saved on it (progress, results), then signs out locally. */
+  deleteAccount: () => Promise<void>;
   sendReset: (email: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
 }
@@ -93,6 +95,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setRecovering(false);
   }, []);
 
+  const deleteAccount = useCallback(async () => {
+    const sb = await getCloud();
+    const { error } = await sb.rpc("delete_my_account");
+    if (error) throw error;
+    // The user no longer exists, so only the local session can be cleared.
+    await sb.auth.signOut({ scope: "local" });
+    setRecovering(false);
+  }, []);
+
   const sendReset = useCallback(async (email: string) => {
     const sb = await getCloud();
     const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: accountUrl() });
@@ -107,8 +118,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo<AuthValue>(
-    () => ({ configured: cloudConfigured, ready, account, recovering, signIn, signUp, signOut, sendReset, updatePassword }),
-    [ready, account, recovering, signIn, signUp, signOut, sendReset, updatePassword],
+    () => ({ configured: cloudConfigured, ready, account, recovering, signIn, signUp, signOut, deleteAccount, sendReset, updatePassword }),
+    [ready, account, recovering, signIn, signUp, signOut, deleteAccount, sendReset, updatePassword],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

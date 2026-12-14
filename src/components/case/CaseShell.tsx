@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import {
   BookOpen, Clock, FileSearch, FileText, Fingerprint, FolderOpen, Gavel, LayoutGrid, Map, Menu,
-  MessagesSquare, NotebookPen, Route, Skull, Users, X, ChevronLeft, MapPinned, Lightbulb, CircleHelp,
+  MessagesSquare, NotebookPen, Route, Skull, Users, X, ChevronLeft, MapPinned, Lightbulb, CircleHelp, MessageSquareText,
 } from "lucide-react";
 import { useCase } from "@/lib/game/store";
 import { formatClock } from "@/lib/format";
@@ -16,6 +16,7 @@ import { ItemViewer } from "./ItemViewer";
 import { Notebook } from "./Notebook";
 import { HintDialog } from "./HintDialog";
 import { IntroDialog, introSeen } from "./IntroDialog";
+import { FeedbackDialog } from "@/components/ui/FeedbackDialog";
 import { AmbienceToggle } from "./AmbienceToggle";
 import { TeamButton } from "@/components/collab/Chat";
 import { TeamReportSync } from "@/components/collab/TeamReport";
@@ -43,6 +44,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
   const [notebookOpen, setNotebookOpen] = useState(false);
   const [hintOpen, setHintOpen] = useState(false);
   const [introOpen, setIntroOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
 
   // Opening a case directly via URL starts the investigation.
@@ -168,6 +170,16 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
             >
               <CircleHelp size={15} /> Sådan spiller du
             </button>
+            <button
+              onClick={() => {
+                setFeedbackOpen(true);
+                setNavOpen(false);
+              }}
+              data-testid="feedback-button"
+              className="focus-ring flex w-full items-center gap-2 rounded-[4px] px-3 py-2 text-[13px] text-ink-300 hover:bg-ink-800 hover:text-ink-100"
+            >
+              <MessageSquareText size={15} /> Giv feedback
+            </button>
             <Link href="/" className="focus-ring flex items-center gap-2 rounded-[4px] px-3 py-2 text-[13px] text-ink-400 hover:bg-ink-800 hover:text-ink-100">
               <ChevronLeft size={15} /> Til oversigten
             </Link>
@@ -218,6 +230,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
       <TeamReportSync caseId={caseId} />
       {introOpen && <IntroDialog task={data.overview.task} onClose={() => setIntroOpen(false)} />}
       {hintOpen && <HintDialog caseId={caseId} onClose={() => setHintOpen(false)} />}
+      {feedbackOpen && <FeedbackDialog caseId={caseId} onClose={() => setFeedbackOpen(false)} />}
       {notebookOpen && <Notebook caseId={caseId} onClose={() => setNotebookOpen(false)} onOpenItem={(id) => { setNotebookOpen(false); setOpenItemId(id); }} />}
     </CaseUIContext.Provider>
   );

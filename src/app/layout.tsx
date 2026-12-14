@@ -8,7 +8,7 @@ import { CloudSync } from "@/lib/cloud/CloudSync";
 
 export const metadata: Metadata = {
   title: "CASEFILE — Efterforskningssystem",
-  description: "Interaktiv kriminalefterforskning. Pre-alpha.",
+  description: "Interaktiv kriminalefterforskning i browseren – alene eller som hold. Beta.",
 };
 
 export const viewport: Viewport = { themeColor: "#08090b" };

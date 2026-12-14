@@ -9,6 +9,7 @@ import { authErrorText, useAuth } from "@/lib/cloud/AuthProvider";
 import { useSync } from "@/lib/cloud/CloudSync";
 import { formatDuration, relativeTime } from "@/lib/format";
 import { Logo } from "@/components/ui/Logo";
+import { SiteFooter } from "@/components/ui/SiteFooter";
 import { Badge, Button, Panel, PanelHeader, Stat } from "@/components/ui/primitives";
 
 const inputCls = "focus-ring w-full rounded-[4px] border border-ink-600 bg-ink-850 px-3 py-2 text-sm text-ink-100";
@@ -45,6 +46,7 @@ export default function AccountPage() {
           <CaseOverview />
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }
@@ -210,7 +212,9 @@ function NewPassword() {
 }
 
 function SignedIn() {
-  const { account, signOut } = useAuth();
+  const { account, signOut, deleteAccount } = useAuth();
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
   const { resetAll } = useGame();
   const sync = useSync();
   const [busy, setBusy] = useState(false);
@@ -262,6 +266,39 @@ function SignedIn() {
             <LogOut size={14} /> Log ud
           </Button>
         </div>
+      </div>
+      <div className="border-t border-ink-700 px-5 py-3 text-xs text-ink-400">
+        {!deleting ? (
+          <button className="focus-ring rounded text-ink-400 underline-offset-2 hover:text-signal-300 hover:underline" onClick={() => setDeleting(true)} data-testid="delete-account">
+            Slet konto og data
+          </button>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-signal-300">Kontoen, al gemt fremdrift og dine resultater slettes permanent. Det kan ikke fortrydes.</span>
+            <Button
+              variant="primary"
+              disabled={busy}
+              data-testid="confirm-delete-account"
+              onClick={async () => {
+                setBusy(true);
+                setDeleteError("");
+                try {
+                  await deleteAccount();
+                  resetAll();
+                } catch (e) {
+                  setDeleteError(e instanceof Error ? e.message : String(e));
+                }
+                setBusy(false);
+              }}
+            >
+              Ja, slet alt
+            </Button>
+            <Button variant="ghost" onClick={() => setDeleting(false)}>
+              Annullér
+            </Button>
+            {deleteError && <span className="text-signal-300">Kunne ikke slette: {deleteError}</span>}
+          </div>
+        )}
       </div>
     </Panel>
   );
