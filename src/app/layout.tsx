@@ -6,6 +6,7 @@ import { GameProvider } from "@/lib/game/store";
 import { AuthProvider } from "@/lib/cloud/AuthProvider";
 import { CloudSync } from "@/lib/cloud/CloudSync";
 import { ErrorReporter } from "@/lib/cloud/ErrorReporter";
+import { Telemetry } from "@/lib/cloud/Telemetry";
 
 export const metadata: Metadata = {
   title: "CASEFILE — Efterforskningssystem",
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ErrorReporter />
         <AuthProvider>
           <GameProvider>
+            <Telemetry />
             <CloudSync>{children}</CloudSync>
           </GameProvider>
         </AuthProvider>

@@ -56,12 +56,27 @@ Ret emnelinje og tekst for *Confirm signup* og *Reset password*, fx:
 - `feedback` – det, testerne skriver med »Giv feedback«.
 - `client_errors` – fejl, der er sket i testernes browsere (sendes automatisk).
 
-Begge tabeller kan kun skrives til fra spillet – ingen spillere kan læse dem.
+- `play_events` – anonym spilstatistik (start, trin i sagen, hints, aflevering, »Hvor svær var sagen?«).
+
+Tabellerne kan kun skrives til fra spillet – almindelige spillere kan ikke læse dem.
+
+**Nemmere: /admin**
+
+Log ind på spillet med en admin-konto og åbn `/admin/` (eller linket »Alpha-dashboard« på kontosiden).
+Admin-konti står i tabellen `admins`. Tilføj en ny admin i SQL Editor:
+
+```sql
+insert into public.admins (user_id)
+select id from auth.users where email = 'navn@eksempel.dk';
+```
+
+Fjern en admin igen med `delete from public.admins where user_id = '…';`.
 
 ## Allerede gjort fra koden
 
 - Alle tabeller har adgangsregler (RLS).
-- Fejllogning (`client_errors`) er oprettet.
+- Fejllogning (`client_errors`) og anonym spilstatistik (`play_events`) er oprettet.
+- Admin-adgang (`admins` + funktionen `is_admin()`) – kun admins kan læse feedback, fejl og statistik.
 - Konti kræver afkrydsning for 15+ og accept af vilkår.
 
 Supabases sikkerhedstjek viser to slags advarsler, som er tilsigtede:

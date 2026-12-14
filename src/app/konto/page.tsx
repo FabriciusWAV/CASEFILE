@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Award, CheckCircle2, CloudOff, Cloud, KeyRound, LogOut, Mail, RefreshCw, Trophy, UserRound, Users } from "lucide-react";
+import { ArrowLeft, Award, BarChart3, CheckCircle2, CloudOff, Cloud, KeyRound, LogOut, Mail, RefreshCw, Trophy, UserRound, Users } from "lucide-react";
 import { CASES, REAL_CASES } from "@/data/cases";
 import { useGame } from "@/lib/game/store";
 import { authErrorText, useAuth } from "@/lib/cloud/AuthProvider";
+import { getCloud } from "@/lib/cloud/client";
 import { useSync } from "@/lib/cloud/CloudSync";
 import { formatDuration, relativeTime } from "@/lib/format";
 import { Logo } from "@/components/ui/Logo";
@@ -285,6 +286,7 @@ function SignedIn() {
           </Button>
         </div>
       </div>
+      <AdminLink />
       <div className="border-t border-ink-700 px-5 py-3 text-xs text-ink-400">
         {!deleting ? (
           <button className="focus-ring rounded text-ink-400 underline-offset-2 hover:text-signal-300 hover:underline" onClick={() => setDeleting(true)} data-testid="delete-account">
@@ -383,5 +385,30 @@ function CaseOverview() {
         )}
       </Panel>
     </section>
+  );
+}
+
+/** Shown only to the game's administrator (checked by the database, not the browser). */
+function AdminLink() {
+  const { account } = useAuth();
+  const [admin, setAdmin] = useState(false);
+  useEffect(() => {
+    if (!account) return;
+    let live = true;
+    getCloud()
+      .then((sb) => sb.rpc("is_admin"))
+      .then(({ data }) => live && setAdmin(data === true))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [account]);
+  if (!admin) return null;
+  return (
+    <div className="border-t border-ink-700 px-5 py-3">
+      <Link href="/admin/" className="inline-flex items-center gap-2 text-sm font-medium text-signal-300 hover:text-signal-200" data-testid="admin-link">
+        <BarChart3 size={15} /> Alpha-dashboard – statistik, feedback og fejl
+      </Link>
+    </div>
   );
 }

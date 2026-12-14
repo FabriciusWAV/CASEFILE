@@ -118,8 +118,8 @@ export default function AboutPage() {
             <div className="space-y-3 p-5">
               <h3>Uden konto</h3>
               <p>
-                Din fremdrift, dine noter og indstillinger gemmes kun i din egen browser (localStorage). Intet af det sendes nogen steder hen. Du kan
-                slette det ved at rydde webstedsdata for siden i browseren.
+                Din fremdrift, dine noter og indstillinger gemmes kun i din egen browser (localStorage). Dine noter, svar og tavlen sendes ingen steder hen –
+                kun den anonyme spilstatistik nedenfor. Du kan slette det ved at rydde webstedsdata for siden i browseren.
               </p>
               <h3>Med konto</h3>
               <p>
@@ -146,7 +146,14 @@ export default function AboutPage() {
                 Hvis der opstår en fejl i spillet, sendes fejlbeskeden automatisk til os sammen med siden, du var på, og din browsertype – ikke din konto
                 eller dine data fra spillet. Det bruger vi kun til at rette fejl.
               </p>
-              <p className="text-ink-400">Spillet bruger ingen reklamer, ingen sporing og ingen cookies til statistik.</p>
+              <h3>Anonym spilstatistik</h3>
+              <p>
+                For at se, hvor spillerne går i stå, og om sagerne er for nemme eller for svære, sender spillet anonyme målinger: at en sag er startet,
+                hvilket trin i sagen du er nået til, når du åbner et hint, din score og spilletid, når du afleverer, og dit svar på “Hvor svær var sagen?”.
+                Målingerne knyttes til et tilfældigt id, der kun ligger i din browser – ikke til din konto, dit navn eller din IP-adresse, og dine noter
+                og svar i rapporten sendes ikke med. Ryd webstedsdata for siden, så får du et nyt id.
+              </p>
+              <p className="text-ink-400">Spillet bruger ingen reklamer, ingen sporing på tværs af websteder og ingen cookies.</p>
               <h3>Kontakt</h3>
               <p>
                 Spørgsmål om dine data, ønske om indsigt eller sletning, eller andet om spillet:{" "}

@@ -13,6 +13,7 @@ import { Portrait } from "@/components/visuals/Portrait";
 import { Badge, Button, ButtonLink, PageHeader, Panel, PanelHeader, cx } from "@/components/ui/primitives";
 import { useRoom } from "@/lib/collab/RoomProvider";
 import { TeamVotePanel, useTeamReport } from "@/components/collab/TeamReport";
+import { DifficultyQuestion } from "@/components/case/DifficultyQuestion";
 
 export default function ReportPage() {
   const { progress } = useActiveCase();
@@ -369,6 +370,8 @@ function Debrief() {
           </div>
         </div>
       </Panel>
+
+      <DifficultyQuestion caseId={data.meta.id} submittedAt={r.submittedAt} />
 
       <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
         <div className="space-y-6">

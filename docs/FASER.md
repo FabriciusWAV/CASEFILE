@@ -34,7 +34,9 @@ Mål: lære, om sagerne er for lette eller svære, og hvor folk sidder fast.
 
 - [ ] 5–15 inviterede testere (link sendes direkte, ingen invitationskoder)
 - [ ] Indsamle feedback via feedback-knappen og samtaler
-- [ ] Anonym statistik: hvilke hints der bruges, hvor folk giver op, spilletid pr. sag
+- [x] Anonym statistik: hvilke hints der bruges, hvor folk giver op, spilletid pr. sag
+- [x] “Hvor svær var sagen?” efter slutrapporten
+- [x] Admin-dashboard på /admin (kun for admin-konti): sager, hvor folk sidder fast, feedback og fejl
 - [ ] Rette fejl og justere sværhedsgrad, hint-tekster og point
 - [ ] Afprøve holdspil med rigtige hold på 2–4 personer
 
