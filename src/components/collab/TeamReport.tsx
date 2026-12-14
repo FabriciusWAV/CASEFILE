@@ -120,6 +120,14 @@ export function TeamVotePanel({
     draft.supporting.length > 0;
   const onlineIds = new Set([room.me.id, ...room.peers.map((p) => p.id)]);
   const onlineVoted = votes.filter((v) => onlineIds.has(v.author)).length;
+  // Everybody who is online must have voted before the leader can hand in – otherwise a vote that
+  // is still syncing (or not yet cast) would be left out of the team report.
+  const voterIds = new Set(votes.map((v) => v.author));
+  const waitingFor = [
+    ...(voterIds.has(room.me.id) ? [] : ["dig"]),
+    ...room.peers.filter((p) => !voterIds.has(p.id)).map((p) => p.name),
+  ];
+  const allVoted = waitingFor.length === 0;
   const name = (id: string) => data.suspects.find((s) => s.id === id)?.name ?? id;
 
   const submitTeam = () => {
@@ -200,7 +208,7 @@ export function TeamVotePanel({
         <div className="border-t border-ink-700 pt-4">
           {lead.isLeader ? (
             !confirming ? (
-              <Button variant="primary" className="w-full" disabled={!complete || votes.length === 0} onClick={() => setConfirming(true)} data-testid="submit-team">
+              <Button variant="primary" className="w-full" disabled={!complete || !allVoted} onClick={() => setConfirming(true)} data-testid="submit-team">
                 <Crown size={15} /> Indsend holdets rapport
               </Button>
             ) : (
@@ -208,10 +216,9 @@ export function TeamVotePanel({
                 {top.culprit && draft.culprit !== top.culprit && (
                   <p className="text-xs text-signal-300">Rapporten peger på {name(draft.culprit)}, men flertallet stemte på {name(top.culprit)}.</p>
                 )}
-                {onlineVoted < onlineIds.size && <p className="text-xs text-amber-cf">Ikke alle online har stemt endnu.</p>}
                 <p className="text-xs text-amber-cf">Sagen lukkes for hele holdet, og rapporten kan ikke ændres.</p>
                 <div className="flex gap-2">
-                  <Button variant="primary" className="flex-1" onClick={submitTeam} data-testid="confirm-team">
+                  <Button variant="primary" className="flex-1" disabled={!allVoted} onClick={submitTeam} data-testid="confirm-team">
                     <Send size={14} /> Ja, indsend
                   </Button>
                   <Button variant="ghost" onClick={() => setConfirming(false)}>
@@ -228,7 +235,12 @@ export function TeamVotePanel({
                 : "Holdet har ingen leder. Åbn Hold i topbjælken for at blive leder."}
             </p>
           )}
-          {lead.isLeader && !complete && <p className="mt-2 text-[11px] text-ink-500">Udfyld punkt 1–5 – fx med holdets flertal – før du indsender.</p>}
+          {lead.isLeader && !complete && <p className="mt-2 text-[11px] text-ink-500">Udfyld alle punkter – fx med holdets flertal – før du indsender.</p>}
+          {lead.isLeader && !allVoted && (
+            <p className="mt-2 text-[11px] text-amber-cf" data-testid="waiting-votes">
+              Venter på stemme fra {waitingFor.join(", ")}. Alle online skal stemme, før rapporten kan indsendes.
+            </p>
+          )}
         </div>
       </div>
     </Panel>

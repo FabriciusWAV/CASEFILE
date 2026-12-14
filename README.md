@@ -49,7 +49,7 @@ Lokalt: `GITHUB_PAGES=true NEXT_BASE_PATH=/CASEFILE npm run build`.
   - **Kommentarer** på sagens steder, egne markeringer og kort på tavlen.
   - **Roller**: den, der opretter rummet, er leder og kan give rollen videre. Er lederen væk, kan en anden tage over.
   - **Fælles slutrapport**: alle stemmer, lederen kan udfylde med holdets flertal og indsender én rapport,
-    som lukker sagen for hele holdet.
+    som lukker sagen for hele holdet. Rapporten kan først indsendes, når alle online har stemt.
 - **Bevissystem** – i sag 001 28 beviser og 9 dokumenter, i sag 002 23 beviser og 8 dokumenter, i original form (rapporter, mails, sms, kvitteringer, logs,
   pulsgraf, fotos). Markér som relevant, skriv noter. Nyt materiale låses op gennem efterforskningen.
 - **Afhøringer** – forgrenede spørgsmål (45 i sag 001, 37 i sag 002). Svar åbner nye spørgsmål, konfrontationer og beviser.
