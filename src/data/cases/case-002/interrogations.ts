@@ -39,7 +39,7 @@ export const interrogations: Interrogation[] = [
         category: "Beviser",
         requires: ["asked:maria.lastcontact"],
         answer: [
-          { by: "suspect", text: "Ja. En sms kl. 01:47: at han sov hos Nikolaj, og at jeg ikke skulle ringe." },
+          { by: "suspect", text: "Ja. En sms kl. 01.47: at han sov hos Nikolaj, og at jeg ikke skulle ringe." },
           { by: "suspect", text: "Jeg var lettet. Jeg tænkte: Godt, så er han i det mindste ikke alene. Jeg har skærmbillederne, hvis I vil se dem." },
         ],
         leadNote: "Maria har udleveret skærmbilleder af sms-tråden.",
@@ -55,7 +55,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "maria.call",
-        text: "Hvad sagde han i opkaldet kl. 00:58?",
+        text: "Hvad sagde han i opkaldet kl. 00.58?",
         category: "Relation",
         requires: ["asked:maria.lastcontact"],
         answer: [
@@ -85,7 +85,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "maria.style",
-        text: "Lyder sms'en kl. 01:47 som noget, Jesper ville skrive?",
+        text: "Lyder sms'en kl. 01.47 som noget, Jesper ville skrive?",
         category: "Beviser",
         requires: ["viewed:e-sms-maria"],
         answer: [
@@ -96,7 +96,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "maria.calls",
-        text: "Du ringede til ham kl. 01:19 og 01:23. Du sagde, du sov.",
+        text: "Du ringede til ham kl. 01.19 og 01.23. Du sagde, du sov.",
         category: "Konfrontation",
         requires: ["viewed:e-telco-jesper"],
         answer: [
@@ -189,7 +189,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "nikolaj.sms",
-        text: "Jespers telefon skrev kl. 01:47 til Maria, at han sov hos dig.",
+        text: "Jespers telefon skrev kl. 01.47 til Maria, at han sov hos dig.",
         category: "Beviser",
         requires: ["viewed:e-sms-maria"],
         answer: [
@@ -199,7 +199,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "nikolaj.taxi",
-        text: "Taxaselskabet har ingen tur i dit navn. Og din bil kørte ud af P-huset kl. 00:41.",
+        text: "Taxaselskabet har ingen tur i dit navn. Og din bil kørte ud af P-huset kl. 00.41.",
         category: "Konfrontation",
         requiresAny: ["viewed:d-taxi", "viewed:e-phus-log"],
         answer: [
@@ -242,7 +242,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "kenneth.door",
-        text: "Du truede ham ved restaurantens dør kl. 23:31.",
+        text: "Du truede ham ved restaurantens dør kl. 23.31.",
         category: "Konfrontation",
         requiresAny: ["viewed:e-doorcam", "viewed:d-witness"],
         answer: [
@@ -337,7 +337,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "sara.texts",
-        text: "Jesper skrev til dig kl. 23:58, og du skrev tilbage kl. 00:01 og 00:49. Hvad handlede det om?",
+        text: "Jesper skrev til dig kl. 23.58, og du skrev tilbage kl. 00.01 og 00.49. Hvad handlede det om?",
         category: "Beviser",
         requires: ["viewed:e-telco-jesper"],
         answer: [
@@ -348,7 +348,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "sara.phus",
-        text: "Din bil kørte ud af P-huset kl. 00:16, ind igen kl. 00:21 og først ud kl. 01:01.",
+        text: "Din bil kørte ud af P-huset kl. 00.16, ind igen kl. 00.21 og først ud kl. 01.01.",
         category: "Konfrontation",
         requires: ["viewed:e-phus-log"],
         answer: [
@@ -360,7 +360,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "sara.pickup",
-        text: "Facadekameraet viser en lille bil, der samler en mand i mørk frakke op kl. 01:02.",
+        text: "Facadekameraet viser en lille bil, der samler en mand i mørk frakke op kl. 01.02.",
         category: "Konfrontation",
         requires: ["asked:sara.phus", "viewed:e-cctv-pickup"],
         answer: [
@@ -386,7 +386,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "sara.breakup",
-        text: "Kl. 23:58 skrev han, at det var slut.",
+        text: "Kl. 23.58 skrev han, at det var slut.",
         category: "Relation",
         requires: ["viewed:e-icloud"],
         answer: [
@@ -396,7 +396,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "sara.masts",
-        text: "Din telefon var på masten ved Vasen fra 01:09 til 01:31 – ikke ved Tørvebryggen.",
+        text: "Din telefon var på masten ved Vasen fra 01.09 til 01.31 – ikke ved Tørvebryggen.",
         category: "Konfrontation",
         requires: ["viewed:e-telco-sara", "sara_pickup"],
         answer: [
@@ -419,14 +419,14 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "sara.phone",
-        text: "Jespers telefon sendte en sms fra masten i Kristrup kl. 01:47. Hvordan kom hans telefon hjem til dig?",
+        text: "Jespers telefon sendte en sms fra masten i Kristrup kl. 01.47. Hvordan kom hans telefon hjem til dig?",
         category: "Konfrontation",
         requires: ["viewed:e-telco-sara", "viewed:e-telco-jesper", "asked:sara.masts"],
         answer: [
           { by: "note", text: "Lang tavshed." },
           { by: "suspect", text: "Den lå på broen. Den var faldet ud af hånden på ham." },
           { by: "suspect", text: "Jeg vil gerne tale med en advokat nu." },
-          { by: "note", text: "Afhøringen afbrydes kl. 15:42." },
+          { by: "note", text: "Afhøringen afbrydes kl. 15.42." },
         ],
       },
     ],

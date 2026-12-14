@@ -62,11 +62,13 @@ export function ItemViewer({ caseId, itemId, onClose }: { caseId: string; itemId
         {locked ? (
           <div className="grid flex-1 place-items-center p-10 text-center text-sm text-ink-400">Dette materiale er endnu ikke tilgængeligt i sagen.</div>
         ) : (
-          <div className="grid flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[1fr_320px]">
-            <div className="overflow-y-auto bg-ink-950/60 p-5 md:p-8">
+          // Below lg: one scroll container (document at natural height, metadata/notes below).
+          // From lg: two independently scrolling columns side by side.
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain lg:grid lg:grid-cols-[1fr_320px] lg:overflow-hidden">
+            <div className="bg-ink-950/60 p-5 md:p-8 lg:overflow-y-auto">
               <DocumentRenderer item={item} police={`${data.meta.police} · ${data.meta.journal}`} />
             </div>
-            <aside className="overflow-y-auto border-t border-ink-700 bg-ink-850 lg:border-t-0 lg:border-l">
+            <aside className="border-t border-ink-700 bg-ink-850 lg:overflow-y-auto lg:border-t-0 lg:border-l">
               <section className="space-y-2.5 border-b border-ink-700 p-5 text-sm">
                 <Meta label="Bevisnummer" value={item.code} />
                 <Meta label="Kategori" value={item.category} />

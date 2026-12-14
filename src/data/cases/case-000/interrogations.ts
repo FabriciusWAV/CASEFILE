@@ -87,9 +87,9 @@ export const interrogations: Interrogation[] = [
         category: "Konfrontation",
         requires: ["viewed:e-kiosk-cam", "viewed:e-staff-photo", "asked:kasper.night"],
         answer: [
-          { by: "note", text: "Han ser på stillbilledet fra kl. 21:20 i lang tid." },
+          { by: "note", text: "Han ser på stillbilledet fra kl. 21.20 i lang tid." },
           { by: "suspect", text: "Der er mange, der har sådan en jakke. Den er fra byggemarkedet." },
-          { by: "note", text: "Du peger på ansigtet i gadelyset og lægger alarmloggen ved siden af: personalekoden kl. 21:11. Du gør ham opmærksom på, at han nu er sigtet for tyveri og ikke har pligt til at udtale sig." },
+          { by: "note", text: "Du peger på ansigtet i gadelyset og lægger alarmloggen ved siden af: personalekoden kl. 21.11. Du gør ham opmærksom på, at han nu er sigtet for tyveri og ikke har pligt til at udtale sig." },
           { by: "note", text: "Han lægger hænderne over ansigtet. Der går lang tid." },
           { by: "suspect", text: "Okay. Det er mig. Jeg tog pengene. Jeg skulle bruge dem inden mandag – ellers kom de efter mig." },
           { by: "suspect", text: "Jeg satte 8.000 ind på min konto i formiddags og betalte ham. De sidste fire hundrede ligger derhjemme. Jeg ville betale det hele tilbage, før Ida opdagede noget. Hun må ikke tro, at …" },

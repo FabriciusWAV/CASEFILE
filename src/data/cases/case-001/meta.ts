@@ -31,7 +31,7 @@ export const overview: CaseOverview = {
   suspectsIntro: "Fire personer stod Henrik Vedel nær og havde mulighed eller grund. Profilerne opdateres, efterhånden som du finder nye oplysninger.",
   briefingFrom: "Vicepolitiinspektør Lene Thorsen — Nordsjællands Politi, Afdeling for Personfarlig Kriminalitet",
   briefing: [
-    "Lørdag den 7. november kl. 08:44 ringede Camilla Vedel 1-1-2 og meddelte, at hun havde fundet sin mand, Henrik Vedel (61), død i arbejdsværelset i parrets villa i Kystlunden ved Strandvejen i Hellerup.",
+    "Lørdag den 7. november kl. 08.44 ringede Camilla Vedel 1-1-2 og meddelte, at hun havde fundet sin mand, Henrik Vedel (61), død i arbejdsværelset i parrets villa i Kystlunden ved Strandvejen i Hellerup.",
     "Den første patrulje fandt en knust rude i terrassedøren, et åbent pengeskab og et gennemrodet skrivebord. Tre armbåndsure mangler fra pengeskabet. Patruljerapporten klassificerer hændelsen som et indbrud, der er eskaleret.",
     "Jeg er ikke overbevist. Intet andet af værdi er rørt, computeren står stadig på skrivebordet, og de personer, der stod Henrik Vedel nærmest, havde alle noget at vinde – eller noget at skjule. Du har den fulde sagsmappe: kriminalteknik, obduktion, teledata og de første forklaringer.",
     "Afhør de fire personer af interesse, byg din teori på tavlen, og indsend din slutrapport, når du kan bevise, hvem der gjorde det – og hvordan. Lad være med at gætte. Anklagemyndigheden vil have beviser.",
@@ -45,7 +45,7 @@ export const overview: CaseOverview = {
   keyFacts: [
     ["Journalnummer", "NSJ-2026-11-0417"],
     ["Afdøde", "Henrik Vedel, 61 år"],
-    ["Fundet", "Lør. 7. nov. 2026, kl. 08:44"],
+    ["Fundet", "Lør. 7. nov. 2026, kl. 08.44"],
     ["Findested", "Arbejdsværelse, stueetagen"],
     ["Anmelder", "Camilla Vedel (ægtefælle)"],
     ["Foreløbig klassifikation", "Indbrud / manddrab"],
@@ -77,7 +77,7 @@ export const victim: Victim = {
     "21:52 — Sender en sms til Mikkel.",
   ],
   causeOfDeath: "Stumpt traume mod baghovedet (to slag).",
-  foundBy: "Camilla Vedel, lørdag den 7. november ca. kl. 08:42.",
+  foundBy: "Camilla Vedel, lørdag den 7. november ca. kl. 08.42.",
   linkedItems: ["d-autopsy", "e-smartwatch", "e-study", "d-patrol"],
 };
 
@@ -167,7 +167,7 @@ export const report: ReportForm = {
     {
       id: "argument",
       label:
-        "Henrik Vedel blev slået ned under et ophedet skænderi om penge omkring kl. 21:20. Gerningspersonen tog kontanter og ure, knuste ruden, så det lignede et indbrud, og kørte fra stedet.",
+        "Henrik Vedel blev slået ned under et ophedet skænderi om penge omkring kl. 21.20. Gerningspersonen tog kontanter og ure, knuste ruden, så det lignede et indbrud, og kørte fra stedet.",
     },
     {
       id: "staged-visitor",
@@ -192,10 +192,10 @@ export const report: ReportForm = {
       title: "Hvornår døde Henrik Vedel?",
       hint: "Obduktionens interval er bredt. Findes der mere præcise data?",
       options: [
-        { id: "t2120", label: "Omkring kl. 21:20 – under skænderiet, naboen hørte" },
-        { id: "t2250", label: "Mellem kl. 22:49 og 22:52" },
-        { id: "t2301", label: "Omkring kl. 23:01 – da alarmen blev tilkoblet" },
-        { id: "t0100", label: "Efter midnat – mellem kl. 00:30 og 03:00" },
+        { id: "t2120", label: "Omkring kl. 21.20 – under skænderiet, naboen hørte" },
+        { id: "t2250", label: "Mellem kl. 22.49 og 22.52" },
+        { id: "t2301", label: "Omkring kl. 23.01 – da alarmen blev tilkoblet" },
+        { id: "t0100", label: "Efter midnat – mellem kl. 00.30 og 03.00" },
       ],
     },
     {

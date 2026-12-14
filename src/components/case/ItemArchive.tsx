@@ -6,6 +6,7 @@ import type { ItemKind } from "@/types/case";
 import { useActiveCase } from "@/lib/game/useActiveCase";
 import { ItemCard } from "./ItemCard";
 import { Badge, Button, Panel, cx } from "@/components/ui/primitives";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 /** Shared archive view for evidence and documents: search, category filter, relevance filter, grid/list. */
 export function ItemArchive({ kind }: { kind: ItemKind }) {
@@ -84,38 +85,42 @@ export function ItemArchive({ kind }: { kind: ItemKind }) {
           ))}
         </div>
       ) : (
-        <Panel className="overflow-x-auto" tabIndex={0} role="region" aria-label="Materialeliste">
-          <table className="w-full min-w-[720px] text-sm">
-            <thead>
-              <tr className="border-b border-ink-700 text-left text-[10px] tracking-[0.14em] text-ink-400 uppercase">
-                <th className="p-3">Nr.</th>
-                <th className="p-3">Titel</th>
-                <th className="p-3">Kategori</th>
-                <th className="p-3">Dato / tid</th>
-                <th className="p-3">Kilde</th>
-                <th className="p-3" />
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((i) => (
-                <tr key={i.id} onClick={() => ui.openItem(i.id)} className="cursor-pointer border-b border-ink-800 hover:bg-ink-800">
-                  <td className="p-3 font-mono text-xs text-signal-400">{i.code}</td>
-                  <td className="p-3 text-ink-50">
-                    {i.title}
-                    {!progress.viewed.includes(i.id) && (
-                      <Badge tone="red" className="ml-2">
-                        Ny
-                      </Badge>
-                    )}
-                  </td>
-                  <td className="p-3 text-ink-300">{i.category}</td>
-                  <td className="p-3 font-mono text-xs text-ink-400">{i.datetime}</td>
-                  <td className="p-3 text-xs text-ink-400">{i.source}</td>
-                  <td className="p-3 text-right">{progress.relevant.includes(i.id) && <Bookmark size={14} className="inline fill-signal-500 text-signal-500" />}</td>
+        <Panel className="overflow-hidden">
+          <ScrollTable label="Materialeliste" fadeFrom="from-ink-850" hintClassName="px-3 pb-2 text-ink-400">
+            <table className="w-full min-w-[720px] text-sm">
+              <thead>
+                <tr className="border-b border-ink-700 text-left text-[10px] tracking-[0.14em] text-ink-400 uppercase">
+                  <th className="p-3">Nr.</th>
+                  <th className="p-3">Titel</th>
+                  <th className="p-3">Kategori</th>
+                  <th className="p-3">Dato / tid</th>
+                  <th className="p-3">Kilde</th>
+                  <th className="p-3" />
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {filtered.map((i) => (
+                  <tr key={i.id} onClick={() => ui.openItem(i.id)} className="cursor-pointer border-b border-ink-800 hover:bg-ink-800">
+                    <td className="p-3 font-mono text-xs text-signal-400">{i.code}</td>
+                    <td className="p-3 text-ink-50">
+                      {i.title}
+                      {!progress.viewed.includes(i.id) && (
+                        <Badge tone="red" className="ml-2">
+                          Ny
+                        </Badge>
+                      )}
+                    </td>
+                    <td className="p-3 text-ink-300">{i.category}</td>
+                    <td className="p-3 font-mono text-xs text-ink-400">{i.datetime}</td>
+                    <td className="p-3 text-xs text-ink-400">{i.source}</td>
+                    <td className="p-3 text-right">
+                      {progress.relevant.includes(i.id) && <Bookmark size={14} className="inline fill-signal-500 text-signal-500" />}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </ScrollTable>
         </Panel>
       )}
 

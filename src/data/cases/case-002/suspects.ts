@@ -18,7 +18,7 @@ export const suspects: Suspect[] = [
     background: [
       "Jesper flyttede hjemmefra i september efter mange skænderier. Maria blev boende i huset i Dronningborg med Ida og Oscar.",
       "Skilsmissepapirerne var udfyldt, men ikke underskrevet. Venner fortæller, at parret i de sidste uger var begyndt at tale sammen igen.",
-      "Beskrives som rolig og ordentlig. Hun fik dødsbudskabet lørdag kl. 10:20, mens hun gjorde Ida klar til sin opvisning – Jesper havde lovet at komme.",
+      "Beskrives som rolig og ordentlig. Hun fik dødsbudskabet lørdag kl. 10.20, mens hun gjorde Ida klar til sin opvisning – Jesper havde lovet at komme.",
     ],
     motive:
       "Da skilsmissen ikke var underskrevet, arver hun som ægtefælle en stor del af boet – herunder Jespers 70 % af firmaet – og hun er begunstiget i hans pensionsordning på 3,1 mio. kr.",
@@ -26,28 +26,28 @@ export const suspects: Suspect[] = [
       "Hjemme i Dronningborg med børnene hele natten. Jesper ringede kl. ca. 01 og bad hende hente ham. Hun sagde nej og gik i seng.",
     findings: [
       {
-        text: "Hun modtog kl. 01:47 en sms fra Jespers telefon: »Sover hos Nikolaj i nat. Ring ikke, jeg har det fint.«",
+        text: "Hun modtog kl. 01.47 en sms fra Jespers telefon: »Sover hos Nikolaj i nat. Ring ikke, jeg har det fint.«",
         requiresAny: ["asked:maria.sms", "viewed:e-sms-maria"],
         sources: ["e-sms-maria"],
       },
       {
-        text: "I opkaldet kl. 00:58 sagde Jesper: »Jeg vil hjem. Jeg har lavet noget lort, som jeg skal fortælle dig om.«",
+        text: "I opkaldet kl. 00.58 sagde Jesper: »Jeg vil hjem. Jeg har lavet noget lort, som jeg skal fortælle dig om.«",
         requiresAny: ["asked:maria.call"],
       },
       {
-        text: "Hun kørte til byen for at hente Jesper. Bilens log viser, at hun holdt ved Pakhus 9 og ved hans lejlighed og var hjemme igen kl. 01:41. Bilen var ikke vest for broen.",
+        text: "Hun kørte til byen for at hente Jesper. Bilens log viser, at hun holdt ved Pakhus 9 og ved hans lejlighed og var hjemme igen kl. 01.41. Bilen var ikke vest for broen.",
         requiresAny: ["viewed:e-car-maria"],
         sources: ["e-car-maria"],
       },
       {
-        text: "Hun mener ikke, at sms'en kl. 01:47 er skrevet af Jesper: Han skrev aldrig med store bogstaver eller punktum.",
+        text: "Hun mener ikke, at sms'en kl. 01.47 er skrevet af Jesper: Han skrev aldrig med store bogstaver eller punktum.",
         requiresAny: ["asked:maria.style"],
         sources: ["e-sms-maria"],
       },
     ],
     contradictions: [
       {
-        text: "Hun siger, hun gik i seng efter opkaldet kl. 00:58. Men hun ringede til Jesper kl. 01:19 og kl. 01:23.",
+        text: "Hun siger, hun gik i seng efter opkaldet kl. 00.58. Men hun ringede til Jesper kl. 01.19 og kl. 01.23.",
         requiresAny: ["viewed:e-telco-jesper"],
         sources: ["e-telco-jesper"],
       },
@@ -79,7 +79,7 @@ export const suspects: Suspect[] = [
     statedAlibi: "Tog en taxa hjem til Vorup ved halv et-tiden og gik i seng.",
     findings: [
       {
-        text: "Skændtes med Jesper ved baren kl. 22:40 om salget: »Det sker over mit lig.«",
+        text: "Skændtes med Jesper ved baren kl. 22.40 om salget: »Det sker over mit lig.«",
         requiresAny: ["viewed:d-witness"],
         sources: ["d-witness"],
       },
@@ -93,7 +93,7 @@ export const suspects: Suspect[] = [
         requiresAny: ["nikolaj_drunk"],
       },
       {
-        text: "Hans telefon var på masten i Vorup fra kl. 00:47, og hans tv blev betjent fra 00:51 til 02:41.",
+        text: "Hans telefon var på masten i Vorup fra kl. 00.47, og hans tv blev betjent fra 00.51 til 02.41.",
         requiresAny: ["viewed:e-telco-nikolaj", "viewed:e-stream-nikolaj"],
         sources: ["e-telco-nikolaj", "e-stream-nikolaj"],
       },
@@ -105,7 +105,7 @@ export const suspects: Suspect[] = [
     ],
     contradictions: [
       {
-        text: "Han siger, han tog en taxa. Taxaselskabet har ingen tur, og hans bil kørte ud af P-huset kl. 00:41.",
+        text: "Han siger, han tog en taxa. Taxaselskabet har ingen tur, og hans bil kørte ud af P-huset kl. 00.41.",
         requiresAny: ["viewed:d-taxi", "viewed:e-phus-log"],
         sources: ["d-taxi", "e-phus-log"],
       },
@@ -133,20 +133,20 @@ export const suspects: Suspect[] = [
     ],
     motive: "Var blevet fyret af afdøde og havde offentligt truet ham ved restaurantens dør samme aften.",
     statedAlibi:
-      "På Bodega Sluppen fra kl. ca. 23:40 til lukketid kl. 02:10. Var udenfor og tale i telefon med sin søster et stykke tid omkring kl. 1.",
+      "På Bodega Sluppen fra kl. ca. 23.40 til lukketid kl. 02.10. Var udenfor og tale i telefon med sin søster et stykke tid omkring kl. 1.",
     findings: [
       {
-        text: "Truede afdøde ved restaurantens dør kl. 23:31: »Det her skal du få betalt, Kragh.«",
+        text: "Truede afdøde ved restaurantens dør kl. 23.31: »Det her skal du få betalt, Kragh.«",
         requiresAny: ["viewed:e-doorcam"],
         sources: ["e-doorcam"],
       },
       {
-        text: "Bartenderen og hans kortbetalinger placerer ham på Bodega Sluppen kl. 23:44, 01:24 og 01:58.",
+        text: "Bartenderen og hans kortbetalinger placerer ham på Bodega Sluppen kl. 23.44, 01.24 og 01.58.",
         requiresAny: ["viewed:e-bartender"],
         sources: ["e-bartender"],
       },
       {
-        text: "Hans telefon var på RAN-C hele natten, og han talte med sin søster fra 00:58 til 01:16.",
+        text: "Hans telefon var på RAN-C hele natten, og han talte med sin søster fra 00.58 til 01.16.",
         requiresAny: ["viewed:e-telco-kenneth"],
         sources: ["e-telco-kenneth"],
       },
@@ -179,10 +179,10 @@ export const suspects: Suspect[] = [
       "Var aftenens chauffør til julefrokosten og drak ikke.",
     ],
     motive: "Intet kendt motiv ved første afhøring.",
-    statedAlibi: "Gik fra julefrokosten kl. 00:14, kørte fra P-huset direkte hjem til Kristrup og lå i seng inden kvart i et.",
+    statedAlibi: "Gik fra julefrokosten kl. 00.14, kørte fra P-huset direkte hjem til Kristrup og lå i seng inden kvart i et.",
     findings: [
       {
-        text: "Hun og Jesper sendte sms'er til hinanden kl. 23:58, 00:01 og 00:49.",
+        text: "Hun og Jesper sendte sms'er til hinanden kl. 23.58, 00.01 og 00.49.",
         requiresAny: ["viewed:e-telco-jesper"],
         sources: ["e-telco-jesper"],
       },
@@ -192,12 +192,12 @@ export const suspects: Suspect[] = [
         sources: ["e-scan", "e-icloud"],
       },
       {
-        text: "Kl. 23:58 afsluttede Jesper forholdet over sms. Kl. 00:49 skrev hun: »Jeg holder i P-huset. Jeg kører ikke før du kommer.«",
+        text: "Kl. 23.58 afsluttede Jesper forholdet over sms. Kl. 00.49 skrev hun: »Jeg holder i P-huset. Jeg kører ikke før du kommer.«",
         requiresAny: ["viewed:e-icloud"],
         sources: ["e-icloud"],
       },
       {
-        text: "Hun indrømmer at have samlet Jesper op kl. 01:02, men siger, at hun satte ham af ved broen ved Tørvebryggen kl. ca. 01:30.",
+        text: "Hun indrømmer at have samlet Jesper op kl. 01.02, men siger, at hun satte ham af ved broen ved Tørvebryggen kl. ca. 01.30.",
         requiresAny: ["sara_pickup"],
         sources: ["e-cctv-pickup"],
       },
@@ -209,17 +209,17 @@ export const suspects: Suspect[] = [
     ],
     contradictions: [
       {
-        text: "Hun siger, hun kørte direkte hjem kl. 00:16. Men hendes bil kørte ind i P-huset igen kl. 00:21 og først ud kl. 01:01.",
+        text: "Hun siger, hun kørte direkte hjem kl. 00.16. Men hendes bil kørte ind i P-huset igen kl. 00.21 og først ud kl. 01.01.",
         requiresAny: ["viewed:e-phus-log"],
         sources: ["e-phus-log", "d-vehicles"],
       },
       {
-        text: "Hun siger, hun satte Jesper af ved Tørvebryggen. Men hendes telefon var på masten ved Vasen fra 01:09 til 01:31 – og det var Jespers telefon også.",
+        text: "Hun siger, hun satte Jesper af ved Tørvebryggen. Men hendes telefon var på masten ved Vasen fra 01.09 til 01.31 – og det var Jespers telefon også.",
         requires: ["viewed:e-telco-sara", "sara_pickup"],
         sources: ["e-telco-sara", "e-telco-jesper"],
       },
       {
-        text: "Jespers telefon sendte kl. 01:47 en sms fra masten i Kristrup, hvor hun bor – på et tidspunkt, hvor hendes egen telefon også var der.",
+        text: "Jespers telefon sendte kl. 01.47 en sms fra masten i Kristrup, hvor hun bor – på et tidspunkt, hvor hendes egen telefon også var der.",
         requires: ["viewed:e-telco-sara", "viewed:e-telco-jesper"],
         sources: ["e-telco-sara", "e-telco-jesper"],
       },

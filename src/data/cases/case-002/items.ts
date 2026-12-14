@@ -90,7 +90,7 @@ export const items: CaseItem[] = [
     summary: "Den første patruljes rapport. Klassificerer hændelsen som en drukneulykke.",
     classification: "Tjenstligt",
     observations: [
-      "Patruljen ankom kl. 08:06. Anmelderen, havnearbejder Poul Engberg, så i lyset fra sin cykellygte en mørk frakke i vandet på vej til arbejde.",
+      "Patruljen ankom kl. 08.06. Anmelderen, havnearbejder Poul Engberg, så i lyset fra sin cykellygte en mørk frakke i vandet på vej til arbejde.",
       "Patruljens vurdering bygger på, at afdøde var beruset, gik hjem alene langs havnen og havde en skade på baghovedet, der kunne stamme fra et fald mod kajen.",
       "Rapporten nævner ikke, hvor afdøde skulle være faldet i vandet.",
     ],
@@ -99,22 +99,22 @@ export const items: CaseItem[] = [
       {
         type: "fields",
         rows: [
-          ["Anmeldt", "Lør. 05.12.2026 kl. 07:58 (1-1-2)"],
+          ["Anmeldt", "Lør. 05.12.2026 kl. 07.58 (1-1-2)"],
           ["Anmelder", "Poul Engberg, havnearbejder"],
-          ["Patrulje på stedet", "Kl. 08:06"],
-          ["Bjærget", "Kl. 08:31 (Beredskab Randers)"],
+          ["Patrulje på stedet", "Kl. 08.06"],
+          ["Bjærget", "Kl. 08.31 (Beredskab Randers)"],
           ["Identificeret", "Jesper Kragh, f. 09.09.1985 (kørekort i tegnebog)"],
         ],
       },
       {
         type: "paragraph",
-        text: "Afdøde blev fundet drivende ved kajen ved Bådevænget. Han var fuldt påklædt. Afdøde deltog fredag aften i firmaets julefrokost på Restaurant Pakhus 9 og blev ifølge personalet set gå derfra alene kl. ca. 00:50 i beruset tilstand. Afdødes bopæl ligger ca. 1 km fra restauranten ad havnefronten.",
+        text: "Afdøde blev fundet drivende ved kajen ved Bådevænget. Han var fuldt påklædt. Afdøde deltog fredag aften i firmaets julefrokost på Restaurant Pakhus 9 og blev ifølge personalet set gå derfra alene kl. ca. 00.50 i beruset tilstand. Afdødes bopæl ligger ca. 1 km fra restauranten ad havnefronten.",
       },
       {
         type: "paragraph",
         text: "Afdøde havde en skade på baghovedet. Det vurderes foreløbigt, at afdøde på vej hjem er faldet, har slået hovedet mod kajen og er faldet i vandet. Der er ikke fundet tegn på en forbrydelse på findestedet.",
       },
-      { type: "paragraph", text: "Foreløbig klassifikation: Drukneulykke. Pårørende (ægtefælle) underrettet kl. 10:20." },
+      { type: "paragraph", text: "Foreløbig klassifikation: Drukneulykke. Pårørende (ægtefælle) underrettet kl. 10.20." },
       { type: "signature", name: "M. Kjeldsen", role: "Politiassistent", date: "05.12.2026" },
     ],
     linkedSuspects: [],
@@ -266,7 +266,7 @@ export const items: CaseItem[] = [
       },
       {
         type: "paragraph",
-        text: "Et legeme, der går i vandet ved kajen ved Toldbodgade, vil under disse forhold typisk nå Bådevænget inden for 1–2 timer. Et legeme, der går i åen ved Vasen, vil blive ført gennem byen og ind i havnen og vil typisk være 3–4 timer om at nå Bådevænget. Begge forløb kan forklare fundet kl. 07:55, fordi drivende genstande samles ved pælene. Strømmen kan derfor ikke afgøre, hvor afdøde gik i vandet – men den udelukker ikke et sted langt opstrøms. Skønnet er usikkert.",
+        text: "Et legeme, der går i vandet ved kajen ved Toldbodgade, vil under disse forhold typisk nå Bådevænget inden for 1–2 timer. Et legeme, der går i åen ved Vasen, vil blive ført gennem byen og ind i havnen og vil typisk være 3–4 timer om at nå Bådevænget. Begge forløb kan forklare fundet kl. 07.55, fordi drivende genstande samles ved pælene. Strømmen kan derfor ikke afgøre, hvor afdøde gik i vandet – men den udelukker ikke et sted langt opstrøms. Skønnet er usikkert.",
       },
       { type: "signature", name: "Rune Alsing", role: "Hydrolog", date: "07.12.2026" },
     ],
@@ -287,7 +287,7 @@ export const items: CaseItem[] = [
     source: "Efterforskningsafdelingen, Randers (sammendrag)",
     summary: "Sammendrag af forklaringer fra 14 gæster og 3 ansatte på restauranten.",
     observations: [
-      "Ingen af gæsterne så afdøde efter kl. 00:52.",
+      "Ingen af gæsterne så afdøde efter kl. 00.52.",
       "Flere gæster nævner, at Sara Holm var aftenens chauffør og ikke drak.",
       "Tjeneren hørte afdøde sige »Jeg går hjem« i garderoben.",
     ],
@@ -300,8 +300,8 @@ export const items: CaseItem[] = [
           "22:40 — Jesper og Nikolaj Kragh skændes højlydt ved baren om »salget«. Nikolaj siger: »Det sker over mit lig.« Flere gæster hører det. De bliver skilt ad af en kollega.",
           "23:31 — Den fyrede chauffør Kenneth Bach dukker op ved indgangen. Han og Jesper skændes udenfor i ca. fem minutter. Kenneth går derefter ned ad gaden.",
           "Efter midnat — Jesper sidder mest alene i baren og skriver på sin telefon (to vidner).",
-          "Ca. 00:14 — Sara Holm går. Hun var aftenens chauffør og havde ikke drukket. En kollega mener, hun havde grædt.",
-          "Ca. 00:35 — Nikolaj Kragh går. Han sagde til en kollega, at han »tog en taxa«.",
+          "Ca. 00.14 — Sara Holm går. Hun var aftenens chauffør og havde ikke drukket. En kollega mener, hun havde grædt.",
+          "Ca. 00.35 — Nikolaj Kragh går. Han sagde til en kollega, at han »tog en taxa«.",
           "00:52 — Jesper henter sin frakke og går alene. Han siger til tjeneren: »Jeg går hjem.« Han går mod øst, mod havnen.",
         ],
       },
@@ -313,7 +313,7 @@ export const items: CaseItem[] = [
     id: "e-doorcam",
     code: "E-05",
     kind: "evidence",
-    title: "Dørkamera, Pakhus 9 – kl. 23:31 og 00:52",
+    title: "Dørkamera, Pakhus 9 – kl. 23.31 og 00.52",
     category: "Overvågning",
     datetime: "Fre. 4. dec. 2026, 23:31 og lør. 5. dec., 00:52",
     location: "Indgangen til Restaurant Pakhus 9",
@@ -361,7 +361,7 @@ export const items: CaseItem[] = [
     id: "e-party-photo",
     code: "E-07",
     kind: "evidence",
-    title: "Fællesfoto fra julefrokosten kl. 23:10",
+    title: "Fællesfoto fra julefrokosten kl. 23.10",
     category: "Personligt dokument",
     datetime: "Fre. 4. dec. 2026, 23:10",
     location: "Restaurant Pakhus 9",
@@ -443,7 +443,7 @@ export const items: CaseItem[] = [
     source: "Teleselskabet (retskendelse)",
     summary: "Opkald, sms'er og master for afdødes telefon fra kl. 18 til telefonen blev slukket.",
     observations: [
-      "Telefonen blev aldrig fundet. Den sidste registrering er kl. 01:49.",
+      "Telefonen blev aldrig fundet. Den sidste registrering er kl. 01.49.",
       "Teledata viser kun tidspunkter, modparter og master – ikke indholdet af beskederne.",
     ],
     content: [
@@ -481,7 +481,7 @@ export const items: CaseItem[] = [
     source: "Efterforskningsafdelingen / låsens app-log",
     summary: "Afdøde kom aldrig hjem. Fund ved gennemgangen af lejligheden.",
     observations: [
-      "Den elektroniske dørlås registrerede afdøde gå ud kl. 18:05 fredag. Døren blev ikke åbnet igen før politiet kom.",
+      "Den elektroniske dørlås registrerede afdøde gå ud kl. 18.05 fredag. Døren blev ikke åbnet igen før politiet kom.",
       "Sengen var ikke brugt. Firmabilen holdt i gården.",
       "I skrivebordsskuffen lå en hvid kuvert uden navn med et ultralydsbillede (se E-10).",
     ],
@@ -561,7 +561,7 @@ export const items: CaseItem[] = [
     id: "e-cctv-pickup",
     code: "E-12",
     kind: "evidence",
-    title: "Facadekamera ved P-husets udkørsel – kl. 01:02",
+    title: "Facadekamera ved P-husets udkørsel – kl. 01.02",
     category: "Overvågning",
     datetime: "Lør. 5. dec. 2026, 01:02",
     location: "Pakhuskajen ved P-husets udkørsel",
@@ -648,7 +648,7 @@ export const items: CaseItem[] = [
     source: "Teleselskabet (retskendelse)",
     summary: "Master for Nikolaj Kraghs telefon efter julefrokosten.",
     requires: ["nikolaj_drunk"],
-    observations: ["Ingen opkald eller sms'er efter kl. 00:30. Kun dataforbindelser."],
+    observations: ["Ingen opkald eller sms'er efter kl. 00.30. Kun dataforbindelser."],
     content: [
       {
         type: "table",
@@ -729,7 +729,7 @@ export const items: CaseItem[] = [
     summary: "Bartenderens forklaring og Kenneth Bachs kortbetalinger.",
     requires: ["asked:kenneth.night"],
     observations: [
-      "Bartenderen kender Kenneth som stamgæst. Han kom ca. kl. 23:40 og blev til lukketid kl. 02:10.",
+      "Bartenderen kender Kenneth som stamgæst. Han kom ca. kl. 23.40 og blev til lukketid kl. 02.10.",
       "Han var udenfor »et godt stykke tid« omkring kl. 1. Bartenderen så ham gennem vinduet stå og tale i telefon under markisen.",
     ],
     content: [
@@ -823,7 +823,7 @@ export const items: CaseItem[] = [
     datetime: "Tors. 3.–lør. 5. dec. 2026",
     location: "Maria Kraghs telefon",
     source: "Skærmbilleder udleveret af Maria Kragh",
-    summary: "Beskederne mellem Maria og Jesper de sidste dage – også beskeden kl. 01:47.",
+    summary: "Beskederne mellem Maria og Jesper de sidste dage – også beskeden kl. 01.47.",
     requires: ["asked:maria.sms"],
     observations: ["Maria har selv taget skærmbillederne. Teleselskabets data (E-08) bekræfter tidspunkterne."],
     content: [
@@ -856,7 +856,7 @@ export const items: CaseItem[] = [
     requires: ["maria_drove"],
     observations: [
       "Bilens app gemmer GPS-punkter hvert minut under kørsel. Bilen var ikke vest for broen over Gudenåen.",
-      "Bilen holdt stille ved Pakhus 9 fra 01:17 til 01:27 og ved afdødes lejlighed fra 01:29 til 01:31.",
+      "Bilen holdt stille ved Pakhus 9 fra 01.17 til 01.27 og ved afdødes lejlighed fra 01.29 til 01.31.",
     ],
     content: [
       {
@@ -886,7 +886,7 @@ export const items: CaseItem[] = [
     summary: "Indholdet af beskederne mellem afdøde og Sara Holm fredag aften.",
     requires: ["asked:sara.texts"],
     observations: [
-      "Beskederne blev sidst synkroniseret med iCloud kl. 01:46, mens telefonen var på RAN-K. Sms'en kl. 01:47 nåede ikke at komme med.",
+      "Beskederne blev sidst synkroniseret med iCloud kl. 01.46, mens telefonen var på RAN-K. Sms'en kl. 01.47 nåede ikke at komme med.",
       "Afdøde skrev konsekvent med små bogstaver og uden punktum – højst med et komma.",
       "Kontakten er gemt som »Disp. S«.",
     ],

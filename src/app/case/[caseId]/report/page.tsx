@@ -350,7 +350,7 @@ function Debrief() {
             </p>
             <div className="mt-4 flex flex-wrap gap-4 text-xs text-ink-400">
               <span>Efterforskningstid: <span className="text-ink-200">{formatDuration(progress.playSeconds)}</span></span>
-              <span>Materiale gennemgået: <span className="text-ink-200">{s.thoroughness.percent}%</span></span>
+              <span>{s.thoroughness.keyTotal ? "Centrale beviser gennemgået" : "Materiale gennemgået"}: <span className="text-ink-200">{s.thoroughness.keyTotal ? `${s.thoroughness.keyViewed} af ${s.thoroughness.keyTotal}` : `${s.thoroughness.percent}%`}</span></span>
               {team && (
                 <span data-testid="team-report-note">
                   Holdets rapport: <span className="text-ink-200">afleveret af {team.submittedBy} · {team.votes} stemme{team.votes === 1 ? "" : "r"}</span>
@@ -407,7 +407,9 @@ function Debrief() {
               </div>
               <div className="grid gap-3 p-4 md:grid-cols-[170px_1fr_70px]">
                 <div className="text-sm font-medium text-ink-100">Grundighed</div>
-                <div className="text-[13px] text-ink-400">{s.thoroughness.percent}% af materiale og afhøringer gennemgået.</div>
+                <div className="text-[13px] text-ink-400">{s.thoroughness.keyTotal
+                    ? `Du åbnede ${s.thoroughness.keyViewed} af sagens ${s.thoroughness.keyTotal} centrale beviser. Det giver ikke ekstra point at åbne alt – kun det, der betyder noget.`
+                    : `${s.thoroughness.percent}% af materiale og afhøringer gennemgået.`}</div>
                 <div className="text-right font-mono text-sm text-ink-300 tabular">
                   {s.thoroughness.points}/{s.thoroughness.max}
                 </div>

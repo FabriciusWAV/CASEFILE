@@ -93,7 +93,7 @@ export const interrogations: Interrogation[] = [
         category: "Alibi",
         answer: [
           { by: "suspect", text: "På arbejde. Aftenvagt på medicinsk afdeling fra tre til halv tolv. I kan få vagtplanen." },
-          { by: "suspect", text: "Jeg skrev med ham kl. 17:55. Han ville filme solnedgangen til mig. Det gør han altid." },
+          { by: "suspect", text: "Jeg skrev med ham kl. 17.55. Han ville filme solnedgangen til mig. Det gør han altid." },
         ],
         leadNote: "Sygehusets vagtplan og adgangslog er tilføjet under Dokumenter (D-10).",
       },
@@ -177,17 +177,17 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "thomas.video",
-        text: "I din video kl. 18:24 er Anders og hans bil væk. Hvor var han?",
+        text: "I din video kl. 18.24 er Anders og hans bil væk – og Emil skriver, at I har aftalt, hvad I siger. Hvor var Anders?",
         category: "Konfrontation",
-        requires: ["found:terrace-video"],
+        requires: ["found:terrace-video", "found:emil-msg"],
         answer: [
-          { by: "note", text: "Thomas ser på skærmen i lang tid. Så lægger han hovedet i hænderne." },
+          { by: "note", text: "Thomas ser på videoen og derefter på Emils besked. Så lægger han hovedet i hænderne." },
           { by: "suspect", text: "Han kørte efter øl. Lige før seks, med Bonnie. Han kom tilbage kvart over syv." },
           { by: "suspect", text: "Søndag morgen sagde Anders, at vi skulle sige, at vi var hjemme alle fire. At ellers ville politiet hænge Simon op på slagsmålet. Det lød fornuftigt. Klokken var syv om morgenen, og vi var helt smadrede." },
           { by: "suspect", text: "Jeg tænkte ikke på, at det var Anders, vi dækkede over." },
         ],
         setsFlags: ["group_lie"],
-        leadNote: "Thomas indrømmer, at vennerne aftalte en falsk forklaring – og at Anders var væk fra ca. 18 til 19:15.",
+        leadNote: "Thomas indrømmer, at vennerne aftalte en falsk forklaring – og at Anders var væk fra ca. 18 til 19.15.",
       },
       {
         id: "thomas.anders",
@@ -248,7 +248,8 @@ export const interrogations: Interrogation[] = [
         answer: [
           { by: "note", text: "Han ser på skærmbilledet og trækker vejret dybt." },
           { by: "suspect", text: "Ja. Jeg løj. Han skrev, at han sad i bilen. Han ville ikke sige, hvem der kørte." },
-          { by: "suspect", text: "Jeg ville finde ham og få navnet. Jeg ville råbe ad ham. Men jeg stod i køkkenet hele aftenen. Tjek min telefon. Jeg har intet at skjule – ikke den aften." },
+          { by: "suspect", text: "Jeg ville finde ham og få navnet. Jeg skrev i gruppen, at jeg ville tage derud. Det ville jeg også – efter lukketid. Men jeg stod i køkkenet hele aftenen." },
+          { by: "suspect", text: "Tjek min telefon. Spørg souschefen. Jeg har intet at skjule – ikke den aften." },
         ],
         leadNote: "Kim har givet samtykke til udlevering af sine teledata (E-16).",
       },
@@ -278,7 +279,7 @@ export const interrogations: Interrogation[] = [
         category: "Relation",
         answer: [
           { by: "suspect", text: "Han ville se solnedgangen. Det gør han altid. Han spurgte i gruppen, om nogen ville med, men vi var midt i et spil." },
-          { by: "note", text: "Han nævner ikke Rasmus' sms til ham kl. 17:52." },
+          { by: "note", text: "Han nævner ikke Rasmus' sms til ham kl. 17.52." },
         ],
       },
       {
@@ -303,7 +304,7 @@ export const interrogations: Interrogation[] = [
         id: "anders.beer",
         text: "Du var ikke i huset hele aftenen. Hvor var du?",
         category: "Konfrontation",
-        requiresAny: ["found:terrace-video", "found:groupchat", "group_lie"],
+        requires: ["group_lie"],
         answer: [
           { by: "note", text: "Han smiler kort." },
           { by: "suspect", text: "Nå ja. Jeg kørte ind efter øl i Løkken. Det glemte jeg helt. Det var jo ingenting." },
@@ -327,7 +328,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "anders.steps",
-        text: "Din telefon gik 2.800 skridt og 9 etager mellem 18:20 og 19:00. Hvorfor?",
+        text: "Din telefon gik 2.800 skridt og 9 etager mellem 18.20 og 19.00. Hvorfor?",
         category: "Konfrontation",
         requires: ["found:anders-steps"],
         answer: [
@@ -339,12 +340,12 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "anders.thread",
-        text: "Hvorfor slettede du din samtale med Rasmus kl. 19:22?",
+        text: "Hvorfor slettede du din samtale med Rasmus kl. 19.22?",
         category: "Konfrontation",
         requires: ["viewed:e-phone-anders"],
         answer: [
           { by: "suspect", text: "Det var privat. Noget mellem ham og mig. Det har intet med det her at gøre." },
-          { by: "detective", text: "Han skrev til dig kl. 17:52, at han gik ned til bunkerne. Kun dig." },
+          { by: "detective", text: "Han skrev til dig kl. 17.52, at han gik ned til bunkerne. Kun dig." },
           { by: "note", text: "Lang pause." },
           { by: "suspect", text: "Jeg gik ikke derned. Jeg kørte efter øl." },
         ],
@@ -363,9 +364,9 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "anders.video",
-        text: "Bonnie løber ind i Rasmus' sidste video ved bunkeren kl. 18:31. Han siger dit navn.",
+        text: "Bonnie løber ind i Rasmus' sidste video ved bunkeren kl. 18.31. Han siger dit navn.",
         category: "Konfrontation",
-        requires: ["viewed:e-lastvideo-analysis"],
+        requires: ["viewed:e-lastvideo-analysis", "anders_left"],
         answer: [
           { by: "note", text: "Han bliver helt stille." },
           { by: "suspect", text: "Bonnie løb fra mig ved nedkørslen. Hun må have løbet derned. Jeg kaldte på hende." },
@@ -436,11 +437,12 @@ export const interrogations: Interrogation[] = [
         requires: ["found:emil-msg"],
         answer: [
           { by: "note", text: "Han trækker vejret, som om han har holdt det inde siden søndag." },
-          { by: "suspect", text: "At Anders var hjemme hele aftenen. Det var han ikke." },
-          { by: "suspect", text: "Han sagde det søndag morgen, før han ringede. For Simons skyld, sagde han. Thomas og Simon sagde ja. Jeg sagde ingenting. Det er det samme som ja." },
+          { by: "suspect", text: "Søndag morgen, før vi ringede, blev vi enige om at sige det samme. Alle sammen. Det var for Simons skyld – på grund af slagsmålet og hans dom." },
+          { by: "detective", text: "Hvad er det, I siger, som ikke er sandt?" },
+          { by: "suspect", text: "Det vil jeg ikke svare på, før jeg har talt med de andre. Jeg sladrer ikke om mine venner." },
+          { by: "note", text: "Han ser hen mod døren. Thomas sidder i lokalet ved siden af." },
         ],
-        setsFlags: ["group_lie"],
-        leadNote: "Emil bryder vennernes fælles forklaring.",
+        leadNote: "Emil bekræfter, at vennerne aftalte en fælles forklaring søndag morgen – »for Simons skyld«. Han vil ikke sige, hvad der ikke er sandt.",
       },
       {
         id: "emil.return",
@@ -448,11 +450,11 @@ export const interrogations: Interrogation[] = [
         category: "Alibi",
         requires: ["group_lie"],
         answer: [
-          { by: "suspect", text: "Han skrev i gruppen kl. 17:58, at han kørte efter øl, og kørte med Bonnie lige efter. Det var kun få minutter efter, at Rasmus var gået." },
+          { by: "suspect", text: "Han skrev i gruppen kl. 17.58, at vi manglede øl. Ingen af os andre kunne køre, så han sagde, at han selv tog den, og kørte med Bonnie lige efter. Det var kun få minutter efter, at Rasmus var gået." },
           { by: "suspect", text: "Han kom tilbage omkring kvart over syv. Bonnie var drivvåd og fuld af sand. Han gik om bag huset og spulede sine støvler ved udehanen i lang tid." },
           { by: "suspect", text: "Jeg tænkte bare, at han havde været nede ved vandet med hunden. Men supermarkedet ligger ikke ved vandet." },
         ],
-        leadNote: "Emil beskriver Anders' tilbagekomst kl. ca. 19:15.",
+        leadNote: "Emil beskriver Anders' tilbagekomst kl. ca. 19.15.",
       },
     ],
   },

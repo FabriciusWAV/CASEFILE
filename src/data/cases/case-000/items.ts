@@ -51,7 +51,7 @@ export const items: CaseItem[] = [
     summary: "Idas optælling af fredagens og lørdagens kontanter: 8.400 kr. i sedler.",
     observations: [
       "Optællingen er underskrevet af Ida Holm og stemmer med kasseapparatets salg.",
-      "Pengene blev lagt i pengekassen kl. 14:10 og skulle i banken mandag.",
+      "Pengene blev lagt i pengekassen kl. 14.10 og skulle i banken mandag.",
       "Sedlerne var 6 × 1000 kr., 4 × 500 kr. og 4 × 100 kr.",
     ],
     content: [
@@ -65,7 +65,7 @@ export const items: CaseItem[] = [
           ["Heraf mønter (bliver i pengekassen)", "-37,00"],
         ],
         total: ["Sedler lagt i pengekassen", "8.400,00"],
-        footer: ["Optalt af: Ida Holm  kl. 14:10", "Sedler: 6 × 1000, 4 × 500, 4 × 100"],
+        footer: ["Optalt af: Ida Holm  kl. 14.10", "Sedler: 6 × 1000, 4 × 500, 4 × 100"],
       },
     ],
     linkedSuspects: [],
@@ -88,7 +88,7 @@ export const items: CaseItem[] = [
         rows: [
           ["Journalnr.", J],
           ["Anmelder", "Ida Holm (52), indehaver"],
-          ["Modtaget", "Søn. 29.11.2026 kl. 06:40"],
+          ["Modtaget", "Søn. 29.11.2026 kl. 06.40"],
           ["Gerningssted", "Bageriet Kringlen, Vestergade, Odense C"],
         ],
       },
@@ -112,9 +112,9 @@ export const items: CaseItem[] = [
     source: "Sikringsfirmaet, udtræk til politiet",
     summary: "Hvornår alarmen blev slået til og fra – og med hvilken kode.",
     observations: [
-      "Alarmen blev slået fra lørdag kl. 21:11 og til igen kl. 21:18 med personalekoden.",
+      "Alarmen blev slået fra lørdag kl. 21.11 og til igen kl. 21.18 med personalekoden.",
       "Personalekoden er fælles for de tre ansatte. Loggen kan ikke vise, hvem af dem der tastede den.",
-      "Der er ingen andre hændelser mellem kl. 21:18 og søndag kl. 06:02.",
+      "Der er ingen andre hændelser mellem kl. 21.18 og søndag kl. 06.02.",
     ],
     content: [
       {
@@ -190,11 +190,11 @@ export const items: CaseItem[] = [
     thumbnail: "t-party",
     requires: ["asked:mads.night"],
     observations: [
-      "Billederne er taget kl. 21:06 og 21:20 og har placering i Dalum. Politiet har kontrolleret tidsstempler og placering i de originale filer.",
+      "Billederne er taget kl. 21.06 og 21.20 og har placering i Dalum. Politiet har kontrolleret tidsstempler og placering i de originale filer.",
       "Mads er med på begge billeder.",
     ],
     content: [
-      { type: "image", scene: "t-party", caption: "Billede 1 — kl. 21:06, Dalum.", stamp: "STORY 21:06" },
+      { type: "image", scene: "t-party", caption: "Billede 1 — kl. 21.06, Dalum.", stamp: "STORY 21:06" },
       {
         type: "fields",
         rows: [
@@ -218,7 +218,7 @@ export const items: CaseItem[] = [
     requires: ["asked:lene.night"],
     observations: [
       "Torben Bjerre bekræfter Lenes forklaring.",
-      "Parret havde videoopkald med Lenes søster fra kl. 20:45 til ca. 21:40. Søsteren bekræfter det, og opkaldsloggen på Lenes telefon viser samme tidsrum.",
+      "Parret havde videoopkald med Lenes søster fra kl. 20.45 til ca. 21.40. Søsteren bekræfter det, og opkaldsloggen på Lenes telefon viser samme tidsrum.",
     ],
     content: [
       {
@@ -274,14 +274,14 @@ export const items: CaseItem[] = [
     thumbnail: "t-kiosk-cam",
     requires: ["viewed:d-alarm"],
     observations: [
-      "Kl. 21:09 trækker en mand en cykel ind gennem porten til gården. Han har cykelhjelm i hånden og en orange jakke med refleksstriber på.",
-      "Kl. 21:20 kommer samme mand ud med en lille plasticpose og cykler mod vest.",
-      "Ingen andre går ind eller ud ad porten mellem kl. 20:00 og 23:00.",
+      "Kl. 21.09 trækker en mand en cykel ind gennem porten til gården. Han har cykelhjelm i hånden og en orange jakke med refleksstriber på.",
+      "Kl. 21.20 kommer samme mand ud med en lille plasticpose og cykler mod vest.",
+      "Ingen andre går ind eller ud ad porten mellem kl. 20.00 og 23.00.",
       "Politiet har kontrolleret kameraets ur: Det går højst et minut forkert.",
-      "Ansigtet ses tydeligt i gadelyset kl. 21:20, da han kommer ud.",
+      "Ansigtet ses tydeligt i gadelyset kl. 21.20, da han kommer ud.",
     ],
     content: [
-      { type: "image", scene: "t-kiosk-cam", caption: "Kl. 21:20 — manden kommer ud af porten.", stamp: "KIOSK CAM 1  28-11-2026 21:20:14" },
+      { type: "image", scene: "t-kiosk-cam", caption: "Kl. 21.20 — manden kommer ud af porten.", stamp: "KIOSK CAM 1  28-11-2026 21:20:14" },
       {
         type: "table",
         columns: ["Tid", "Hændelse"],
@@ -306,8 +306,8 @@ export const items: CaseItem[] = [
     summary: "8.000 kr. i sedler sat ind søndag formiddag – og sendt videre.",
     requires: ["asked:kasper.money"],
     observations: [
-      "Søndag kl. 10:14 blev der sat 8.000 kr. i sedler ind på Kaspers konto: 6 × 1000 og 4 × 500 – samme slags sedler, som manglede i pengekassen.",
-      "Kl. 10:31 blev 8.000 kr. overført med MobilePay til en privatperson.",
+      "Søndag kl. 10.14 blev der sat 8.000 kr. i sedler ind på Kaspers konto: 6 × 1000 og 4 × 500 – samme slags sedler, som manglede i pengekassen.",
+      "Kl. 10.31 blev 8.000 kr. overført med MobilePay til en privatperson.",
       "Indbetalingen er foretaget med Kaspers eget kort i automaten.",
     ],
     content: [

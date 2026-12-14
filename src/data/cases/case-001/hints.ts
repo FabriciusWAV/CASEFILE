@@ -26,7 +26,7 @@ export const hints: CaseHint[] = [
     when: { requires: ["viewed:e-alarmlog"] },
     done: { requires: ["viewed:e-email-code"] },
     nudge: "Alarmen blev slået til med en bestemt persons kode. Spørg den person, hvem der ellers kunne kende den.",
-    concrete: "Afhør Sofie Lund om alarmkoden (spørgsmålet om kl. 23:01), og spørg derefter: »Hvem andre kender din alarmkode?«",
+    concrete: "Afhør Sofie Lund om alarmkoden (spørgsmålet om kl. 23.01), og spørg derefter: »Hvem andre kender din alarmkode?«",
   },
   {
     id: "h-car",

@@ -32,8 +32,8 @@ export const overview: CaseOverview = {
     "Fire personer stod Jesper Kragh nær den sidste aften. Nogle af dem lyver – men ikke nødvendigvis af den grund, du tror. Profilerne opdateres, efterhånden som du finder nye oplysninger.",
   briefingFrom: "Politikommissær Henning Dahl — Østjyllands Politi, Efterforskningsafdelingen, Randers",
   briefing: [
-    "Lørdag den 5. december kl. 07:58 ringede en havnearbejder 1-1-2 og meldte en livløs mand i vandet ved kajen ved Bådevænget i Randers Havn. Manden blev identificeret som vognmand Jesper Kragh (41), indehaver af Kragh Transport ApS.",
-    "Jesper Kragh var fredag aften til firmaets julefrokost på Restaurant Pakhus 9 ved Tørvebryggen. Han gik derfra alene kl. 00:52, tydeligt beruset, og sagde, at han ville gå hjem til sin lejlighed ved havnen. Patruljen og vagthavende har sagen registreret som en drukneulykke: han er faldet i vandet fra kajen på vej hjem.",
+    "Lørdag den 5. december kl. 07.58 ringede en havnearbejder 1-1-2 og meldte en livløs mand i vandet ved kajen ved Bådevænget i Randers Havn. Manden blev identificeret som vognmand Jesper Kragh (41), indehaver af Kragh Transport ApS.",
+    "Jesper Kragh var fredag aften til firmaets julefrokost på Restaurant Pakhus 9 ved Tørvebryggen. Han gik derfra alene kl. 00.52, tydeligt beruset, og sagde, at han ville gå hjem til sin lejlighed ved havnen. Patruljen og vagthavende har sagen registreret som en drukneulykke: han er faldet i vandet fra kajen på vej hjem.",
     "Det er sandsynligvis rigtigt. Men obduktionen har et par detaljer, jeg ikke kan få til at passe, og hans telefon er væk. Før vi lukker sagen, vil jeg vide præcis, hvor han gik i vandet, og hvornår.",
     "Hvis det viser sig ikke at være en ulykke, vil jeg vide, hvem der er ansvarlig – og om vedkommende havde hjælp. Kom ikke til mig med en teori, du ikke kan dokumentere.",
   ],
@@ -46,7 +46,7 @@ export const overview: CaseOverview = {
   keyFacts: [
     ["Journalnummer", "ØJP-2026-12-1183"],
     ["Afdøde", "Jesper Kragh, 41 år"],
-    ["Fundet", "Lør. 5. dec. 2026, kl. 07:55"],
+    ["Fundet", "Lør. 5. dec. 2026, kl. 07.55"],
     ["Findested", "Kajen ved Bådevænget, Randers Havn"],
     ["Anmelder", "Havnearbejder Poul Engberg"],
     ["Foreløbig klassifikation", "Drukneulykke"],
@@ -79,7 +79,7 @@ export const victim: Victim = {
     "00:58 — Ringer til sin kone, Maria (41 sekunder).",
   ],
   causeOfDeath: "Drukning. Kraniebrud og hjernerystelse efter slag mod baghovedet før drukningen.",
-  foundBy: "Havnearbejder Poul Engberg, lørdag den 5. december kl. 07:55.",
+  foundBy: "Havnearbejder Poul Engberg, lørdag den 5. december kl. 07.55.",
   linkedItems: ["d-autopsy", "e-findspot", "e-belongings", "d-patrol"],
 };
 
@@ -104,7 +104,7 @@ export const scene: CrimeScene = {
   },
   address: "Kajen ved Bådevænget, Randers Havn — betonkaj med fortøjningspæle og lejder ned til vandet, ca. 1,5 km øst for Tørvebryggen.",
   description: [
-    "Afdøde blev fundet drivende med ansigtet nedad ca. to meter fra kajkanten, mellem to fortøjningspæle. Han var iført mørk uldfrakke, skjorte, jeans og læderstøvler. Liget blev bjærget af brandvæsenet kl. 08:31.",
+    "Afdøde blev fundet drivende med ansigtet nedad ca. to meter fra kajkanten, mellem to fortøjningspæle. Han var iført mørk uldfrakke, skjorte, jeans og læderstøvler. Liget blev bjærget af brandvæsenet kl. 08.31.",
     "Kajen ved findestedet er af beton med en kantliste af stål. Der er ingen rækværk. Der er ikke fundet blod, glas eller andre spor på kajen eller stien.",
     "Vandet i havnen strømmer mod øst ud mod fjorden. Strømmen var kraftig natten til lørdag efter flere dages regn.",
   ],
@@ -181,10 +181,10 @@ export const report: ReportForm = {
       short: "Tidspunkt",
       title: "Hvornår gik han i vandet?",
       options: [
-        { id: "t0055", label: "Mellem 00:55 og 01:05" },
-        { id: "t0119", label: "Mellem 01:19 og 01:23" },
-        { id: "t0145", label: "Mellem 01:45 og 02:00" },
-        { id: "t0400", label: "Mellem 04:00 og 06:00" },
+        { id: "t0055", label: "Mellem 00.55 og 01.05" },
+        { id: "t0119", label: "Mellem 01.19 og 01.23" },
+        { id: "t0145", label: "Mellem 01.45 og 02.00" },
+        { id: "t0400", label: "Mellem 04.00 og 06.00" },
       ],
     },
     {

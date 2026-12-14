@@ -84,7 +84,7 @@ export const items: CaseItem[] = [
       "Mangler: tre armbåndsure (samlet forsikringsværdi ca. 1,2 mio. kr.).",
       "Tilbage i skabet: pas, ægtepagt, livsforsikringspolice, aktiebreve og 4.000 euro i kontanter.",
       "Kun afdødes fingeraftryk på tastaturet.",
-      "Pengeskabets elektroniske hukommelse viser én åbning fredag: kl. 22:38 med brugerkoden. Skabet blev ikke låst igen.",
+      "Pengeskabets elektroniske hukommelse viser én åbning fredag: kl. 22.38 med brugerkoden. Skabet blev ikke låst igen.",
     ],
     content: [
       { type: "image", scene: "safe", caption: "Fig. 3 — Pengeskabet med tomme urbakker. Dokumentmappen er urørt.", stamp: "NSJ-2026-11-0417 / FOTO 11" },
@@ -209,8 +209,8 @@ export const items: CaseItem[] = [
     observations: [
       "Uret måler puls hvert 5. minut i hvile og løbende ved forhøjet puls.",
       "Forhøjet puls 21:05–21:35 (95–112 slag/min).",
-      "Puls 128 kl. 22:49 og 141 kl. 22:50. Sidste registrerede måling: 62 kl. 22:51.",
-      "Fra kl. 22:52 registrerer uret 'Intet pulssignal', mens det stadig har hudkontakt.",
+      "Puls 128 kl. 22.49 og 141 kl. 22.50. Sidste registrerede måling: 62 kl. 22.51.",
+      "Fra kl. 22.52 registrerer uret 'Intet pulssignal', mens det stadig har hudkontakt.",
     ],
     content: [
       { type: "image", scene: "smartwatch", caption: "Fig. 9 — Afdødes smartur, sikret og forseglet.", stamp: "NSJ-2026-11-0417 / FOTO 31" },
@@ -226,7 +226,7 @@ export const items: CaseItem[] = [
           hr("22:40", 91), hr("22:45", 94), hr("22:48", 103), hr("22:49", 128), hr("22:50", 141),
           hr("22:51", 62), hr("22:52", null), hr("22:55", null), hr("23:00", null), hr("23:05", null), hr("23:10", null),
         ],
-        note: "Fra 22:52: 'Intet pulssignal'. Hudkontakt registreret indtil batteriet løb tør lør. 06:58.",
+        note: "Fra 22.52: 'Intet pulssignal'. Hudkontakt registreret indtil batteriet løb tør lør. 06:58.",
       },
     ],
     linkedSuspects: [],
@@ -277,8 +277,8 @@ export const items: CaseItem[] = [
     summary: "Beskeder mellem afdøde og sønnen de sidste to dage.",
     observations: [
       "Telefonen var beskyttet med Face ID og kode. Den blev udlæst lørdag af Politiets IT-efterforskning.",
-      "Sidste udgående besked fra afdødes telefon: kl. 21:52.",
-      "Ingen udgående opkald fra afdødes telefon efter kl. 16:31.",
+      "Sidste udgående besked fra afdødes telefon: kl. 21.52.",
+      "Ingen udgående opkald fra afdødes telefon efter kl. 16.31.",
     ],
     content: [
       {
@@ -323,12 +323,12 @@ export const items: CaseItem[] = [
           ["Vidne", "Ellen Krogh, f. 1955"],
           ["Adresse", "Kystlunden 6, 2900 Hellerup"],
           ["Afhørt af", "Politiassistent Mette Juhl"],
-          ["Tid/sted", "07.11.2026 kl. 12:30, vidnets bopæl"],
+          ["Tid/sted", "07.11.2026 kl. 12.30, vidnets bopæl"],
         ],
       },
       {
         type: "paragraph",
-        text: "Vidnet forklarede, at hun fredag aften så tv i sin stue, som vender mod Vedels have. Mens TV-Avisen kl. 21 kørte, hørte hun hævede stemmer fra Vedels hus. Det var to mænd. Hun hørte tydeligt en yngre mandestemme råbe: »Så klarer jeg det selv!« Hun mente, det var 'omkring 21:20'.",
+        text: "Vidnet forklarede, at hun fredag aften så tv i sin stue, som vender mod Vedels have. Mens TV-Avisen kl. 21 kørte, hørte hun hævede stemmer fra Vedels hus. Det var to mænd. Hun hørte tydeligt en yngre mandestemme råbe: »Så klarer jeg det selv!« Hun mente, det var 'omkring 21.20'.",
       },
       {
         type: "paragraph",
@@ -340,7 +340,7 @@ export const items: CaseItem[] = [
       },
       {
         type: "paragraph",
-        text: "Omkring kl. 23, da hun var på vej i seng, hørte hun en bildør smække og en bil køre fra. Hun så ikke, hvilken vej den kørte. Hun hørte ikke glas blive knust på noget tidspunkt i løbet af aftenen eller natten, men bemærker, at hendes vinduer er tætte, og at tv'et var tændt indtil ca. 22:45.",
+        text: "Omkring kl. 23, da hun var på vej i seng, hørte hun en bildør smække og en bil køre fra. Hun så ikke, hvilken vej den kørte. Hun hørte ikke glas blive knust på noget tidspunkt i løbet af aftenen eller natten, men bemærker, at hendes vinduer er tætte, og at tv'et var tændt indtil ca. 22.45.",
       },
       { type: "signature", name: "Ellen Krogh", role: "Vidne (oplæst og vedstået)", date: "07.11.2026" },
     ],
@@ -424,7 +424,7 @@ export const items: CaseItem[] = [
     source: "Sikret fra skrivebordet",
     summary: "Bekræftelse af møde mandag 9. november om testamente og et 'selskabsretligt forhold'.",
     observations: [
-      "Mødet skulle have fundet sted mandag 9. november kl. 09:00 – tre dage efter dødsfaldet.",
+      "Mødet skulle have fundet sted mandag 9. november kl. 09.00 – tre dage efter dødsfaldet.",
       "Advokaten bekræfter telefonisk, at testamentet ikke blev underskrevet, og at faderskabet ikke var anerkendt.",
     ],
     content: [
@@ -433,10 +433,10 @@ export const items: CaseItem[] = [
         from: "Advokatfirmaet Rasmussen & Krag — Peter Rasmussen",
         to: "Henrik Vedel",
         date: "3. november 2026",
-        subject: "Bekræftelse af møde mandag den 9. november kl. 09:00",
+        subject: "Bekræftelse af møde mandag den 9. november kl. 09.00",
         body: [
           "Kære Henrik",
-          "Tak for din henvendelse. Jeg bekræfter hermed vores møde mandag den 9. november kl. 09:00 på mit kontor.",
+          "Tak for din henvendelse. Jeg bekræfter hermed vores møde mandag den 9. november kl. 09.00 på mit kontor.",
           "1) Anerkendelse af faderskab og revideret testamente: Jeg har udarbejdet det reviderede testamente på baggrund af dit udkast af 28. oktober, så det tager højde for, at du får en ny livsarving. Erklæringen om faderskab til Familieretshuset kan underskrives samme dag. Indtil da har ændringerne ingen retsvirkning.",
           "2) Det selskabsretlige forhold, du nævnte i telefonen: Tag venligst al dokumentation med. Afhængigt af omfanget vil jeg anbefale, at vi inddrager selskabets revisor, og at forholdet politianmeldes.",
           "Med venlig hilsen",
@@ -454,7 +454,7 @@ export const items: CaseItem[] = [
     id: "e-gala-2148",
     code: "E-15",
     kind: "evidence",
-    title: "Gallafoto kl. 21:48 – auktionen",
+    title: "Gallafoto kl. 21.48 – auktionen",
     category: "Gerningsstedsfoto",
     datetime: "Fre. 6. nov. 2026, 21:48",
     location: "Hotel Kongensgaard, Spejlsalen",
@@ -467,7 +467,7 @@ export const items: CaseItem[] = [
       "Brandt bærer mørk smoking og sorte lædersko. Tøjet fremstår tørt.",
     ],
     content: [
-      { type: "image", scene: "gala-2148", caption: "Spejlsalen kl. 21:48. Scenen (venstre), bord 3 (højre forgrund).", stamp: "EXIF 2026:11:06 21:48:06" },
+      { type: "image", scene: "gala-2148", caption: "Spejlsalen kl. 21.48. Scenen (venstre), bord 3 (højre forgrund).", stamp: "EXIF 2026:11:06 21:48:06" },
     ],
     linkedSuspects: ["camilla", "jonas"],
   },
@@ -475,7 +475,7 @@ export const items: CaseItem[] = [
     id: "e-gala-2321",
     code: "E-16",
     kind: "evidence",
-    title: "Gallafoto kl. 23:21 – fotovæggen",
+    title: "Gallafoto kl. 23.21 – fotovæggen",
     category: "Gerningsstedsfoto",
     datetime: "Fre. 6. nov. 2026, 23:21",
     location: "Hotel Kongensgaard, lobby (fotovæg)",
@@ -489,7 +489,7 @@ export const items: CaseItem[] = [
       "Fotovæggen står i lobbyen, indendørs.",
     ],
     content: [
-      { type: "image", scene: "gala-2321", caption: "Fotovæggen kl. 23:21. Fra venstre: Camilla Vedel, to gæster, Jonas Brandt.", stamp: "EXIF 2026:11:06 23:21:40" },
+      { type: "image", scene: "gala-2321", caption: "Fotovæggen kl. 23.21. Fra venstre: Camilla Vedel, to gæster, Jonas Brandt.", stamp: "EXIF 2026:11:06 23:21:40" },
     ],
     linkedSuspects: ["camilla", "jonas"],
   },
@@ -511,7 +511,7 @@ export const items: CaseItem[] = [
       "Turen er bestilt i appen fra Mikkel Vedels konto. GPS-sporet viser direkte kørsel uden stop.",
       "Kortbetalingerne er foretaget med fysisk kort og pinkode på Bodega Ravnen.",
       "Chaufføren oplyser, at passageren 'var ophidset og talte i telefon om at betale i aften'.",
-      "Bartender Jens Kragh, Bodega Ravnen, forklarer, at Mikkel Vedel sad ved baren fra lidt over 22 til lukketid kl. ca. 01:50 og højst var ude at ryge et par minutter ad gangen. Bodegaens kamera ved indgangen bekræfter ankomst 22:05 og afgang 01:52.",
+      "Bartender Jens Kragh, Bodega Ravnen, forklarer, at Mikkel Vedel sad ved baren fra lidt over 22 til lukketid kl. ca. 01.50 og højst var ude at ryge et par minutter ad gangen. Bodegaens kamera ved indgangen bekræfter ankomst 22:05 og afgang 01:52.",
     ],
     content: [
       {
@@ -553,7 +553,7 @@ export const items: CaseItem[] = [
     requiresAny: ["mikkel_debt"],
     observations: [
       "Kontakten 'R' er knyttet til et taletidskort uden registreret ejer. Sagen er overgivet til NSK.",
-      "Ingen beskeder fra 'R' efter fredag kl. 23:40.",
+      "Ingen beskeder fra 'R' efter fredag kl. 23.40.",
     ],
     content: [
       {
@@ -673,7 +673,7 @@ export const items: CaseItem[] = [
         ],
         emphasis: [2, 3, 4],
       },
-      { type: "paragraph", text: "Sms kl. 23:19 (indhold udleveret): »Bliver lidt endnu. Kører hjem i taxa, bilen står til i morgen. Sov godt x«" },
+      { type: "paragraph", text: "Sms kl. 23.19 (indhold udleveret): »Bliver lidt endnu. Kører hjem i taxa, bilen står til i morgen. Sov godt x«" },
     ],
     linkedSuspects: ["jonas"],
   },
@@ -733,7 +733,7 @@ export const items: CaseItem[] = [
         body: [
           "Jonas",
           "Jeg har set fakturaerne fra Nordhavn Freight Consulting. Alle 37.",
-          "Kom forbi huset i aften kl. 22:30 – vis dig til gallaen først. Ikke på kontoret, og ikke et ord til nogen.",
+          "Kom forbi huset i aften kl. 22.30 – vis dig til gallaen først. Ikke på kontoret, og ikke et ord til nogen.",
           "Jeg vil høre din forklaring, før jeg mødes med Peter mandag morgen.",
           "H.",
         ],
@@ -759,7 +759,7 @@ export const items: CaseItem[] = [
     requiresAny: ["viewed:d-it"],
     thumbnail: "printer",
     observations: [
-      "Ingen af de 14 sider fra kl. 18:52 er fundet i huset, i affaldet eller i afdødes taske.",
+      "Ingen af de 14 sider fra kl. 18.52 er fundet i huset, i affaldet eller i afdødes taske.",
       "Papirerne på gulvet i arbejdsværelset er ældre korrespondance fra skufferne.",
     ],
     content: [
@@ -816,8 +816,8 @@ export const items: CaseItem[] = [
     summary: "Beskeder mellem Camilla Vedel og kunsthandler Frederik Holm.",
     requiresAny: ["camilla_affair"],
     observations: [
-      "Frederik Holm (49), kunsthandler, Østerbro. Bekræfter, at Camilla Vedel ankom ca. 23:55 og blev til kl. 08:20.",
-      "Taxaselskabet bekræfter en tur Kongens Nytorv → Østerbro (Frederik Holms lejlighed) kl. 23:43–23:54.",
+      "Frederik Holm (49), kunsthandler, Østerbro. Bekræfter, at Camilla Vedel ankom ca. 23.55 og blev til kl. 08.20.",
+      "Taxaselskabet bekræfter en tur Kongens Nytorv → Østerbro (Frederik Holms lejlighed) kl. 23.43–23.54.",
     ],
     content: [
       {
@@ -876,7 +876,7 @@ export const items: CaseItem[] = [
     summary: "Adgangskortlog for Jonas Brandts kort og bygningens alarm.",
     requiresAny: ["jonas_office"],
     observations: [
-      "Bygningen tilkobles af vagtselskabet kl. 19:30 og frakobles mandag kl. 06:30. Al adgang i weekenden registreres.",
+      "Bygningen tilkobles af vagtselskabet kl. 19.30 og frakobles mandag kl. 06.30. Al adgang i weekenden registreres.",
       "Ingen adgang for nogen medarbejder mellem fredag 19:30 og lørdag 10:15 (politiet).",
     ],
     content: [
@@ -916,8 +916,8 @@ export const items: CaseItem[] = [
         type: "fields",
         rows: [
           ["Journalnr.", "NSJ-2026-11-0417"],
-          ["Anmeldt", "07.11.2026 kl. 08:44 (1-1-2)"],
-          ["Ankomst", "07.11.2026 kl. 08:58"],
+          ["Anmeldt", "07.11.2026 kl. 08.44 (1-1-2)"],
+          ["Ankomst", "07.11.2026 kl. 08.58"],
           ["Adresse", "Kystlunden 4, 2900 Hellerup"],
           ["Patrulje", "Vogn 3-21: J. Mørch, A. Kaya"],
         ],
@@ -925,11 +925,11 @@ export const items: CaseItem[] = [
       { type: "heading", text: "Forløb" },
       {
         type: "paragraph",
-        text: "Patruljen blev modtaget ved hoveddøren af anmelder, Camilla Vedel, som var synligt chokeret. Hun forklarede, at hun var kommet hjem i taxa kl. ca. 08:40, havde frakoblet alarmen og fundet sin mand liggende i arbejdsværelset.",
+        text: "Patruljen blev modtaget ved hoveddøren af anmelder, Camilla Vedel, som var synligt chokeret. Hun forklarede, at hun var kommet hjem i taxa kl. ca. 08.40, havde frakoblet alarmen og fundet sin mand liggende i arbejdsværelset.",
       },
       {
         type: "paragraph",
-        text: "I arbejdsværelset lå en mand på maven på gulvet. Der var størknet blod i baghovedet og på gulvet. Ambulancelæge erklærede ham død kl. 09:06. Rigor mortis var udtalt.",
+        text: "I arbejdsværelset lå en mand på maven på gulvet. Der var størknet blod i baghovedet og på gulvet. Ambulancelæge erklærede ham død kl. 09.06. Rigor mortis var udtalt.",
       },
       {
         type: "paragraph",
@@ -940,7 +940,7 @@ export const items: CaseItem[] = [
         text: "Anmelder forklarede, at hun havde været vært for en galla på Hotel Kongensgaard og havde overnattet i hotellets suite. Hendes mand havde meldt afbud på grund af migræne.",
       },
       { type: "heading", text: "Foreløbig vurdering" },
-      { type: "paragraph", text: "Indbrud med vold, formentlig om natten. Stedet afspærret, Kriminalteknisk Afdeling og efterforskere tilkaldt kl. 09:08." },
+      { type: "paragraph", text: "Indbrud med vold, formentlig om natten. Stedet afspærret, Kriminalteknisk Afdeling og efterforskere tilkaldt kl. 09.08." },
       { type: "signature", name: "J. Mørch", role: "Politiassistent", date: "07.11.2026" },
     ],
     linkedSuspects: ["camilla"],
@@ -965,8 +965,8 @@ export const items: CaseItem[] = [
         rows: [
           ["Afdøde", "Henrik Vedel, cpr. 140365-XXXX"],
           ["Obducent", "Overlæge, dr.med. Anja Lindqvist"],
-          ["Obduktion", "08.11.2026 kl. 09:00"],
-          ["Ligsyn", "07.11.2026 kl. 09:40 (rektaltemperatur 26,1 °C, rumtemperatur 15 °C)"],
+          ["Obduktion", "08.11.2026 kl. 09.00"],
+          ["Ligsyn", "07.11.2026 kl. 09.40 (rektaltemperatur 26,1 °C, rumtemperatur 15 °C)"],
         ],
       },
       { type: "heading", text: "Fund" },
@@ -988,7 +988,7 @@ export const items: CaseItem[] = [
       },
       {
         type: "paragraph",
-        text: "Dødstidspunktet kan på baggrund af legemstemperatur og dødsstivhed fastlægges til mellem kl. 21:30 fredag og kl. 00:30 lørdag. Et mere præcist tidspunkt kan ikke angives på retsmedicinsk grundlag.",
+        text: "Dødstidspunktet kan på baggrund af legemstemperatur og dødsstivhed fastlægges til mellem kl. 21.30 fredag og kl. 00.30 lørdag. Et mere præcist tidspunkt kan ikke angives på retsmedicinsk grundlag.",
       },
       { type: "signature", name: "Anja Lindqvist", role: "Overlæge, dr.med., Retsmedicinsk Institut", date: "08.11.2026" },
     ],
@@ -1140,12 +1140,12 @@ export const items: CaseItem[] = [
       { type: "heading", text: "1. Mailkorrespondance fredag" },
       {
         type: "paragraph",
-        text: "Kl. 15:12 sendte afdøde en mail med emnet 'I aften' til én modtager i firmaet. Mailen er slettet permanent i modtagerens postkasse, men findes i afdødes sendte post. Serverens log viser, at mailen blev åbnet på modtagerens telefon og slettet syv minutter senere. Mailen er gengivet som bevis E-23.",
+        text: "Kl. 15.12 sendte afdøde en mail med emnet 'I aften' til én modtager i firmaet. Mailen er slettet permanent i modtagerens postkasse, men findes i afdødes sendte post. Serverens log viser, at mailen blev åbnet på modtagerens telefon og slettet syv minutter senere. Mailen er gengivet som bevis E-23.",
       },
       { type: "heading", text: "2. Eksport fra økonomisystemet" },
       {
         type: "paragraph",
-        text: "Kl. 18:47 eksporterede afdøde en fakturaoversigt fra selskabets økonomisystem: 37 fakturaer fra leverandøren Nordhavn Freight Consulting ApS, udstedt fra marts 2025 til oktober 2026, samlet 11.420.000 kr. Alle fakturaer er godkendt til betaling af én og samme bruger: økonomidirektøren. Filen blev printet kl. 18:52 (se E-24).",
+        text: "Kl. 18.47 eksporterede afdøde en fakturaoversigt fra selskabets økonomisystem: 37 fakturaer fra leverandøren Nordhavn Freight Consulting ApS, udstedt fra marts 2025 til oktober 2026, samlet 11.420.000 kr. Alle fakturaer er godkendt til betaling af én og samme bruger: økonomidirektøren. Filen blev printet kl. 18.52 (se E-24).",
       },
       { type: "heading", text: "3. Dokumentudkast" },
       {

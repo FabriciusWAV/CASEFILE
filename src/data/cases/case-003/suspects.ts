@@ -16,7 +16,7 @@ export const suspects: Suspect[] = [
     ],
     background: [
       "Simon er den højrøstede i gruppen. Han fik en betinget dom for et slagsmål på en bytur i 2019.",
-      "Fredag kl. 23:40 slog Rasmus ham på terrassen, fordi Simon havde skrevet til Louise i sommer. Simon fik et blåt øje.",
+      "Fredag kl. 23.40 slog Rasmus ham på terrassen, fordi Simon havde skrevet til Louise i sommer. Simon fik et blåt øje.",
     ],
     motive: "Slagsmålet fredag – og beskederne til Rasmus' kæreste.",
     statedAlibi: "I sommerhuset hele lørdag aften og spillede poker med Thomas, Emil og Anders.",
@@ -27,14 +27,19 @@ export const suspects: Suspect[] = [
         sources: ["e-phone-simon"],
       },
       {
-        text: "Han skrev undskyld til Rasmus fredag kl. 23:58. Lørdag morgen svarede Rasmus: »Ok. Vi er cool.«",
+        text: "Han skrev undskyld til Rasmus fredag kl. 23.58. Lørdag morgen svarede Rasmus: »Ok. Vi er cool.«",
         requires: ["viewed:e-phone-simon"],
         sources: ["e-phone-simon"],
       },
       {
-        text: "Hans telefon gik kun 347 skridt mellem 17:30 og 19:20. Han er med i Thomas' video kl. 18:24.",
+        text: "Hans telefon gik kun 347 skridt mellem 17.30 og 19.20. Han er med i Thomas' video kl. 18.24.",
         requiresAny: ["viewed:e-phone-simon", "viewed:e-terrace-analysis"],
         sources: ["e-phone-simon", "e-terrace-analysis"],
+      },
+      {
+        text: "Emil siger, at vennerne aftalte deres forklaring søndag morgen »for Simons skyld« – på grund af slagsmålet og hans dom.",
+        requires: ["asked:emil.msg"],
+        sources: ["e-phone-emil"],
       },
       {
         text: "Han løj om, at Anders var hjemme. Anders sagde, at politiet ellers ville tro, det var Simon – på grund af slagsmålet.",
@@ -43,9 +48,9 @@ export const suspects: Suspect[] = [
     ],
     contradictions: [
       {
-        text: "Han siger, at alle fire var i huset hele aftenen. I hans egen gruppechat skrev Anders kl. 17:58, at han kørte til Løkken.",
-        requires: ["found:groupchat", "asked:simon.night"],
-        sources: ["e-phone-thomas"],
+        text: "Han siger, at alle fire var i huset hele aftenen. I Thomas' video kl. 18.24 mangler Anders – og Anders' bil.",
+        requires: ["viewed:e-terrace-analysis", "asked:simon.night"],
+        sources: ["e-terrace-analysis"],
       },
     ],
     linkedItems: ["e-group", "d-neighbour", "d-louise", "e-phone-simon", "e-terrace-analysis"],
@@ -76,7 +81,7 @@ export const suspects: Suspect[] = [
         sources: ["d-insurance"],
       },
       {
-        text: "Hendes medarbejderkort blev brugt i Hjørring kl. 18:22 og 18:49.",
+        text: "Hendes medarbejderkort blev brugt i Hjørring kl. 18.22 og 18.49.",
         requires: ["viewed:d-louise-shift"],
         sources: ["d-louise-shift"],
       },
@@ -120,19 +125,19 @@ export const suspects: Suspect[] = [
         sources: ["e-phone-thomas"],
       },
       {
-        text: "Han ringede til Rasmus kl. 20:45, 21:03 og 22:30 uden at komme igennem.",
+        text: "Han ringede til Rasmus kl. 20.45, 21.03 og 22.30 uden at komme igennem.",
         requires: ["viewed:e-phone-thomas"],
         sources: ["e-phone-thomas"],
       },
       {
-        text: "Han filmede på terrassen kl. 18:24 – sammen med Simon og Emil, men uden Anders.",
+        text: "Han filmede på terrassen kl. 18.24 – sammen med Simon og Emil, men uden Anders.",
         requires: ["viewed:e-terrace-analysis"],
         sources: ["e-terrace-analysis"],
       },
     ],
     contradictions: [
       {
-        text: "Han siger, at Anders var i huset hele aftenen. Hans egen video viser, at Anders' bil var væk kl. 18:24.",
+        text: "Han siger, at Anders var i huset hele aftenen. Hans egen video viser, at Anders' bil var væk kl. 18.24.",
         requires: ["viewed:e-terrace-analysis", "asked:thomas.night"],
         sources: ["e-terrace-analysis"],
       },
@@ -158,7 +163,7 @@ export const suspects: Suspect[] = [
       "Et gruppemedlem ringede søndag til politiet om hans opslag fra lørdag.",
     ],
     motive: "Hævn: Han mente, at én af dem, der var i bilen, var i Løkken i weekenden.",
-    statedAlibi: "På arbejde i restaurantens køkken fra kl. 16 til 22:30.",
+    statedAlibi: "På arbejde i restaurantens køkken fra kl. 16 til 22.30.",
     findings: [
       {
         text: "Rasmus skrev til ham torsdag: »Jeg ved, hvem der kørte din far ned. Jeg sad i bilen.« Kim svarede lørdag: »Jeg finder dig.«",
@@ -166,9 +171,14 @@ export const suspects: Suspect[] = [
         sources: ["e-cloud-rasmus"],
       },
       {
-        text: "Køkkenets bonprinter viser, at han kvitterede for bestillinger kl. 18:12 og 18:44. Han holdt én rygepause på 10 minutter.",
+        text: "Køkkenets bonprinter viser, at han kvitterede for bestillinger kl. 18.12 og 18.44. Han holdt én rygepause ved halv syv – »et kvarter, måske mere«.",
         requires: ["viewed:d-kim-alibi"],
         sources: ["d-kim-alibi"],
+      },
+      {
+        text: "Lørdag kl. 17.14 skrev han i sin gruppe: »Sommerhusene syd for byen. Jeg har set billedet. Jeg tager derud.«",
+        requires: ["viewed:e-kim-post"],
+        sources: ["e-kim-post"],
       },
       {
         text: "Hans telefon var på masten i Løkken by hele aftenen – aldrig på masten ved klitterne.",
@@ -208,21 +218,21 @@ export const suspects: Suspect[] = [
     statedAlibi: "I sommerhuset hele lørdag aften og spillede poker med de andre.",
     findings: [
       {
-        text: "Han kørte fra huset med Bonnie kl. ca. 18 for at »hente øl i Løkken« og var tilbage ca. 19:15.",
+        text: "Han kørte fra huset med Bonnie kl. ca. 18 for at »hente øl i Løkken« og var tilbage ca. 19.15.",
         requiresAny: ["asked:anders.beer", "group_lie"],
       },
       {
-        text: "Hans telefon var på masten ved klitterne og bunkerne fra 18:28 til 18:52 – ikke i Løkken by.",
+        text: "Hans telefon var på masten ved klitterne og bunkerne fra 18.28 til 18.52 – ikke i Løkken by.",
         requires: ["viewed:e-telco-anders"],
         sources: ["e-telco-anders"],
       },
       {
-        text: "Hans telefon gik 2.800 skridt og 9 etager op mellem 18:20 og 19:00.",
+        text: "Hans telefon gik 2.800 skridt og 9 etager op mellem 18.20 og 19.00.",
         requires: ["found:anders-steps"],
         sources: ["e-phone-anders"],
       },
       {
-        text: "Samtalen med Rasmus blev slettet fra hans telefon lørdag kl. 19:22.",
+        text: "Samtalen med Rasmus blev slettet fra hans telefon lørdag kl. 19.22.",
         requires: ["viewed:e-phone-anders"],
         sources: ["e-phone-anders"],
       },
@@ -234,17 +244,17 @@ export const suspects: Suspect[] = [
     ],
     contradictions: [
       {
-        text: "Han siger, han var i huset hele aftenen. Thomas' video viser, at hans bil og hund var væk kl. 18:24.",
+        text: "Han siger, han var i huset hele aftenen. Thomas' video viser, at hans bil og hund var væk kl. 18.24.",
         requires: ["viewed:e-terrace-analysis", "asked:anders.night"],
         sources: ["e-terrace-analysis"],
       },
       {
-        text: "Han siger, der var kø i supermarkedet. Han betalte kl. 19:06, og hans telefon var ved klitterne indtil 18:52.",
+        text: "Han siger, der var kø i supermarkedet. Han betalte kl. 19.06, og hans telefon var ved klitterne indtil 18.52.",
         requires: ["viewed:e-receipt", "viewed:e-telco-anders"],
         sources: ["e-receipt", "e-telco-anders"],
       },
       {
-        text: "Hans hund Bonnie løber ind i Rasmus' sidste video kl. 18:31 – og Rasmus siger »Anders?«.",
+        text: "Hans hund Bonnie løber ind i Rasmus' sidste video kl. 18.31 – og Rasmus siger »Anders?«.",
         requires: ["viewed:e-lastvideo-analysis"],
         sources: ["e-lastvideo-analysis"],
       },
@@ -272,18 +282,18 @@ export const suspects: Suspect[] = [
     statedAlibi: "I sommerhuset hele lørdag aften med de andre.",
     findings: [
       {
-        text: "Kl. 22:14 skrev han til sin kæreste, at Anders ikke ville ringe til politiet. Søndag 07:41: »Vi har aftalt hvad vi siger til politiet.«",
+        text: "Kl. 22.14 skrev han til sin kæreste, at Anders ikke ville ringe til politiet. Søndag 07:41: »Vi har aftalt hvad vi siger til politiet.«",
         requires: ["found:emil-msg"],
         sources: ["e-phone-emil"],
       },
       {
-        text: "Anders kom tilbage ca. 19:15 med en våd hund fuld af sand og spulede sine støvler af ved udehanen.",
+        text: "Anders kom tilbage ca. 19.15 med en våd hund fuld af sand og spulede sine støvler af ved udehanen.",
         requires: ["asked:emil.return"],
       },
     ],
     contradictions: [
       {
-        text: "Han siger, at alle var i huset hele aftenen. Han er med i Thomas' video kl. 18:24, hvor Anders mangler.",
+        text: "Han siger, at alle var i huset hele aftenen. Han er med i Thomas' video kl. 18.24, hvor Anders mangler.",
         requires: ["viewed:e-terrace-analysis", "asked:emil.night"],
         sources: ["e-terrace-analysis"],
       },

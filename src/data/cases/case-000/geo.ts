@@ -109,7 +109,7 @@ export const geo: CaseGeo = {
       realArea: "Bolbro, Odense V",
       position: [10.3445, 55.3925],
       accuracy: "omtrentlig",
-      description: "Hvor 8.000 kr. i sedler blev sat ind søndag kl. 10:14.",
+      description: "Hvor 8.000 kr. i sedler blev sat ind søndag kl. 10.14.",
       suspects: ["kasper"],
       items: ["e-deposit"],
       events: ["t14"],
@@ -119,7 +119,7 @@ export const geo: CaseGeo = {
   alibis: [
     {
       suspectId: "mads",
-      claims: [{ id: "c-mads-party", locationId: "loc-t-mads", label: "Til fest i Dalum fra ca. 20:30 til efter midnat", arrival: "2026-11-28T20:30", departure: "2026-11-29T00:15", source: "Afhøring af Mads Winther", requires: ["asked:mads.night"] }],
+      claims: [{ id: "c-mads-party", locationId: "loc-t-mads", label: "Til fest i Dalum fra ca. 20.30 til efter midnat", arrival: "2026-11-28T20:30", departure: "2026-11-29T00:15", source: "Afhøring af Mads Winther", requires: ["asked:mads.night"] }],
       observations: [
         { id: "o-mads-snap1", locationId: "loc-t-mads", at: "2026-11-28T21:06", text: "Billede på Mads' story med placering i Dalum.", sources: ["e-snap"], requires: ["viewed:e-snap"] },
         { id: "o-mads-snap2", locationId: "loc-t-mads", at: "2026-11-28T21:20", text: "Endnu et billede fra festen i Dalum.", sources: ["e-snap"], requires: ["viewed:e-snap"] },

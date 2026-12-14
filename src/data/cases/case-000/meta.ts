@@ -36,7 +36,7 @@ export const overview: CaseOverview = {
   suspectsIntro: "Tre ansatte har nøgle til bageriet og kender alarmkoden. Én af dem tog pengene.",
   briefingFrom: "Politiassistent Mette Brandt — Fyns Politi, Odense",
   briefing: [
-    "Søndag den 29. november kl. 06:40 ringede bagermester Ida Holm og anmeldte et tyveri fra sin forretning, Bageriet Kringlen i Vestergade. Kontanterne fra fredag og lørdag – 8.400 kr. – var væk fra pengekassen på kontoret.",
+    "Søndag den 29. november kl. 06.40 ringede bagermester Ida Holm og anmeldte et tyveri fra sin forretning, Bageriet Kringlen i Vestergade. Kontanterne fra fredag og lørdag – 8.400 kr. – var væk fra pengekassen på kontoret.",
     "Der er ingen tegn på indbrud. Dørene var låst, og alarmen var slået til, da Ida kom søndag morgen. Ud over Ida har kun tre ansatte nøgle og kender alarmkoden.",
     "Det her er en lille sag, og du skal ikke bruge lang tid på den. Find ud af, hvornår pengene forsvandt, tal med de tre ansatte, og tjek deres forklaringer. Aflever en rapport, når du ved, hvem det var.",
   ],
@@ -49,7 +49,7 @@ export const overview: CaseOverview = {
   keyFacts: [
     ["Journalnummer", "FYP-2026-11-0602"],
     ["Anmelder", "Ida Holm, indehaver"],
-    ["Opdaget", "Søn. 29. nov. 2026, kl. 06:25"],
+    ["Opdaget", "Søn. 29. nov. 2026, kl. 06.25"],
     ["Sted", "Bageriet Kringlen, Vestergade, Odense C"],
     ["Stjålet", "8.400 kr. i kontanter"],
     ["Indbrudsspor", "Ingen"],
@@ -79,7 +79,7 @@ export const victim: Victim = {
   ],
   causeLabel: "Hvad skete der",
   causeOfDeath: "Tyveri af 8.400 kr. i kontanter fra pengekassen på kontoret. Ingen indbrudsspor.",
-  foundBy: "Ida Holm selv, søndag den 29. november kl. 06:25.",
+  foundBy: "Ida Holm selv, søndag den 29. november kl. 06.25.",
   linkedItems: ["e-office", "e-count", "d-report", "d-alarm"],
 };
 
@@ -156,7 +156,7 @@ export const report: ReportForm = {
       short: "Tidspunkt",
       options: [
         { id: "sat-day", label: "Lørdag mellem kl. 13 og 14, mens butikken var åben" },
-        { id: "sat-evening", label: "Lørdag aften mellem kl. 21:11 og 21:18" },
+        { id: "sat-evening", label: "Lørdag aften mellem kl. 21.11 og 21.18" },
         { id: "night", label: "Natten til søndag mellem kl. 00 og 05" },
         { id: "sun-morning", label: "Søndag morgen, efter at Ida var kommet" },
       ],

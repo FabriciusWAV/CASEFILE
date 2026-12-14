@@ -21,7 +21,7 @@ export const hints: CaseHint[] = [
     title: "Tjek forklaringerne",
     done: { requires: ["viewed:e-snap", "viewed:d-lene-husband", "viewed:e-kiosk-cam"] },
     nudge: "To af forklaringerne kan bekræftes. Den tredje kan ikke. Hvad viser det nye materiale?",
-    concrete: "Åbn E-04 (Mads' billeder), D-04 (Lenes mand) og E-06 (kioskens kamera). Sammenlign tidspunkterne med alarmloggen kl. 21:11–21:18 – og se på kortet, hvor langt der er fra Dalum til bageriet.",
+    concrete: "Åbn E-04 (Mads' billeder), D-04 (Lenes mand) og E-06 (kioskens kamera). Sammenlign tidspunkterne med alarmloggen kl. 21.11–21.18 – og se på kortet, hvor langt der er fra Dalum til bageriet.",
   },
   {
     id: "h-jacket",
@@ -34,6 +34,6 @@ export const hints: CaseHint[] = [
     id: "h-final",
     title: "Aflever rapporten",
     nudge: "Du ved, hvem og hvornår. Find ud af hvorfor – og vælg de beviser, der viser det.",
-    concrete: "Spørg Kasper, hvem han skylder penge (åbner E-07). Udfyld rapporten: Kasper, spillegæld, egen nøgle og personalekode, lørdag kl. 21:11–21:18. Vælg E-06 som afgørende bevis, og understøt med fx D-02, E-03, E-05 og E-07.",
+    concrete: "Spørg Kasper, hvem han skylder penge (åbner E-07). Udfyld rapporten: Kasper, spillegæld, egen nøgle og personalekode, lørdag kl. 21.11–21.18. Vælg E-06 som afgørende bevis, og understøt med fx D-02, E-03, E-05 og E-07.",
   },
 ];

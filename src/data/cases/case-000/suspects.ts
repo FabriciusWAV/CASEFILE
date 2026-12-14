@@ -20,10 +20,10 @@ export const suspects: Suspect[] = [
       "Ifølge Ida er han glad og stabil, men glemmer tit at skrive sig på vagtplanen.",
     ],
     motive: "Han skylder 6.200 kr. for en ny telefon, og firmaet har sendt rykkere. Han har fortalt kollegerne, at han er presset.",
-    statedAlibi: "Til fest hos en ven i Dalum fra kl. ca. 20:30 til efter midnat.",
+    statedAlibi: "Til fest hos en ven i Dalum fra kl. ca. 20.30 til efter midnat.",
     findings: [
       {
-        text: "Hans billeder fra festen er taget kl. 21:06 og kl. 21:20 i Dalum.",
+        text: "Hans billeder fra festen er taget kl. 21.06 og kl. 21.20 i Dalum.",
         requires: ["viewed:e-snap"],
         sources: ["e-snap"],
       },
@@ -42,7 +42,7 @@ export const suspects: Suspect[] = [
     age: 27,
     portrait: "kasper",
     role: "Bagersvend",
-    relation: "Ansat i bageriet i fire år. Møder kl. 03:30 mandag til lørdag.",
+    relation: "Ansat i bageriet i fire år. Møder kl. 03.30 mandag til lørdag.",
     personal: [
       ["Født", "17. oktober 1999, Svendborg"],
       ["Stilling", "Bagersvend"],
@@ -74,7 +74,7 @@ export const suspects: Suspect[] = [
     ],
     contradictions: [
       {
-        text: "Han siger, han var hjemme hele aftenen. Men kioskens kamera viser en mand i hans orange jakke ved porten kl. 21:09–21:20.",
+        text: "Han siger, han var hjemme hele aftenen. Men kioskens kamera viser en mand i hans orange jakke ved porten kl. 21.09–21.20.",
         requires: ["viewed:e-kiosk-cam", "viewed:e-staff-photo", "asked:kasper.night"],
         sources: ["e-kiosk-cam", "e-staff-photo"],
       },
@@ -103,7 +103,7 @@ export const suspects: Suspect[] = [
     statedAlibi: "Hjemme i Hunderup med sin mand hele lørdag aften.",
     findings: [
       {
-        text: "Hendes mand bekræfter, at de var hjemme. De havde videoopkald med hendes søster fra 20:45 til ca. 21:40 – det viser også opkaldsloggen på hendes telefon.",
+        text: "Hendes mand bekræfter, at de var hjemme. De havde videoopkald med hendes søster fra 20.45 til ca. 21.40 – det viser også opkaldsloggen på hendes telefon.",
         requires: ["viewed:d-lene-husband"],
         sources: ["d-lene-husband"],
       },

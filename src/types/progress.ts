@@ -51,7 +51,8 @@ export interface ScoreBreakdown {
   decisive: { correct: boolean; points: number; max: number };
   questions?: { id: string; correct: boolean; points: number; max: number }[];
   evidence: { matched: string[]; points: number; max: number };
-  thoroughness: { percent: number; points: number; max: number };
+  /** Share of the case's key items the player opened (older reports: share of all material). */
+  thoroughness: { percent: number; points: number; max: number; keyViewed?: number; keyTotal?: number };
   /** Concrete hints revealed before submitting, and the points they cost. */
   hints?: { used: number; points: number };
   total: number;

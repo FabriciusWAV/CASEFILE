@@ -54,7 +54,7 @@ const STEPS = [
     title: "Slutrapporten",
     body: [
       "Når du er klar, afleverer du slutrapporten. Den kan kun afleveres én gang, og først derefter får du sandheden at vide.",
-      "Du får point for den rigtige gerningsperson, motiv og fremgangsmåde, for det afgørende bevis, for de understøttende beviser og for, hvor grundigt du har gået materialet igennem.",
+      "Du får point for den rigtige gerningsperson, motiv og fremgangsmåde, for det afgørende bevis, for de understøttende beviser og for, om du har undersøgt de beviser, der virkelig betyder noget for sagen.",
     ],
   },
   {

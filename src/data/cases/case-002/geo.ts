@@ -41,7 +41,7 @@ export const geo: CaseGeo = {
       realArea: "Bådevænget, Randers Havn",
       position: [10.0601, 56.4626],
       accuracy: "offentligt sted",
-      description: "Her blev Jesper Kragh fundet drivende mellem to fortøjningspæle lørdag kl. 07:55. Strømmen i havnen løber mod øst, ud mod fjorden.",
+      description: "Her blev Jesper Kragh fundet drivende mellem to fortøjningspæle lørdag kl. 07.55. Strømmen i havnen løber mod øst, ud mod fjorden.",
       illustration: "r-findspot",
       suspects: [],
       items: ["e-findspot", "e-belongings", "d-patrol", "e-hydro"],
@@ -55,7 +55,7 @@ export const geo: CaseGeo = {
       realArea: "Tørvebryggen, Randers C",
       position: [10.0345, 56.4585],
       accuracy: "omtrentlig",
-      description: "Restauranten ved åen, hvor Kragh Transport holdt julefrokost. Jesper gik herfra alene kl. 00:52.",
+      description: "Restauranten ved åen, hvor Kragh Transport holdt julefrokost. Jesper gik herfra alene kl. 00.52.",
       illustration: "r-party",
       suspects: ["nikolaj", "sara"],
       items: ["d-witness", "e-doorcam", "e-bar-receipt", "e-party-photo"],
@@ -113,7 +113,7 @@ export const geo: CaseGeo = {
       realArea: "Boligkvarteret ved Dronningensgade, Randers C",
       position: [10.048, 56.4625],
       accuracy: "omtrentlig",
-      description: "Lejligheden, Jesper flyttede ind i i september. Ca. 11 minutters gang fra Pakhus 9 langs havnen. Døren blev ikke åbnet efter kl. 18:05 fredag.",
+      description: "Lejligheden, Jesper flyttede ind i i september. Ca. 11 minutters gang fra Pakhus 9 langs havnen. Døren blev ikke åbnet efter kl. 18.05 fredag.",
       suspects: [],
       items: ["e-flat", "e-scan", "e-offer"],
       events: [],
@@ -141,7 +141,7 @@ export const geo: CaseGeo = {
       realArea: "Sankt Mortens Gade-kvarteret, Randers C",
       position: [10.0372, 56.4597],
       accuracy: "omtrentlig",
-      description: "Bodegaen, hvor Kenneth Bach sad fra kl. ca. 23:40 til lukketid. Han stod udenfor under markisen og talte i telefon omkring kl. 1.",
+      description: "Bodegaen, hvor Kenneth Bach sad fra kl. ca. 23.40 til lukketid. Han stod udenfor under markisen og talte i telefon omkring kl. 1.",
       suspects: ["kenneth"],
       items: ["e-bartender"],
       events: ["t05", "t20", "t27", "t33"],
@@ -264,7 +264,7 @@ export const geo: CaseGeo = {
     {
       suspectId: "maria",
       claims: [
-        { id: "c-maria-home", locationId: "loc-r-maria", label: "Hjemme med børnene – i seng efter opkaldet kl. 00:58", arrival: "2026-12-04T18:00", source: "Afhøring af Maria Kragh", requires: ["asked:maria.night"] },
+        { id: "c-maria-home", locationId: "loc-r-maria", label: "Hjemme med børnene – i seng efter opkaldet kl. 00.58", arrival: "2026-12-04T18:00", source: "Afhøring af Maria Kragh", requires: ["asked:maria.night"] },
         { id: "c-maria-drive", locationId: "loc-r-pakhus", label: "Kørte ind for at hente Jesper, ringede til ham fra bilen", arrival: "2026-12-05T01:16", departure: "2026-12-05T01:27", source: "Afhøring af Maria Kragh (efter konfrontation)", requires: ["maria_drove"] },
       ],
       observations: [
@@ -296,12 +296,12 @@ export const geo: CaseGeo = {
     {
       suspectId: "sara",
       claims: [
-        { id: "c-sara-home", locationId: "loc-r-sara", label: "Kørte direkte hjem – i seng kl. ca. 00:40", arrival: "2026-12-05T00:40", source: "Afhøring af Sara Holm", requires: ["asked:sara.night"] },
+        { id: "c-sara-home", locationId: "loc-r-sara", label: "Kørte direkte hjem – i seng kl. ca. 00.40", arrival: "2026-12-05T00:40", source: "Afhøring af Sara Holm", requires: ["asked:sara.night"] },
         { id: "c-sara-bridge", locationId: "loc-r-bridge", label: "Satte Jesper af ved broen og kørte hjem", arrival: "2026-12-05T01:30", source: "Afhøring af Sara Holm (efter konfrontation)", requires: ["sara_pickup"] },
       ],
       observations: [
         { id: "o-sara-out", locationId: "loc-r-phus", at: "2026-12-05T00:16", text: "Saras Kia kører ud af P-huset.", sources: ["e-phus-log", "d-vehicles"], requires: ["viewed:e-phus-log"] },
-        { id: "o-sara-in", locationId: "loc-r-phus", at: "2026-12-05T00:21", until: "2026-12-05T01:01", text: "Saras Kia kører ind igen og holder i P-huset til 01:01.", sources: ["e-phus-log", "d-vehicles"], requires: ["viewed:e-phus-log"] },
+        { id: "o-sara-in", locationId: "loc-r-phus", at: "2026-12-05T00:21", until: "2026-12-05T01:01", text: "Saras Kia kører ind igen og holder i P-huset til 01.01.", sources: ["e-phus-log", "d-vehicles"], requires: ["viewed:e-phus-log"] },
         { id: "o-sara-pickup", locationId: "loc-r-phus", at: "2026-12-05T01:02", text: "En lille bil samler en mand i mørk frakke op ved udkørslen.", sources: ["e-cctv-pickup"], requires: ["viewed:e-cctv-pickup"] },
         { id: "o-sara-vasen", locationId: "loc-r-mast-v", at: "2026-12-05T01:09", until: "2026-12-05T01:31", text: "Saras telefon er på masten ved Vasen.", sources: ["e-telco-sara"], requires: ["viewed:e-telco-sara"] },
         { id: "o-sara-kristrup", locationId: "loc-r-mast-k", at: "2026-12-05T01:41", text: "Saras telefon er på masten i Kristrup.", sources: ["e-telco-sara"], requires: ["viewed:e-telco-sara"] },

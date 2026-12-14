@@ -249,7 +249,7 @@ function TeamPanel({ onClose }: { onClose: () => void }) {
         <ul ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-3" data-testid="chat-list">
           {messages.length === 0 && (
             <li className="py-8 text-center text-xs text-ink-400">
-              Ingen beskeder endnu. Skriv fx »Se E-20 – bilen kørte nordpå kl. 22:21«: koder som E-20 bliver til links.
+              Ingen beskeder endnu. Skriv fx »Se E-20 – bilen kørte nordpå kl. 22.21«: koder som E-20 bliver til links.
             </li>
           )}
           {messages.map((m) => (

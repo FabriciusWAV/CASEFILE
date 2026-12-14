@@ -16,11 +16,12 @@ const groupChat: PhoneThread = {
     { dir: "in", from: "Rasmus", time: "Lør. 15:12", text: "nogen der vil med ned og se solnedgang ved bunkerne senere?" },
     { dir: "in", from: "Simon", time: "Lør. 15:14", text: "nej tak, jeg skal vinde mine penge tilbage 🃏" },
     { dir: "out", time: "Lør. 15:15", text: "måske. hvis øllet holder" },
-    { dir: "in", from: "Anders", time: "Lør. 17:58", text: "Vi mangler øl. Jeg kører ind til Løkken med Bonnie" },
-    { dir: "out", time: "Lør. 18:29", text: "@Anders husk chips 😂" },
+    { dir: "in", from: "Anders", time: "Lør. 17:58", text: "Øllet holdt ikke 😅 Vi mangler øl. Hvem tager den?" },
+    { dir: "in", from: "Simon", time: "Lør. 18:02", text: "@Rasmus du går jo mod Løkken. tag en kasse med hjem 😂" },
+    { dir: "out", time: "Lør. 18:29", text: "husk chips 😂" },
     { dir: "in", from: "Simon", time: "Lør. 18:30", text: "og snus!!" },
-    { dir: "in", from: "Emil", time: "Lør. 18:41", text: "maden er klar 19:30. kommer du snart Anders?" },
-    { dir: "in", from: "Anders", time: "Lør. 19:09", text: "På vej. Der var kø", status: "Læst af alle" },
+    { dir: "in", from: "Emil", time: "Lør. 18:41", text: "maden er klar 19:30 🍝" },
+    { dir: "in", from: "Anders", time: "Lør. 19:09", text: "👍", status: "Læst af alle" },
     { dir: "out", time: "Lør. 20:46", text: "Rasmus hvor er du?? solen gik ned for 2 timer siden" },
     { dir: "in", from: "Emil", time: "Lør. 21:02", text: "han tager ikke telefonen. vi går ud og leder" },
     { dir: "in", from: "Anders", time: "Lør. 21:05", text: "Jeg tager sydpå langs stranden, I tager stien og klitterne" },
@@ -87,7 +88,7 @@ export const items: CaseItem[] = [
     id: "e-group",
     code: "E-03",
     kind: "evidence",
-    title: "Gruppefoto lørdag kl. 13:10",
+    title: "Gruppefoto lørdag kl. 13.10",
     category: "Digitalt spor",
     datetime: "Lør. 10. okt. 2026, 13:10",
     location: "Terrassen, sommerhuset",
@@ -121,9 +122,9 @@ export const items: CaseItem[] = [
         rows: [
           ["Journalnr.", J],
           ["Anmelder", "Anders Bech (32), vært"],
-          ["Modtaget", "Søn. 11.10.2026 kl. 07:52"],
+          ["Modtaget", "Søn. 11.10.2026 kl. 07.52"],
           ["Savnet", "Rasmus Krog (31)"],
-          ["Sidst set", "Lør. ca. 17:50 ved sommerhuset"],
+          ["Sidst set", "Lør. ca. 17.50 ved sommerhuset"],
         ],
       },
       {
@@ -179,7 +180,7 @@ export const items: CaseItem[] = [
     source: "Kriminalassistent M. Thygesen",
     summary: "Rasmus' kæreste om de sidste måneder – og om adgang til hans iCloud.",
     observations: [
-      "Louise talte sidst med Rasmus fredag kl. 23:58 i telefon. Han var oprevet efter et slagsmål med Simon.",
+      "Louise talte sidst med Rasmus fredag kl. 23.58 i telefon. Han var oprevet efter et slagsmål med Simon.",
       "Hun kender koden til hans iCloud og har givet politiet adgang. Hans telefon synkroniserer fotos og beskeder automatisk.",
     ],
     content: [
@@ -212,7 +213,7 @@ export const items: CaseItem[] = [
     location: "Nabosommerhuset, Hvorup Klit",
     source: "Politiassistent K. Dahl",
     summary: "Naboen hørte et slagsmål fredag aften.",
-    observations: ["Naboen var i Løkken lørdag fra kl. 17 til ca. 20:30 og så intet af lørdag aften."],
+    observations: ["Naboen var i Løkken lørdag fra kl. 17 til ca. 20.30 og så intet af lørdag aften."],
     content: [
       {
         type: "quote",
@@ -257,9 +258,9 @@ export const items: CaseItem[] = [
     source: "Teleoperatør, efter kendelse",
     summary: "Telefonens sidste aktivitet lørdag aften.",
     observations: [
-      "Kl. 18:32 sendte telefonen 41 MB data – typisk for en video, der uploades til en sky.",
-      "Sidste kontakt med nettet kl. 18:47 på HVK-2. Herefter er telefonen slukket eller ødelagt.",
-      "Opkaldene fra Thomas og Emil fra kl. 20:45 gik direkte på telefonsvareren – telefonen var ikke længere på nettet.",
+      "Kl. 18.32 sendte telefonen 41 MB data – typisk for en video, der uploades til en sky.",
+      "Sidste kontakt med nettet kl. 18.47 på HVK-2. Herefter er telefonen slukket eller ødelagt.",
+      "Opkaldene fra Thomas og Emil fra kl. 20.45 gik direkte på telefonsvareren – telefonen var ikke længere på nettet.",
     ],
     content: [
       {
@@ -297,7 +298,7 @@ export const items: CaseItem[] = [
     thumbnail: "l-bunker-video",
     requires: ["viewed:d-louise", "viewed:e-telco-rasmus"],
     observations: [
-      "Telefonen er væk, men den synkroniserede beskeder og fotos til iCloud, senest lørdag kl. 18:33.",
+      "Telefonen er væk, men den synkroniserede beskeder og fotos til iCloud, senest lørdag kl. 18.33.",
       "Gennemgå beskeder og fotos. Fund i telefonen kan åbne nyt materiale.",
     ],
     content: [
@@ -593,7 +594,7 @@ export const items: CaseItem[] = [
             {
               id: "rasmus",
               contact: "Rasmus",
-              deletedNote: "Samtalen er slettet på telefonen. Systemloggen viser, at den blev slettet lør. 10.10.2026 kl. 19:22.",
+              deletedNote: "Samtalen er slettet på telefonen. Systemloggen viser, at den blev slettet lør. 10.10.2026 kl. 19.22.",
               messages: [],
             },
             {
@@ -653,7 +654,7 @@ export const items: CaseItem[] = [
     id: "e-terrace-analysis",
     code: "E-10",
     kind: "evidence",
-    title: "Analyse af Thomas' video kl. 18:24",
+    title: "Analyse af Thomas' video kl. 18.24",
     category: "Digitalt spor",
     datetime: "Lør. 10. okt. 2026, 18:24",
     location: "Terrassen, sommerhuset",
@@ -662,7 +663,7 @@ export const items: CaseItem[] = [
     thumbnail: "l-terrace",
     requires: ["found:terrace-video"],
     observations: [
-      "Tidsstemplet 18:24:51 er ægte. Solens position passer med kl. 18:25 den 10. oktober.",
+      "Tidsstemplet 18:24:51 er ægte. Solens position passer med kl. 18.25 den 10. oktober.",
       "I billedet ses Simon Lauridsen og Emil Sørensen. Thomas Vinther filmer.",
       "Anders Bech og hunden Bonnie ses ikke. Kun én bil – en lille rød – holder i indkørslen. Anders' sølvgrå stationcar er væk.",
     ],
@@ -683,7 +684,7 @@ export const items: CaseItem[] = [
     id: "e-lastvideo-analysis",
     code: "E-11",
     kind: "evidence",
-    title: "Analyse af Rasmus' sidste video kl. 18:31",
+    title: "Analyse af Rasmus' sidste video kl. 18.31",
     category: "Digitalt spor",
     datetime: "Lør. 10. okt. 2026, 18:31",
     location: "Klitkanten ved bunkerne",
@@ -695,7 +696,7 @@ export const items: CaseItem[] = [
       "Optaget 18:31:07 fra toppen af en bunker i klitkanten, ca. 1,3 km nord for sommerhuset. Positionen er gemt i filen.",
       "Hunden er en sort labrador med rødt halsbånd. Rasmus kalder den »Bonnie«.",
       "Rasmus vender sig og siger »Anders?«, før optagelsen stopper. Personen ses ikke i billedet.",
-      "Telefonen uploadede videoen kl. 18:32 og var på nettet til kl. 18:47.",
+      "Telefonen uploadede videoen kl. 18.32 og var på nettet til kl. 18.47.",
     ],
     content: [
       {
@@ -732,7 +733,7 @@ export const items: CaseItem[] = [
       "18:19 på LØK-1 (Løkken by og nedkørslen til stranden).",
       "18:28–18:52 på HVK-2 – masten, der dækker klitterne og bunkerne syd for Løkken.",
       "18:58–19:09 igen på LØK-1. 19:14 tilbage på HVK-2 (sommerhuset).",
-      "HVK-2 dækker også sommerhuset. Men vennerne siger, at Anders først kom hjem ca. kl. 19:15, og terrassevideoen kl. 18:24 viser, at hans bil var væk.",
+      "HVK-2 dækker også sommerhuset. Men vennerne siger, at Anders først kom hjem ca. kl. 19.15, og terrassevideoen kl. 18.24 viser, at hans bil var væk.",
     ],
     content: [
       {
@@ -767,8 +768,9 @@ export const items: CaseItem[] = [
     summary: "Anders' indkøb lørdag aften.",
     requires: ["asked:anders.beer"],
     observations: [
-      "Betalt med Anders Bechs kort kl. 19:06.",
-      "Butikken havde to kasser åbne. Kasseloggen viser højst to kunder i kø mellem 18 og 19:30.",
+      "Betalt med Anders Bechs kort kl. 19.06.",
+      "Butikken havde to kasser åbne. Kasseloggen viser højst to kunder i kø mellem 18 og 19.30.",
+      "Ud over øl er der købt chips og snus.",
     ],
     content: [
       {
@@ -792,7 +794,7 @@ export const items: CaseItem[] = [
     kind: "document",
     title: "Uopklaret flugtbilistsag, 16. august 2024",
     category: "Registerudtræk",
-    datetime: "Fre. 16. aug. 2024, ca. 01:40",
+    datetime: "Fre. 16. aug. 2024, ca. 01.40",
     location: "Landevej syd for Hjørring",
     source: "Nordjyllands Politi, sagsregister",
     summary: "En cyklist blev påkørt og efterladt. Sagen er ikke opklaret.",
@@ -807,7 +809,7 @@ export const items: CaseItem[] = [
       {
         type: "fields",
         rows: [
-          ["Tidspunkt", "Fre. 16.08.2024 ca. kl. 01:40"],
+          ["Tidspunkt", "Fre. 16.08.2024 ca. kl. 01.40"],
           ["Sted", "Landevej syd for Hjørring (fiktiv strækning)"],
           ["Forurettede", "Per Mølgaard, 61 år, cyklist – varig hjerneskade"],
           ["Pårørende", "Søn: Kim Mølgaard, Løkken"],
@@ -815,7 +817,7 @@ export const items: CaseItem[] = [
           ["Status", "Stillet i bero 2025"],
         ],
       },
-      { type: "paragraph", text: "Bilisten standsede ikke og tilkaldte ikke hjælp. Cyklisten blev fundet af en forbipasserende kl. 02:15." },
+      { type: "paragraph", text: "Bilisten standsede ikke og tilkaldte ikke hjælp. Cyklisten blev fundet af en forbipasserende kl. 02.15." },
     ],
     linkedSuspects: [],
   },
@@ -861,9 +863,9 @@ export const items: CaseItem[] = [
     source: "Hundeførerenheden og Kriminalteknisk Center",
     summary: "Søgning med ligsøgningshund ved positionen fra den sidste video.",
     thumbnail: "l-bunker",
-    requires: ["viewed:e-lastvideo-analysis", "found:anders-steps"],
+    requires: ["viewed:e-lastvideo-analysis", "viewed:e-telco-anders", "found:anders-steps"],
     observations: [
-      "Ligsøgningshunden markerede kl. 10:40 i læsiden af bunkeren, ca. 3 m under bunkerens tag.",
+      "Ligsøgningshunden markerede kl. 10.40 i læsiden af bunkeren, ca. 3 m under bunkerens tag.",
       "Rasmus Krog blev fundet under ca. 40 cm sand, hvoraf en del var føget til i løbet af natten og søndagen. Han var fuldt påklædt. Telefonen var ikke på ham.",
       "Bunkerens tag er en skrå betonplade 2,8 m over sandet. Der er blod på den nederste kant.",
       "På hans jakke sidder sorte hundehår.",
@@ -873,7 +875,7 @@ export const items: CaseItem[] = [
       {
         type: "fields",
         rows: [
-          ["Fundet", "Tirs. 13.10.2026 kl. 10:40"],
+          ["Fundet", "Tirs. 13.10.2026 kl. 10.40"],
           ["Sted", "Læsiden af bunkeren, 57,3556 N / 9,6912 Ø"],
           ["Dybde", "Ca. 40 cm sand (delvis fygesand)"],
           ["Spor", "Blod på bunkerens nederste betonkant; sorte hundehår på jakken"],
@@ -961,8 +963,8 @@ export const items: CaseItem[] = [
     summary: "Louises aftenvagt lørdag.",
     requires: ["asked:louise.night"],
     observations: [
-      "Louise var på aftenvagt på medicinsk afdeling i Hjørring fra kl. 15:00 til 23:31.",
-      "Hendes medarbejderkort blev brugt ved medicinrummet seks gange mellem 16:10 og 23:05, bl.a. 18:22 og 18:49.",
+      "Louise var på aftenvagt på medicinsk afdeling i Hjørring fra kl. 15.00 til 23.31.",
+      "Hendes medarbejderkort blev brugt ved medicinrummet seks gange mellem 16.10 og 23.05, bl.a. 18:22 og 18:49.",
       "Fra Hjørring til Hvorup Klit er der ca. 25 km – ca. 25 minutter i bil.",
     ],
     content: [
@@ -991,12 +993,13 @@ export const items: CaseItem[] = [
     category: "Digitalt spor",
     datetime: "Lør. 10. okt. 2026, 17:02",
     location: "Facebook (offentlig gruppe)",
-    source: "Tip fra et gruppemedlem, søn. 11. okt. kl. 14:05",
+    source: "Tip fra et gruppemedlem, søn. 11. okt. kl. 14.05",
     summary: "Kim Mølgaards gruppe om flugtbilistsagen – og hans opslag lørdag. Et gruppemedlem tippede politiet søndag.",
     observations: [
       "Kim Mølgaard har drevet gruppen siden 2024. Den har 2.300 medlemmer.",
-      "Lørdag kl. 17:02 skrev han: »Jeg er tæt på nu. En af dem, der var i bilen, har skrevet til mig. Han er her i Løkken i weekenden.«",
-      "Opslaget blev slettet søndag kl. 13:40, efter at nyheden om den forsvundne var kommet ud.",
+      "Lørdag kl. 17.02 skrev han: »Jeg er tæt på nu. En af dem, der var i bilen, har skrevet til mig. Han er her i Løkken i weekenden.«",
+      "Under opslaget spurgte et medlem kl. 17.10: »Ved du, hvor han er?« Kim svarede kl. 17.14: »Sommerhusene syd for byen. Jeg har set billedet. Jeg tager derud.«",
+      "Opslaget blev slettet søndag kl. 13.40, efter at nyheden om den forsvundne var kommet ud.",
     ],
     content: [
       {
@@ -1004,7 +1007,15 @@ export const items: CaseItem[] = [
         by: "Kim Mølgaard, lør. 17:02",
         text: "Jeg er tæt på nu. En af dem, der var i bilen, har skrevet til mig. Han er her i Løkken i weekenden. Jeg giver ikke op, far.",
       },
-      { type: "paragraph", text: "Opslaget blev slettet søndag 11.10.2026 kl. 13:40. Skærmbillede gemt af et gruppemedlem." },
+      {
+        type: "table",
+        columns: ["Tid", "Kommentar"],
+        rows: [
+          ["17:10", "Gruppemedlem: »Ved du, hvor han er?«"],
+          ["17:14", "Kim Mølgaard: »Sommerhusene syd for byen. Jeg har set billedet. Jeg tager derud.«"],
+        ],
+      },
+      { type: "paragraph", text: "Opslaget blev slettet søndag 11.10.2026 kl. 13.40. Skærmbillede gemt af et gruppemedlem." },
     ],
     linkedSuspects: ["kim"],
   },
@@ -1020,15 +1031,15 @@ export const items: CaseItem[] = [
     summary: "Kims vagt i køkkenet lørdag aften.",
     requires: ["asked:kim.night"],
     observations: [
-      "Kim stod i køkkenet fra 16:00 til 22:30. Restauranten havde 64 kuverter lørdag.",
-      "Souschefen siger, at Kim holdt én rygepause på ca. 10 minutter »ved halv syv-tiden« bag restauranten.",
+      "Kim stod i køkkenet fra 16.00 til 22.30. Restauranten havde 64 kuverter lørdag.",
+      "Souschefen siger, at Kim holdt én rygepause »ved halv syv-tiden« bag restauranten – »et kvarter, måske mere«. Ingen så ham gå eller komme tilbage.",
       "Fra restauranten til bunkerne syd for byen er der ca. 2,2 km – ca. 30 minutter til fods hver vej.",
     ],
     content: [
       {
         type: "quote",
         by: "Souschef ved restauranten",
-        text: "Kim var her hele aftenen. Han var helt ude af den – han tjekkede telefonen hele tiden og var sur. Han var ude at ryge én gang, ti minutter, ved halv syv. Ellers stod han ved grillen til vi lukkede køkkenet.",
+        text: "Kim var her hele aftenen. Han var helt ude af den – han tjekkede telefonen hele tiden og var sur. Han var ude at ryge ved halv syv-tiden. Et kvarter, måske mere – jeg holdt ikke øje med uret, vi havde travlt. Ellers stod han ved grillen, til vi lukkede køkkenet.",
       },
       {
         type: "table",
@@ -1054,7 +1065,7 @@ export const items: CaseItem[] = [
     source: "Teleoperatør, efter samtykke fra Kim Mølgaard",
     summary: "Kims telefon lørdag aften.",
     requires: ["asked:kim.msg"],
-    observations: ["Kims telefon var på LØK-1 (Løkken by og strandfronten) uafbrudt fra 15:48 til 23:10. Den var aldrig på HVK-2."],
+    observations: ["Kims telefon var på LØK-1 (Løkken by og strandfronten) uafbrudt fra 15.48 til 23.10. Den var aldrig på HVK-2."],
     content: [
       {
         type: "table",

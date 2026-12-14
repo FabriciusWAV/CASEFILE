@@ -27,14 +27,14 @@ export const hints: CaseHint[] = [
     id: "h-sms",
     title: "Er den sidste sms ægte?",
     done: { requires: ["viewed:e-sms-maria", "asked:maria.style"] },
-    nudge: "Nogen skrev fra Jespers telefon kl. 01:47. Var det ham?",
+    nudge: "Nogen skrev fra Jespers telefon kl. 01.47. Var det ham?",
     concrete: "Spørg Maria »Hørte du mere fra ham efter opkaldet?«, åbn E-20 (sms-tråden), og spørg hende derefter, om sms'en lyder som Jesper.",
   },
   {
     id: "h-jetty",
     title: "Find stedet",
     done: { requires: ["viewed:d-jetty"] },
-    nudge: "Du ved nu, hvilken slags sted du leder efter, og hvor telefonen var omkring kl. 01:20. Teknikerne har gået åen igennem.",
+    nudge: "Du ved nu, hvilken slags sted du leder efter, og hvor telefonen var omkring kl. 01.20. Teknikerne har gået åen igennem.",
     concrete: "Når du har set både E-03 og E-08, åbner D-08 (undersøgelsen af træbroerne opstrøms) under Dokumenter. Find Kanobroen på kortet.",
   },
   {
@@ -49,7 +49,7 @@ export const hints: CaseHint[] = [
     title: "Hvem lyver – og hvorfor?",
     done: { requires: ["maria_drove", "nikolaj_drunk", "sara_pickup"] },
     nudge: "Flere personer har løjet om natten. Ikke alle løgne skjuler et drab. Konfrontér dem med det, du har fundet.",
-    concrete: "Konfrontér Maria med opkaldene kl. 01:19 og 01:23, Nikolaj med taxaen og P-huset, og Sara med P-huset og facadekameraet.",
+    concrete: "Konfrontér Maria med opkaldene kl. 01.19 og 01.23, Nikolaj med taxaen og P-huset, og Sara med P-huset og facadekameraet.",
   },
   {
     id: "h-masts",
@@ -62,6 +62,6 @@ export const hints: CaseHint[] = [
     id: "h-final",
     title: "Saml sagen",
     nudge: "Du skal kunne svare på hvem, hvorfor, hvor, hvornår – og om nogen hjalp. Find motivet, og tjek hver persons alibi på kortet.",
-    concrete: "Spørg Sara om sms'erne (åbner E-22, iCloud). Udfyld rapporten: Opkaldet kl. 01:19 blev afvist, kl. 01:23 ringede ud – det fastlægger tidspunktet. Kortets alibi-visning viser, hvem der var hvor.",
+    concrete: "Spørg Sara om sms'erne (åbner E-22, iCloud). Udfyld rapporten: Opkaldet kl. 01.19 blev afvist, kl. 01.23 ringede ud – det fastlægger tidspunktet. Kortets alibi-visning viser, hvem der var hvor.",
   },
 ];

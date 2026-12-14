@@ -31,7 +31,7 @@ export const interrogations: Interrogation[] = [
         text: "Hvor var du fredag aften og natten til lørdag?",
         category: "Alibi",
         answer: [
-          { by: "suspect", text: "På Hotel Kongensgaard. Jeg var vært. Jeg ankom kl. lidt over halv seks, skiftede tøj på suiten og var nede i lobbyen kl. 18:40. Jeg holdt tale kl. 22:40 og var der til omkring 23:40." },
+          { by: "suspect", text: "På Hotel Kongensgaard. Jeg var vært. Jeg ankom kl. lidt over halv seks, skiftede tøj på suiten og var nede i lobbyen kl. 18.40. Jeg holdt tale kl. 22.40 og var der til omkring 23.40." },
           { by: "suspect", text: "Så gik jeg op på suite 412 og sov der. Jeg tog en taxa hjem lørdag morgen og fandt ham." },
           { by: "note", text: "Hun ser ned i bordet, da hun nævner suiten." },
         ],
@@ -102,7 +102,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "camilla.keycard",
-        text: "Døren til suite 412 blev ikke åbnet efter kl. 18:02. Hvor sov du?",
+        text: "Døren til suite 412 blev ikke åbnet efter kl. 18.02. Hvor sov du?",
         category: "Konfrontation",
         requires: ["viewed:e-keycard"],
         answer: [
@@ -164,7 +164,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "mikkel.sms",
-        text: "Din far skrev til dig kl. 21:52 fredag: »Jeg mente det, jeg sagde.« Hvad havde han sagt?",
+        text: "Din far skrev til dig kl. 21.52 fredag: »Jeg mente det, jeg sagde.« Hvad havde han sagt?",
         category: "Konfrontation",
         requires: ["viewed:e-sms-mikkel"],
         answer: [
@@ -214,7 +214,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "mikkel.taxi",
-        text: "Taxaen satte dig af på Nørrebrogade kl. 22:03. Hvad skete der derefter?",
+        text: "Taxaen satte dig af på Nørrebrogade kl. 22.03. Hvad skete der derefter?",
         category: "Alibi",
         requires: ["viewed:e-taxi"],
         answer: [
@@ -275,7 +275,7 @@ export const interrogations: Interrogation[] = [
         text: "Hvor var du fredag aften?",
         category: "Alibi",
         answer: [
-          { by: "suspect", text: "Til gallaen på Kongensgaard. Hele aftenen. Fra omkring 19:20 til efter midnat. Jeg repræsenterede firmaet, når Henrik ikke ville." },
+          { by: "suspect", text: "Til gallaen på Kongensgaard. Hele aftenen. Fra omkring 19.20 til efter midnat. Jeg repræsenterede firmaet, når Henrik ikke ville." },
           { by: "suspect", text: "Der er vel hundrede mennesker, der har set mig." },
         ],
       },
@@ -324,7 +324,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "jonas.email",
-        text: "Henrik sendte dig en mail kl. 15:12 fredag: »Kom forbi huset i aften kl. 22:30.«",
+        text: "Henrik sendte dig en mail kl. 15.12 fredag: »Kom forbi huset i aften kl. 22.30.«",
         category: "Konfrontation",
         requires: ["viewed:e-email-tonight"],
         answer: [
@@ -333,7 +333,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "jonas.email2",
-        text: "Serverloggen viser, at mailen blev åbnet på din telefon kl. 15:19 og slettet permanent kl. 15:26.",
+        text: "Serverloggen viser, at mailen blev åbnet på din telefon kl. 15.19 og slettet permanent kl. 15.26.",
         category: "Konfrontation",
         requires: ["asked:jonas.email", "viewed:d-it"],
         answer: [
@@ -343,7 +343,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "jonas.valet",
-        text: "Du bad om din bil i valet kl. 22:02, og den blev afleveret igen kl. 23:18. Hvor kørte du hen?",
+        text: "Du bad om din bil i valet kl. 22.02, og den blev afleveret igen kl. 23.18. Hvor kørte du hen?",
         category: "Konfrontation",
         requires: ["viewed:e-valet"],
         answer: [
@@ -354,7 +354,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "jonas.office",
-        text: "Adgangskontrollen viser, at du forlod kontoret kl. 17:48 og ikke kom tilbage. Bygningen var tilkoblet fra kl. 19:30.",
+        text: "Adgangskontrollen viser, at du forlod kontoret kl. 17.48 og ikke kom tilbage. Bygningen var tilkoblet fra kl. 19.30.",
         category: "Konfrontation",
         requires: ["viewed:e-office"],
         answer: [
@@ -364,7 +364,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "jonas.anpr",
-        text: "Din firmabil er registreret på Strandvejen mod nord kl. 22:21 og mod syd kl. 23:07 – få minutters kørsel fra Henriks hus.",
+        text: "Din firmabil er registreret på Strandvejen mod nord kl. 22.21 og mod syd kl. 23.07 – få minutters kørsel fra Henriks hus.",
         category: "Konfrontation",
         requires: ["viewed:e-anpr"],
         answer: [
@@ -374,7 +374,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "jonas.phone",
-        text: "Teledata viser ingen opkald fra din telefon mellem 22:03 og 23:19, og telefonen var hele tiden ved Kongens Nytorv. Hvem talte du med i Singapore?",
+        text: "Teledata viser ingen opkald fra din telefon mellem 22.03 og 23.19, og telefonen var hele tiden ved Kongens Nytorv. Hvem talte du med i Singapore?",
         category: "Konfrontation",
         requires: ["viewed:e-phone-jonas"],
         requiresAny: ["asked:jonas.whole"],
@@ -405,7 +405,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "jonas.wet",
-        text: "På fotoet kl. 23:21 er dine skuldre og sko våde. Det begyndte at regne kl. 22:15. Hvor havde du været?",
+        text: "På fotoet kl. 23.21 er dine skuldre og sko våde. Det begyndte at regne kl. 22.15. Hvor havde du været?",
         category: "Konfrontation",
         requires: ["viewed:e-gala-2321"],
         answer: [
@@ -467,7 +467,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "sofie.alarm",
-        text: "Alarmen blev tilkoblet med din personlige kode kl. 23:01 fredag aften.",
+        text: "Alarmen blev tilkoblet med din personlige kode kl. 23.01 fredag aften.",
         category: "Konfrontation",
         requires: ["viewed:e-alarmlog"],
         answer: [
@@ -512,7 +512,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "sofie.printer",
-        text: "Henrik printede 14 sider kl. 18:52. Siderne er forsvundet. Ved du, hvad det var?",
+        text: "Henrik printede 14 sider kl. 18.52. Siderne er forsvundet. Ved du, hvad det var?",
         category: "Beviser",
         requires: ["viewed:e-printer"],
         answer: [

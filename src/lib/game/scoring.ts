@@ -33,7 +33,10 @@ export function scoreReport(
   const evidenceTarget = evidenceGoal(solution, report.decisiveItemId);
   const evidencePoints = Math.max(0, Math.min(15, Math.round((matched.length * 15) / evidenceTarget) - irrelevant));
 
-  const thorough = investigationProgress(data, progress).percent;
+  // Thoroughness rewards having examined the material that matters, not opening everything:
+  // the share of the case's key items the player actually opened.
+  const keyViewed = solution.keyItemIds.filter((id) => progress.viewed.includes(id)).length;
+  const thorough = solution.keyItemIds.length ? Math.round((keyViewed / solution.keyItemIds.length) * 100) : investigationProgress(data, progress).percent;
   const thoroughPoints = Math.round((thorough / 100) * 10);
 
   const qs = data.report.questions ?? [];
@@ -72,7 +75,7 @@ export function scoreReport(
     decisive: { correct: decisiveOk, points: decisivePts, max: 10 },
     ...(qs.length ? { questions } : {}),
     evidence: { matched, points: evidencePoints, max: 15 },
-    thoroughness: { percent: thorough, points: thoroughPoints, max: 10 },
+    thoroughness: { percent: thorough, points: thoroughPoints, max: 10, keyViewed, keyTotal: solution.keyItemIds.length },
     hints,
     total,
     solved,

@@ -24,10 +24,10 @@ export const suspects: Suspect[] = [
     motive:
       "Begunstiget i en livsforsikring på 15 mio. kr. På grund af særeje ville hun ved en skilsmisse stå næsten uden formue.",
     statedAlibi:
-      "Var vært for gallaen på Hotel Kongensgaard fra 18:40 til ca. 23:40 og overnattede derefter i hotellets suite 412. Kørte hjem i taxa lørdag morgen.",
+      "Var vært for gallaen på Hotel Kongensgaard fra 18.40 til ca. 23.40 og overnattede derefter i hotellets suite 412. Kørte hjem i taxa lørdag morgen.",
     findings: [
       {
-        text: "Hun er synlig på gallafotos kl. 21:48 og 23:21 og holdt tale fra scenen kl. 22:40–22:52 foran ca. 180 gæster.",
+        text: "Hun er synlig på gallafotos kl. 21.48 og 23.21 og holdt tale fra scenen kl. 22.40–22.52 foran ca. 180 gæster.",
         requiresAny: ["viewed:e-gala-2148", "viewed:e-gala-2321", "viewed:d-gala"],
         sources: ["e-gala-2148", "e-gala-2321", "d-gala"],
       },
@@ -48,7 +48,7 @@ export const suspects: Suspect[] = [
     ],
     contradictions: [
       {
-        text: "Hun siger, hun sov i suite 412, men nøglekortloggen viser, at døren ikke blev åbnet efter kl. 18:02.",
+        text: "Hun siger, hun sov i suite 412, men nøglekortloggen viser, at døren ikke blev åbnet efter kl. 18.02.",
         requiresAny: ["viewed:e-keycard"],
         sources: ["e-keycard"],
       },
@@ -81,12 +81,12 @@ export const suspects: Suspect[] = [
       "Siger først, at han ikke har set sin far siden søndag, og at han var hjemme og derefter på Bodega Ravnen på Nørrebro fra ca. kl. 22.",
     findings: [
       {
-        text: "Var i villaen fredag kl. ca. 21:05–21:35. Naboen hørte et skænderi og så ham køre i taxa.",
+        text: "Var i villaen fredag kl. ca. 21.05–21.35. Naboen hørte et skænderi og så ham køre i taxa.",
         requiresAny: ["mikkel_admits", "viewed:e-neighbour"],
         sources: ["e-neighbour", "e-sms-mikkel"],
       },
       {
-        text: "Taxa hentede ham på Kystlunden 4 kl. 21:41 og satte ham af på Nørrebrogade kl. 22:03. Kortbetalinger på Bodega Ravnen 22:14, 23:31 og 01:48. Bartender og bodegaens kamera placerer ham der fra 22:05 til 01:52.",
+        text: "Taxa hentede ham på Kystlunden 4 kl. 21.41 og satte ham af på Nørrebrogade kl. 22.03. Kortbetalinger på Bodega Ravnen 22:14, 23:31 og 01:48. Bartender og bodegaens kamera placerer ham der fra 22.05 til 01.52.",
         requiresAny: ["viewed:e-taxi"],
         sources: ["e-taxi"],
       },
@@ -101,7 +101,7 @@ export const suspects: Suspect[] = [
         sources: ["e-bureau"],
       },
       {
-        text: "Faderen sendte ham en sms kl. 21:52 – elleve minutter efter, at taxaen hentede Mikkel. Henrik Vedel var i live, efter at Mikkel var kørt.",
+        text: "Faderen sendte ham en sms kl. 21.52 – elleve minutter efter, at taxaen hentede Mikkel. Henrik Vedel var i live, efter at Mikkel var kørt.",
         requiresAny: ["viewed:e-sms-mikkel"],
         sources: ["e-sms-mikkel"],
       },
@@ -137,7 +137,7 @@ export const suspects: Suspect[] = [
     ],
     motive: "Intet kendt motiv ved sagens start. Hans forhold til afdøde beskrives som tæt.",
     statedAlibi:
-      "Var til gallaen på Hotel Kongensgaard hele aftenen fra ca. 19:20 til efter midnat. Ingen kontakt med Henrik Vedel fredag.",
+      "Var til gallaen på Hotel Kongensgaard hele aftenen fra ca. 19.20 til efter midnat. Ingen kontakt med Henrik Vedel fredag.",
     findings: [
       {
         text: "Kørte selv til gallaen i sin firmabil og benyttede hotellets valet-parkering.",
@@ -145,7 +145,7 @@ export const suspects: Suspect[] = [
         sources: ["e-valet"],
       },
       {
-        text: "Siger, at han var i lobbyen og førte telefonsamtaler med Singapore fra ca. 22:00 til 23:15.",
+        text: "Siger, at han var i lobbyen og førte telefonsamtaler med Singapore fra ca. 22.00 til 23.15.",
         requiresAny: ["jonas_calls"],
       },
       {
@@ -161,27 +161,27 @@ export const suspects: Suspect[] = [
     ],
     contradictions: [
       {
-        text: "Siger, han ikke havde kontakt med Henrik fredag – men Henriks mail 'I aften' blev åbnet på hans telefon kl. 15:19 og slettet kl. 15:26.",
+        text: "Siger, han ikke havde kontakt med Henrik fredag – men Henriks mail 'I aften' blev åbnet på hans telefon kl. 15.19 og slettet kl. 15.26.",
         requiresAny: ["viewed:e-email-tonight"],
         sources: ["e-email-tonight", "d-it"],
       },
       {
-        text: "Hans bil blev bestilt i valet kl. 22:02 og afleveret igen kl. 23:18 – han forlod hotellet.",
+        text: "Hans bil blev bestilt i valet kl. 22.02 og afleveret igen kl. 23.18 – han forlod hotellet.",
         requiresAny: ["viewed:e-valet"],
         sources: ["e-valet"],
       },
       {
-        text: "Siger, han førte telefonsamtaler i lobbyen – teledata viser ingen opkald mellem 22:03 og 23:19.",
+        text: "Siger, han førte telefonsamtaler i lobbyen – teledata viser ingen opkald mellem 22.03 og 23.19.",
         requiresAny: ["viewed:e-phone-jonas"],
         sources: ["e-phone-jonas"],
       },
       {
-        text: "Siger, han hentede et dokument på kontoret – adgangskontrollen viser intet besøg efter 17:48.",
+        text: "Siger, han hentede et dokument på kontoret – adgangskontrollen viser intet besøg efter 17.48.",
         requiresAny: ["viewed:e-office"],
         sources: ["e-office"],
       },
       {
-        text: "ANPR registrerer hans firmabil på Strandvejen mod nord kl. 22:21 og mod syd kl. 23:07.",
+        text: "ANPR registrerer hans firmabil på Strandvejen mod nord kl. 22.21 og mod syd kl. 23.07.",
         requiresAny: ["viewed:e-anpr"],
         sources: ["e-anpr"],
       },
@@ -208,7 +208,7 @@ export const suspects: Suspect[] = [
       "Arbejdede ofte fra Henrik Vedels hjemmekontor og havde derfor egen nøgle og egen alarmkode.",
       "Kolleger beskriver hende som diskret og loyal – 'hun vidste alt om Henriks kalender og intet om hans privatliv'.",
     ],
-    motive: "Ved sagens start: Ingen kendt. Hendes personlige alarmkode blev brugt til at tilkoble alarmen kl. 23:01.",
+    motive: "Ved sagens start: Ingen kendt. Hendes personlige alarmkode blev brugt til at tilkoble alarmen kl. 23.01.",
     statedAlibi: "Hjemme i sin lejlighed i Valby hele aftenen. Talte i telefon med sin mor i Aarhus.",
     findings: [
       {
@@ -217,7 +217,7 @@ export const suspects: Suspect[] = [
         sources: ["e-alarmlog"],
       },
       {
-        text: "Teledata: Opkald til moderen fra 22:08 til 23:57 via mast ved Valby Langgade.",
+        text: "Teledata: Opkald til moderen fra 22.08 til 23.57 via mast ved Valby Langgade.",
         requiresAny: ["viewed:e-phone-sofie"],
         sources: ["e-phone-sofie"],
       },

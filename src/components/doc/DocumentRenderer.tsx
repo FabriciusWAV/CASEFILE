@@ -3,6 +3,7 @@
 import type { CaseItem, DocBlock } from "@/types/case";
 import { Scene } from "@/components/visuals/Scene";
 import { cx } from "@/components/ui/primitives";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 import { PhoneView, Transcript, VideoClip } from "./Phone";
 
 /** Renders the "original" of a case item: paper documents, photos, phones, receipts, charts. */
@@ -69,30 +70,32 @@ function Block({ block: b, paper }: { block: DocBlock; paper?: boolean }) {
       );
     case "table":
       return (
-        <div className="overflow-x-auto">
+        <div>
           {b.caption && <div className="mb-1.5 font-mono text-[11px] tracking-wide uppercase opacity-60">{b.caption}</div>}
-          <table className="w-full border-collapse font-mono text-[12.5px]">
-            <thead>
-              <tr>
-                {b.columns.map((c) => (
-                  <th key={c} className="border-b-2 border-paper-ink/40 px-2 py-1.5 text-left text-[10.5px] tracking-wider uppercase">
-                    {c}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {b.rows.map((r, i) => (
-                <tr key={i} className={cx("border-b border-paper-line", b.emphasis?.includes(i) && "bg-paper-ink/[0.07] font-semibold")}>
-                  {r.map((c, j) => (
-                    <td key={j} className="px-2 py-1.5 align-top whitespace-nowrap">
+          <ScrollTable label={b.caption ?? "Tabel"} fadeFrom={paper ? "from-paper" : "from-ink-950"}>
+            <table className="w-full border-collapse font-mono text-[12.5px]">
+              <thead>
+                <tr>
+                  {b.columns.map((c) => (
+                    <th key={c} className="border-b-2 border-paper-ink/40 px-2 py-1.5 text-left text-[10.5px] tracking-wider uppercase">
                       {c}
-                    </td>
+                    </th>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {b.rows.map((r, i) => (
+                  <tr key={i} className={cx("border-b border-paper-line", b.emphasis?.includes(i) && "bg-paper-ink/[0.07] font-semibold")}>
+                    {r.map((c, j) => (
+                      <td key={j} className="px-2 py-1.5 align-top whitespace-nowrap">
+                        {c}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </ScrollTable>
         </div>
       );
     case "quote":

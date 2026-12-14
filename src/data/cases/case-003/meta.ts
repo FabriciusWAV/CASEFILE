@@ -31,9 +31,9 @@ export const overview: CaseOverview = {
   suspectsIntro: "Seks personer: de fire venner i sommerhuset, Rasmus' kæreste – og en mand fra Løkken, som Rasmus skrev til to dage før.",
   briefingFrom: "Vicepolitiinspektør Jens Kold — Nordjyllands Politi, Hjørring",
   briefing: [
-    "Søndag den 11. oktober kl. 07:52 ringede Anders Bech (32) og meldte sin ven Rasmus Krog (31) savnet. Fem venner fra Hjørring havde siden torsdag holdt drengetur i Anders' forældres sommerhus i Hvorup Klit syd for Løkken.",
-    "Ifølge vennerne gik Rasmus lørdag ca. kl. 17:50 ned til stranden for at se solnedgangen. Han kom ikke tilbage. Vennerne ledte efter ham fra kl. 21, men ringede først til politiet søndag morgen.",
-    "Søndag kl. 11:20 fandt redningstjenesten Rasmus' gule hue i vandkanten nord for sommerhusområdet. Eftersøgningen med helikopter og hunde har ikke fundet ham. Kystredningstjenesten mener, at han kan være druknet.",
+    "Søndag den 11. oktober kl. 07.52 ringede Anders Bech (32) og meldte sin ven Rasmus Krog (31) savnet. Fem venner fra Hjørring havde siden torsdag holdt drengetur i Anders' forældres sommerhus i Hvorup Klit syd for Løkken.",
+    "Ifølge vennerne gik Rasmus lørdag ca. kl. 17.50 ned til stranden for at se solnedgangen. Han kom ikke tilbage. Vennerne ledte efter ham fra kl. 21, men ringede først til politiet søndag morgen.",
+    "Søndag kl. 11.20 fandt redningstjenesten Rasmus' gule hue i vandkanten nord for sommerhusområdet. Eftersøgningen med helikopter og hunde har ikke fundet ham. Kystredningstjenesten mener, at han kan være druknet.",
     "Jeg er ikke sikker. Vennerne fortæller præcis den samme historie, ned til minuttet. Der var et slagsmål fredag aften, og de ventede til søndag morgen med at ringe – over 14 timer, efter at han sidst blev set. Vi har fået lov til at se deres telefoner. Gå dem igennem.",
   ],
   objectives: [
@@ -47,10 +47,10 @@ export const overview: CaseOverview = {
   keyFacts: [
     ["Journalnummer", "NJP-2026-10-2271"],
     ["Savnet", "Rasmus Krog, 31 år"],
-    ["Sidst set", "Lør. 10. okt. 2026, ca. kl. 17:50"],
+    ["Sidst set", "Lør. 10. okt. 2026, ca. kl. 17.50"],
     ["Sted", "Sommerhus, Hvorup Klit, 9480 Løkken"],
-    ["Meldt savnet", "Søn. 11. okt. kl. 07:52"],
-    ["Fund", "Hans gule hue i vandkanten, søn. kl. 11:20"],
+    ["Meldt savnet", "Søn. 11. okt. kl. 07.52"],
+    ["Fund", "Hans gule hue i vandkanten, søn. kl. 11.20"],
   ],
 };
 
@@ -62,7 +62,7 @@ export const victim: Victim = {
     ["Født", "2. marts 1995, Hjørring"],
     ["Stilling", "Elektriker"],
     ["Bopæl", "Hjørring, med kæresten Louise Holm"],
-    ["Telefon", "Mangler – sidste kontakt med nettet lør. kl. 18:47"],
+    ["Telefon", "Mangler – sidste kontakt med nettet lør. kl. 18.47"],
   ],
   background: [
     "Rasmus er vokset op i Hjørring med Anders, Thomas, Simon og Emil. De har holdt drengetur sammen hvert efterår siden gymnasiet.",
@@ -71,13 +71,13 @@ export const victim: Victim = {
   ],
   lastKnown: [
     "Lør. 13:10 — Gruppefoto på terrassen. Rasmus i sin gule hue.",
-    "Lør. ca. 17:50 — Går fra sommerhuset mod stranden for at se solnedgangen (vennernes forklaring).",
+    "Lør. ca. 17.50 — Går fra sommerhuset mod stranden for at se solnedgangen (vennernes forklaring).",
     "Lør. 18:47 — Hans telefon har sidste kontakt med mobilnettet.",
     "Søn. 11:20 — Hans gule hue findes i vandkanten nord for sommerhusområdet.",
   ],
   causeLabel: "Status",
-  causeOfDeath: "Savnet siden lørdag 10. oktober ca. kl. 17:50. Kystredningstjenestens foreløbige vurdering: mulig drukning.",
-  foundBy: "Meldt savnet af Anders Bech søndag kl. 07:52. Huen fundet af Kystredningstjenesten søndag kl. 11:20.",
+  causeOfDeath: "Savnet siden lørdag 10. oktober ca. kl. 17.50. Kystredningstjenestens foreløbige vurdering: mulig drukning.",
+  foundBy: "Meldt savnet af Anders Bech søndag kl. 07.52. Huen fundet af Kystredningstjenesten søndag kl. 11.20.",
   linkedItems: ["d-report", "d-search", "e-cap", "d-louise", "e-telco-rasmus"],
 };
 
@@ -115,7 +115,7 @@ export const scene: CrimeScene = {
   ],
   zones: [
     { id: "living", name: "Stuen", description: "Pokerbordet står fremme med kort og jetoner. Tomme ølflasker fra lørdag aften.", items: ["e-house"], markers: [] },
-    { id: "terrace", name: "Terrassen", description: "Herfra blev gruppefotoet taget lørdag kl. 13:10. Udsigt over klitheden mod havet.", items: ["e-group"], markers: ["1 — Terrassen"] },
+    { id: "terrace", name: "Terrassen", description: "Herfra blev gruppefotoet taget lørdag kl. 13.10. Udsigt over klitheden mod havet.", items: ["e-group"], markers: ["1 — Terrassen"] },
     { id: "driveway", name: "Indkørslen", description: "To parkeringspladser foran huset.", items: ["d-neighbour"] },
     { id: "path", name: "Stien til stranden", description: "Rasmus' vej mod havet. Huen blev fundet i vandkanten ca. 2 km mod nord.", items: ["e-cap", "d-search"], markers: ["2 — Stien mod stranden"] },
   ],
@@ -145,8 +145,8 @@ export const report: ReportForm = {
       title: "Hvornår døde Rasmus?",
       short: "Tidspunkt",
       options: [
-        { id: "t1750", label: "Kort efter at han gik, mellem 17:50 og 18:10" },
-        { id: "t1831", label: "Mellem 18:31 og 18:47" },
+        { id: "t1750", label: "Kort efter at han gik, mellem 17.50 og 18.10" },
+        { id: "t1831", label: "Mellem 18.31 og 18.47" },
         { id: "t2100", label: "Om aftenen, mens vennerne ledte efter ham (21–23)" },
         { id: "night", label: "Natten til søndag" },
       ],
@@ -156,10 +156,10 @@ export const report: ReportForm = {
       title: "Hvem i huset dækkede over gerningspersonen?",
       short: "Dækket over",
       options: [
-        { id: "nobody", label: "Ingen – de andre vidste ikke, at han var væk" },
-        { id: "emil", label: "Kun Emil" },
-        { id: "all", label: "De tre andre venner – de løj om, at alle fire var hjemme, men vidste ikke, hvad de dækkede over" },
-        { id: "accomplice", label: "Thomas og Simon – de hjalp med at skjule Rasmus" },
+        { id: "nobody", label: "Ingen – de andre vidste ikke, at han havde været væk" },
+        { id: "emil", label: "Kun Emil – han så ham komme hjem og tav" },
+        { id: "all", label: "Thomas, Simon og Emil – de gav ham et falsk alibi" },
+        { id: "accomplice", label: "Thomas og Simon – de hjalp ham med at skjule Rasmus" },
       ],
     },
   ],
