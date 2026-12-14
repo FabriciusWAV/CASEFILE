@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
-  ChevronLeft, ChevronRight, Fingerprint, Gavel, LayoutGrid, Lightbulb, MapPinned, MessagesSquare, Search, X,
+  ChevronLeft, ChevronRight, Fingerprint, Gavel, LayoutGrid, MapPinned, Search, X,
 } from "lucide-react";
 import { Button } from "@/components/ui/primitives";
 
@@ -20,49 +20,37 @@ const STEPS = [
   {
     icon: Search,
     title: "Din opgave",
-    body: [
-      "{task}",
-      "Gå materialet igennem, find modsigelserne, og aflever til sidst en rapport: hvem gjorde det, hvorfor og hvordan – og hvilke beviser viser det?",
-    ],
+    lead: "{task}",
+    points: ["Find ud af, hvem der gjorde det, hvorfor og hvordan.", "Bevis det med sagens materiale i en slutrapport."],
   },
   {
     icon: Fingerprint,
-    title: "Beviser og dokumenter",
-    body: [
-      "Under Beviser og Dokumenter ligger sagens materiale. Nyt materiale låses op undervejs, når du læser og afhører. Et rødt tal i menuen viser, at der er noget nyt.",
-      "Markér det, du finder vigtigt, som relevant, og skriv noter. Notesbogen i menuen følger dig rundt i sagen.",
-    ],
-  },
-  {
-    icon: MessagesSquare,
-    title: "Afhøringer",
-    body: [
-      "De mistænkte svarer på dine spørgsmål. Nogle spørgsmål åbner nye spørgsmål eller nyt materiale.",
-      "Når du har fundet et bevis, der modsiger en forklaring, dukker der ofte et nyt spørgsmål op, så du kan konfrontere personen med det.",
+    title: "Find sporene",
+    lead: "Gennemgå sagen afsnit for afsnit.",
+    points: [
+      "Åbn beviser og dokumenter. Et rødt tal i menuen betyder nyt materiale.",
+      "Afhør de mistænkte. Nye spørgsmål dukker op, når du finder noget.",
+      "Markér det vigtige som relevant, og skriv i notesbogen.",
     ],
   },
   {
     icon: MapPinned,
-    title: "Kort, tidslinje og tavle",
-    body: [
-      "Tidslinjen samler alt, hvad der er sket, i rækkefølge. Efterforskningskortet viser sagens steder, og under fanen Alibi kan du se, hvor de mistænkte siger, de var – og hvad registreringerne viser.",
-      "På efterforskningstavlen kan du trække beviser, personer og steder ind og forbinde dem, mens du bygger din teori.",
+    title: "Saml billedet",
+    lead: "Brug værktøjerne til at se, hvad der ikke passer sammen.",
+    points: [
+      "Tidslinjen: alt, hvad der skete, i rækkefølge.",
+      "Kortet: hvor folk siger, de var – og hvad beviserne viser.",
+      "Tavlen: forbind personer og beviser til din teori.",
     ],
   },
   {
     icon: Gavel,
-    title: "Slutrapporten",
-    body: [
-      "Når du er klar, afleverer du slutrapporten. Den kan kun afleveres én gang, og først derefter får du sandheden at vide.",
-      "Du får point for den rigtige gerningsperson, motiv og fremgangsmåde, for det afgørende bevis, for de understøttende beviser og for, om du har undersøgt de beviser, der virkelig betyder noget for sagen.",
-    ],
-  },
-  {
-    icon: Lightbulb,
-    title: "Hints og samarbejde",
-    body: [
-      "Sidder du fast, kan du trykke på Hint i menuen. Et puf er gratis, et konkret hint koster 2 point.",
-      "Du kan også invitere kolleger med i sagen via feltet under sagens navn i menuen. I deler fund, kort og tavle.",
+    title: "Aflever rapporten",
+    lead: "Slutrapporten kan kun afleveres én gang. Derefter får du sandheden og dine point.",
+    points: [
+      "Sagsoverblikket viser altid dit næste skridt.",
+      "Sidder du fast? Tryk Hint. Et puf er gratis, et konkret hint koster 2 point.",
+      "Spil sammen med andre via »Inviter kolleger« i menuen.",
     ],
   },
 ] as const;
@@ -104,36 +92,40 @@ export function IntroDialog({ onClose, task }: { onClose: () => void; task: stri
         className="w-full max-w-lg rounded-md border border-ink-700 bg-ink-900 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-ink-700 px-5 py-3">
+        <div className="flex items-center justify-between border-b border-ink-700 px-5 py-1.5">
           <h2 className="font-mono text-[11px] tracking-[0.18em] text-ink-400 uppercase">Sådan efterforsker du</h2>
-          <button onClick={close} aria-label="Luk" className="focus-ring rounded text-ink-400 hover:text-ink-100">
+          <button onClick={close} aria-label="Luk" className="focus-ring -mr-2 grid h-10 w-10 place-items-center rounded text-ink-400 hover:text-ink-100">
             <X size={18} />
           </button>
         </div>
 
-        <div className="min-h-[248px] p-6">
+        <div className="min-h-[264px] p-5 sm:p-6">
           <div className="flex items-center gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-signal-700/60 bg-signal-700/15 text-signal-300">
               <Icon size={18} />
             </span>
             <div>
               <div className="font-mono text-[10px] tracking-widest text-ink-400">
-                {step + 1} / {STEPS.length}
+                TRIN {step + 1} AF {STEPS.length}
               </div>
               <div className="text-lg font-semibold text-ink-50" data-testid="intro-title">{s.title}</div>
             </div>
           </div>
-          <div className="mt-4 space-y-3 text-sm leading-relaxed text-ink-300">
-            {s.body.map((p) => (
-              <p key={p}>{p === "{task}" ? task : p}</p>
+          <p className="mt-4 text-sm leading-relaxed text-ink-200">{s.lead === "{task}" ? task : s.lead}</p>
+          <ul className="mt-3 space-y-2 text-sm leading-snug text-ink-300">
+            {s.points.map((p) => (
+              <li key={p} className="flex gap-2.5">
+                <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-signal-500" />
+                <span>{p}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
         <div className="flex items-center justify-between gap-3 border-t border-ink-800 px-5 py-3">
           <div className="flex gap-1.5" aria-hidden>
             {STEPS.map((_, i) => (
-              <span key={i} className={`h-1.5 w-1.5 rounded-full ${i === step ? "bg-signal-400" : "bg-ink-700"}`} />
+              <span key={i} className={`h-1.5 rounded-full transition-all ${i === step ? "w-4 bg-signal-400" : "w-1.5 bg-ink-700"}`} />
             ))}
           </div>
           <div className="flex gap-2">

@@ -77,7 +77,7 @@ export default function VictimPage() {
             <div className="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
               {v.linkedItems.map((id) => {
                 const item = data.items.find((i) => i.id === id)!;
-                return <ItemCard key={id} item={item} compact isNew={!progress.viewed.includes(id)} onOpen={() => ui.openItem(id)} />;
+                return <ItemCard key={id} item={item} compact isNew={!progress.viewed.includes(id)} relevant={progress.relevant.includes(id)} hasNote={!!progress.notes[id]} onOpen={() => ui.openItem(id)} />;
               })}
             </div>
           </Panel>

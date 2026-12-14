@@ -323,11 +323,11 @@ export function InvestigationMap() {
       );
   }
 
-  const TABS: { id: Tab; label: string; icon: typeof Search }[] = [
-    { id: "places", label: "Steder", icon: MapPinned },
-    { id: "search", label: "Søg", icon: Search },
-    { id: "alibi", label: "Alibi", icon: Scale },
-    { id: "route", label: "Ruter", icon: RouteIcon },
+  const TABS: { id: Tab; label: string; icon: typeof Search; hint: string }[] = [
+    { id: "places", label: "Steder", icon: MapPinned, hint: "Tryk på et sted i listen eller på kortet for at se beviser, personer og tidspunkter." },
+    { id: "search", label: "Søg", icon: Search, hint: "Find virkelige adresser og steder i området, og tilføj dem til efterforskningen." },
+    { id: "alibi", label: "Alibi", icon: Scale, hint: "Vælg en person. Sammenlign det, personen siger, med det, der er dokumenteret." },
+    { id: "route", label: "Ruter", icon: RouteIcon, hint: "Vælg to steder og se, hvor lang tid turen tager i bil eller til fods." },
   ];
 
   return (
@@ -346,9 +346,13 @@ export function InvestigationMap() {
               </Badge>
             )}
           </div>
-          <p className="mt-1.5 text-[11px] leading-snug text-ink-400">
-            Fiktiv sag. Virkelige steder bruges som kulisse og har ingen forbindelse til de skildrede hændelser. Personer, private adresser og virksomheder i sagen er opdigtede.
-          </p>
+          <p className="mt-1 text-[12.5px] leading-snug text-ink-200">Se hvor tingene skete, hvem der var hvor, og hvor lang tid turen tager.</p>
+          <details className="mt-1 text-[11px] leading-snug text-ink-400">
+            <summary className="cursor-pointer py-0.5 hover:text-ink-200">Fiktiv sag – virkelige steder er kun kulisse</summary>
+            <p className="mt-1">
+              Virkelige steder bruges som kulisse og har ingen forbindelse til de skildrede hændelser. Personer, private adresser og virksomheder i sagen er opdigtede.
+            </p>
+          </details>
         </div>
         <div role="tablist" aria-label="Kortværktøjer" className="grid grid-cols-4 border-b border-ink-700">
           {TABS.map((t) => (
@@ -360,13 +364,21 @@ export function InvestigationMap() {
                 setTab(t.id);
                 setSel(null);
               }}
-              className={cx("focus-ring flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium", tab === t.id && !sel ? "bg-ink-800 text-ink-50 shadow-[inset_0_-2px_0_var(--color-signal-500)]" : "text-ink-400 hover:text-ink-200")}
+              title={t.hint}
+              className={cx("focus-ring flex min-h-11 items-center justify-center gap-1.5 py-2.5 text-xs font-medium", tab === t.id && !sel ? "bg-ink-800 text-ink-50 shadow-[inset_0_-2px_0_var(--color-signal-500)]" : "text-ink-400 hover:text-ink-200")}
             >
               <t.icon size={13} /> {t.label}
             </button>
           ))}
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto">{panel}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          {!sel && (
+            <p className="border-b border-ink-800 bg-ink-850/60 px-4 py-2 text-[12px] leading-snug text-ink-300" data-testid="map-tab-hint">
+              {TABS.find((t) => t.id === tab)?.hint}
+            </p>
+          )}
+          {panel}
+        </div>
       </aside>
 
       {/* ---------- map ---------- */}
@@ -388,10 +400,10 @@ export function InvestigationMap() {
         />
 
         {/* top-left: tools */}
-        <div className="pointer-events-none absolute top-3 left-3 flex flex-col gap-2">
+        <div className="pointer-events-none absolute top-3 left-3 z-10 flex flex-col gap-2">
           <div className="pointer-events-auto flex gap-1.5">
             <MapBtn label="Sæt kortnål" active={pinMode} onClick={() => setPinMode((v) => !v)}>
-              <MapPin size={14} /> <span className={pinMode ? "" : "hidden sm:inline"}>{pinMode ? "Klik på kortet …" : "Kortnål"}</span>
+              <MapPin size={14} /> <span className={pinMode ? "" : "hidden sm:inline"}>{pinMode ? "Annullér" : "Kortnål"}</span>
             </MapBtn>
             <MapBtn label="Vis gerningsstedet" onClick={() => select({ type: "case", id: geo.locations.find((l) => l.kind === "crime-scene")!.id })}>
               <Crosshair size={14} /> <span className="hidden sm:inline">Gerningssted</span>
@@ -401,9 +413,9 @@ export function InvestigationMap() {
             </MapBtn>
           </div>
           <div className="pointer-events-auto w-48 rounded-[5px] sm:w-56 border border-black/10 bg-white/95 p-2 text-[12px] text-zinc-800 shadow-lg">
-            <button className="flex w-full items-center justify-between font-semibold" onClick={() => setShowLegend((v) => !v)} aria-expanded={showLegend}>
+            <button className="flex min-h-7 w-full items-center justify-between font-semibold pointer-coarse:min-h-9" onClick={() => setShowLegend((v) => !v)} aria-expanded={showLegend}>
               <span className="flex items-center gap-1.5">
-                <ListFilter size={13} /> Markører
+                <ListFilter size={13} /> Vis på kortet
               </span>
               <span className="text-[10px] text-zinc-500">{showLegend ? "Skjul" : "Vis"}</span>
             </button>
@@ -411,7 +423,7 @@ export function InvestigationMap() {
               <ul className="mt-1.5 space-y-0.5">
                 {MARKER_ORDER.map((k) => (
                   <li key={k}>
-                    <label className="flex cursor-pointer items-center gap-2 rounded px-1 py-0.5 hover:bg-zinc-100">
+                    <label className="flex cursor-pointer items-center gap-2 rounded px-1 py-0.5 hover:bg-zinc-100 pointer-coarse:min-h-9">
                       <input
                         type="checkbox"
                         checked={filters.has(k)}
@@ -436,22 +448,28 @@ export function InvestigationMap() {
         </div>
 
         {/* top-right: map style */}
-        <div className="absolute top-3 right-3 flex items-center gap-0.5 rounded-[5px] border border-black/10 bg-white/95 p-1 text-[11px] shadow-lg sm:gap-1 sm:text-[12px]">
+        <div className="absolute top-3 right-3 z-10 flex items-center gap-0.5 rounded-[5px] border border-black/10 bg-white/95 p-1 text-[11px] shadow-lg sm:gap-1 sm:text-[12px]">
           <Layers size={13} className="mx-1 hidden text-zinc-500 sm:block" />
           {mapConfig.styles.map((s) => (
             <button
               key={s.id}
               onClick={() => setStyleId(s.id)}
               aria-pressed={styleId === s.id}
-              className={cx("rounded px-1.5 py-1 font-medium sm:px-2", styleId === s.id ? "bg-zinc-800 text-white" : "text-zinc-700 hover:bg-zinc-100")}
+              className={cx("rounded px-1.5 py-1 font-medium sm:px-2 pointer-coarse:min-h-8", styleId === s.id ? "bg-zinc-800 text-white" : "text-zinc-700 hover:bg-zinc-100")}
             >
               {s.label}
             </button>
           ))}
         </div>
 
+        {pinMode && (
+          <div role="status" className="pointer-events-none absolute inset-x-0 bottom-10 z-10 flex justify-center px-3">
+            <div className="rounded-[5px] border border-signal-500 bg-signal-700/95 px-3 py-2 text-xs text-white shadow-lg">Tryk på kortet, hvor nålen skal stå.</div>
+          </div>
+        )}
+
         {mapStatus !== "ready" && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-10 flex justify-center">
+          <div className="pointer-events-none absolute inset-x-0 bottom-10 z-10 flex justify-center">
             <div className="pointer-events-auto flex max-w-md items-center gap-2 rounded-[5px] border border-ink-600 bg-ink-900/95 px-3 py-2 text-xs text-ink-200 shadow-lg">
               {mapStatus === "loading" ? (
                 <>
@@ -479,7 +497,7 @@ function MapBtn({ label, active, children, ...rest }: React.ComponentProps<"butt
       title={label}
       aria-label={label}
       aria-pressed={active}
-      className={cx("flex items-center gap-1.5 rounded-[5px] border px-2.5 py-1.5 text-[12px] font-medium shadow-lg", active ? "border-signal-500 bg-signal-600 text-white" : "border-black/10 bg-white/95 text-zinc-800 hover:bg-white")}
+      className={cx("flex min-h-9 items-center gap-1.5 rounded-[5px] border px-2.5 py-1.5 text-[12px] font-medium shadow-lg pointer-coarse:min-h-10 pointer-coarse:px-3", active ? "border-signal-500 bg-signal-600 text-white" : "border-black/10 bg-white/95 text-zinc-800 hover:bg-white")}
       {...rest}
     >
       {children}
@@ -508,10 +526,10 @@ function PlacesTab({ locations: locs, markers, onSelect }: { locations: CaseLoca
           </li>
         ))}
       </ul>
-      <p className="px-2 pt-1 text-[11px] text-ink-400">Flere steder dukker op, efterhånden som efterforskningen skrider frem.</p>
+      <p className="px-2 pt-1 text-[11px] text-ink-400">Flere steder dukker op, når du finder nye spor.</p>
       <h2 className="mt-4 px-1 pb-1.5 text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Holdets markeringer</h2>
       {markers.length === 0 ? (
-        <p className="px-2 text-[12px] text-ink-400">Ingen endnu. Søg efter virkelige steder under »Søg«, eller sæt en kortnål.</p>
+        <p className="px-2 text-[12px] leading-snug text-ink-400">Ingen endnu. Find et virkeligt sted under »Søg«, eller tryk på »Kortnål« og derefter på kortet.</p>
       ) : (
         <ul className="space-y-0.5">
           {markers.map((m) => (
@@ -681,11 +699,12 @@ function AlibiTab({
           </button>
         ))}
       </div>
-      <p className="mt-3 rounded-[3px] border border-ink-700 bg-ink-850 p-2 text-[11px] leading-snug text-ink-400">
-        Systemet afgør ikke, om en forklaring er sand. Sammenlign selv personens påstande med de dokumenterede observationer på kortet, og angiv din egen vurdering.
+      <p className="mt-3 rounded-[3px] border border-ink-700 bg-ink-850 p-2 text-[11.5px] leading-snug text-ink-300">
+        Spillet siger ikke, om en forklaring er sand – det skal du vurdere. Markér hver observation: støtter eller modsiger den det, personen siger?
       </p>
 
-      <h3 className="mt-4 mb-1.5 text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Påstande</h3>
+      <h3 className="mt-4 mb-1.5 text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Det siger personen selv</h3>
+      {claims.length === 0 && <p className="text-xs text-ink-400">Ingen forklaring endnu. Afhør personen for at få den.</p>}
       <ul className="space-y-1.5">
         {claims.map((c) => (
           <li key={c.id} className="rounded-[4px] border border-dashed border-amber-cf/50 p-2 text-[12.5px]">
@@ -702,7 +721,7 @@ function AlibiTab({
       </ul>
 
       <div className="mt-4 flex items-center justify-between">
-        <h3 className="text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Dokumenterede observationer</h3>
+        <h3 className="text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Det er dokumenteret</h3>
         <span className="font-mono text-[11px] text-ink-300">til kl. {formatEventTime(cutoffAt)}</span>
       </div>
       <input
@@ -713,10 +732,11 @@ function AlibiTab({
         value={cutoff}
         onChange={(e) => onCutoff(Number(e.target.value))}
         aria-label="Vis observationer frem til tidspunkt"
-        className="mt-1 w-full accent-[#7c4ddb]"
+        className="mt-1 h-8 w-full cursor-pointer accent-[#7c4ddb]"
       />
+      {observations.length > 1 && <p className="text-[11px] text-ink-400">Træk i skyderen for at følge personens spor på kortet trin for trin.</p>}
       {observations.length === 0 ? (
-        <p className="mt-2 text-xs text-ink-400">Ingen dokumenterede observationer fundet endnu. Gennemgå materiale og afhøringer.</p>
+        <p className="mt-2 text-xs text-ink-400">Intet dokumenteret endnu. Læs beviser og dokumenter – fx kameraer, logs og telefondata – så dukker personens spor op her.</p>
       ) : (
         <ol className="mt-2 space-y-2">
           {observations.map((o, i) => {
@@ -759,7 +779,7 @@ function AlibiTab({
                           : room.upsert<AlibiTagData>("alibiTag", `${o.id}:${room.me.id}`, { observationId: o.id, suspectId, stance: st.id })
                       }
                       className={cx(
-                        "rounded-[3px] border px-1.5 py-0.5 text-[10.5px]",
+                        "focus-ring rounded-[3px] border px-2 py-1 text-[11px] pointer-coarse:min-h-9 pointer-coarse:px-3",
                         mine === st.id ? (st.id === "supports" ? "border-ok bg-ok/20 text-ok" : st.id === "contradicts" ? "border-signal-400 bg-signal-700/30 text-signal-300" : "border-amber-cf bg-amber-cf/15 text-amber-cf") : "border-ink-600 text-ink-400 hover:text-ink-200",
                       )}
                     >
@@ -896,6 +916,7 @@ function RouteTab({
         {result && <Button onClick={onClear}>Ryd</Button>}
       </div>
       {a && b && !result && <p className="text-[11px] text-ink-400">Fugleflugt: {formatDistance(haversine(a.position, b.position))}</p>}
+      {(!a || !b) && <p className="text-[11px] text-ink-400">Tip: Tryk på et sted på kortet, og brug knapperne til ruter der.</p>}
 
       {result && (
         <div className="rounded-[4px] border border-ink-600 bg-ink-850 p-3" data-testid="route-result">
@@ -917,6 +938,7 @@ function RouteTab({
 
       <div>
         <h3 className="mb-1.5 text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Dokumenterede forhold på gerningsaftenen</h3>
+        {notes.length === 0 && <p className="text-xs text-ink-400">Ingen endnu. Vejr, trafik og lignende fra sagens papirer dukker op her, når du finder dem.</p>}
         <ul className="space-y-1.5">
           {notes.map((n) => (
             <li key={n.id} className="rounded-[3px] bg-ink-850 p-2 text-[12.5px] leading-snug text-ink-200">

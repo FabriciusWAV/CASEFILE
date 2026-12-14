@@ -44,8 +44,8 @@ export function DifficultyQuestion({ caseId, submittedAt }: { caseId: string; su
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
           <div className="text-sm font-semibold text-ink-50">Hvor svær var sagen?</div>
-          <div className="text-xs text-ink-400">
-            {answer === null ? "Ét klik – det hjælper os med at justere sagerne. Svaret er anonymt." : "Tak for dit svar."}
+          <div className="text-xs text-ink-400" aria-live="polite">
+            {answer === null ? "Ét klik hjælper os med at justere sagerne. Svaret er anonymt." : "Tak for dit svar."}
           </div>
         </div>
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Hvor svær var sagen?">
@@ -60,7 +60,7 @@ export function DifficultyQuestion({ caseId, submittedAt }: { caseId: string; su
                 aria-pressed={chosen}
                 onClick={() => choose(rating)}
                 className={cx(
-                  "inline-flex min-h-9 items-center gap-1 rounded border px-3 text-xs font-medium transition-colors",
+                  "focus-ring inline-flex min-h-10 flex-auto items-center justify-center gap-1 rounded border px-3 text-xs font-medium transition-colors md:flex-none",
                   chosen ? "border-signal-500 bg-signal-600/20 text-ink-50" : "border-ink-600 text-ink-200",
                   answer === null ? "hover:border-ink-400 hover:text-ink-50" : !chosen && "opacity-40",
                 )}

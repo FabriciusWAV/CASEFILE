@@ -17,8 +17,9 @@ function useFinder() {
   const ui = useContext(CaseUIContext);
   const game = useCase(ui?.caseId ?? "");
   return (flag: string | undefined, text: string) => {
-    if (!flag || !ui || game.flags.has(flag)) return;
+    if (!flag || !ui || game.flags.has(flag)) return false;
     game.find(flag, text);
+    return true;
   };
 }
 
@@ -80,7 +81,17 @@ export function PhoneView({ block }: { block: PhoneBlock }) {
   const [thread, setThread] = useState<PhoneThread | null>(null);
   const [media, setMedia] = useState<PhoneMedia | null>(null);
   const [info, setInfo] = useState(false);
-  const find = useFinder();
+  /** Threads/media opened during this visit – unopened ones get a dot, like unread messages. */
+  const [opened, setOpened] = useState<Set<string>>(() => new Set());
+  const [toast, setToast] = useState<string | null>(null);
+  const finder = useFinder();
+  const find = (flag: string | undefined, text: string) => {
+    if (finder(flag, text)) {
+      setToast("Fund gemt i sagen");
+      window.setTimeout(() => setToast(null), 3200);
+    }
+  };
+  const markOpened = (id: string) => setOpened((o) => (o.has(id) ? o : new Set(o).add(id)));
   const apps = block.apps;
   const has = (id: keyof PhoneApps) => Boolean(apps[id] && (!Array.isArray(apps[id]) || (apps[id] as unknown[]).length));
 
@@ -93,11 +104,13 @@ export function PhoneView({ block }: { block: PhoneBlock }) {
 
   const openThread = (t: PhoneThread) => {
     setThread(t);
+    markOpened(`t:${t.id}`);
     find(t.flag, `Fund på ${block.owner}s telefon: beskeder med ${t.contact}`);
   };
   const openMedia = (m: PhoneMedia) => {
     setMedia(m);
     setInfo(false);
+    markOpened(`m:${m.id}`);
     find(m.flag, `Fund på ${block.owner}s telefon: ${m.kind === "video" ? "video" : "foto"} ${m.time}`);
   };
   const openApp = (id: Exclude<App, "home">) => {
@@ -107,8 +120,16 @@ export function PhoneView({ block }: { block: PhoneBlock }) {
 
   return (
     <div className="mx-auto w-full max-w-[380px]" data-testid="phone">
-      {block.note && <p className="mb-3 text-center text-xs leading-relaxed text-ink-300">{block.note}</p>}
-      <div className="overflow-hidden rounded-[34px] border-[7px] border-ink-700 bg-black shadow-2xl">
+      {block.note && <p className="mb-2 text-center text-xs leading-relaxed text-ink-300">{block.note}</p>}
+      <p className="mb-3 text-center text-[11.5px] leading-relaxed text-ink-400">
+        Gennemsøg telefonen: tryk på en app, og åbn beskeder og billeder. Vigtige fund bliver gemt i sagen af sig selv.
+      </p>
+      <div className="relative overflow-hidden rounded-[34px] border-[7px] border-ink-700 bg-black shadow-2xl">
+        {toast && (
+          <div role="status" className="pointer-events-none absolute inset-x-0 top-14 z-10 flex animate-fade-in justify-center px-4" data-testid="phone-find-toast">
+            <span className="rounded-full border border-ok/40 bg-ink-900/95 px-3 py-1.5 text-[12px] font-medium text-ok shadow-lg">✓ {toast}</span>
+          </div>
+        )}
         <div className="flex items-center justify-between bg-[#0b0b0c] px-5 pt-2 pb-1 font-mono text-[10px] text-white/50">
           <span>{block.device}</span>
           <span className="h-4 w-20 rounded-full bg-black" />
@@ -116,7 +137,7 @@ export function PhoneView({ block }: { block: PhoneBlock }) {
         </div>
         <div className="flex h-11 items-center gap-2 border-b border-white/10 bg-[#121214] px-3">
           {app !== "home" ? (
-            <button onClick={back} className="focus-ring flex items-center rounded text-[13px] text-[#4b8dff]" aria-label="Tilbage">
+            <button onClick={back} className="focus-ring -ml-1 flex h-10 items-center rounded pr-2 text-[13px] text-[#4b8dff]" aria-label="Tilbage">
               <ChevronLeft size={18} /> Tilbage
             </button>
           ) : (
@@ -124,7 +145,7 @@ export function PhoneView({ block }: { block: PhoneBlock }) {
           )}
           <span className="flex-1 truncate text-center text-[13.5px] font-semibold text-white">{title}</span>
           {media?.meta ? (
-            <button onClick={() => setInfo((v) => !v)} className="focus-ring rounded p-1 text-[#4b8dff]" aria-label="Filinfo" aria-pressed={info}>
+            <button onClick={() => setInfo((v) => !v)} className="focus-ring grid h-10 w-10 place-items-center rounded text-[#4b8dff]" aria-label="Filinfo" aria-pressed={info}>
               <Info size={17} />
             </button>
           ) : (
@@ -156,7 +177,10 @@ export function PhoneView({ block }: { block: PhoneBlock }) {
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#3a3a3c] text-sm font-semibold text-white">{t.contact.replace(/[^\p{L}]/gu, "").charAt(0)}</span>
                       <span className="min-w-0 flex-1">
                         <span className="flex justify-between gap-2">
-                          <span className="truncate text-[14px] font-semibold text-white">{t.contact}</span>
+                          <span className="flex min-w-0 items-center gap-1.5">
+                            {!opened.has(`t:${t.id}`) && <span className="h-2 w-2 shrink-0 rounded-full bg-[#4b8dff]" aria-label="Ikke åbnet" />}
+                            <span className="truncate text-[14px] font-semibold text-white">{t.contact}</span>
+                          </span>
                           <span className="shrink-0 text-[11px] text-white/40">{last?.time ?? ""}</span>
                         </span>
                         <span className="block truncate text-[12.5px] text-white/50">{t.deletedNote ? "Ingen beskeder" : last?.text}</span>
@@ -185,18 +209,24 @@ export function PhoneView({ block }: { block: PhoneBlock }) {
           )}
 
           {app === "photos" && !media && (
+            <>
+            <p className="px-3 pt-2 pb-1.5 text-[11px] text-white/45">Tryk på et billede for at se det stort. Set billeder bliver mørkere.</p>
             <div className="grid grid-cols-3 gap-0.5 p-0.5">
               {apps.photos!.map((m) => (
-                <button key={m.id} onClick={() => openMedia(m)} className="focus-ring relative aspect-square overflow-hidden bg-[#1c1c1e]" aria-label={`${m.kind === "video" ? "Video" : "Foto"} ${m.time}`} data-testid={`media-${m.id}`}>
+                <button key={m.id} onClick={() => openMedia(m)} className="focus-ring relative aspect-square overflow-hidden bg-[#1c1c1e]" aria-label={`${m.kind === "video" ? "Video" : "Foto"} ${m.time}${opened.has(`m:${m.id}`) ? " (set)" : ""}`} data-testid={`media-${m.id}`}>
                   <Scene id={m.scene} sizes="128px" className="h-full w-full object-cover" />
                   {m.kind === "video" && (
                     <span className="absolute right-1 bottom-1 flex items-center gap-0.5 rounded bg-black/60 px-1 text-[10px] text-white">
-                      <Play size={9} fill="currentColor" /> video
+                      <Play size={9} fill="currentColor" /> Video
                     </span>
+                  )}
+                  {opened.has(`m:${m.id}`) && (
+                    <span className="absolute inset-0 bg-black/35" aria-hidden />
                   )}
                 </button>
               ))}
             </div>
+            </>
           )}
 
           {app === "photos" && media && (
@@ -213,7 +243,11 @@ export function PhoneView({ block }: { block: PhoneBlock }) {
                   ))}
                 </dl>
               )}
-              {!info && media.meta && <p className="px-3 pb-3 text-[11.5px] text-white/40">Tryk på ⓘ for filinfo.</p>}
+              {!info && media.meta && (
+                <button onClick={() => setInfo(true)} className="focus-ring mx-3 mb-3 flex min-h-9 items-center gap-1.5 rounded-lg bg-white/5 px-3 text-[12px] text-[#4b8dff]">
+                  <Info size={14} /> Vis detaljer om filen
+                </button>
+              )}
               {media.transcript && <Transcript lines={media.transcript} />}
             </div>
           )}

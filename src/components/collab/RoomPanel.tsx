@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { Check, Copy, LogOut, Radio, UserRound, Users, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { Check, Copy, LogOut, Radio, Share2, UserRound, Users, X } from "lucide-react";
 import { useRoom } from "@/lib/collab/RoomProvider";
 import { supabaseConfigured } from "@/lib/collab/transport";
 import { Button, cx } from "@/components/ui/primitives";
@@ -70,6 +71,16 @@ export function RoomDialog({ onClose }: { onClose: () => void }) {
   const [joinCode, setJoinCode] = useState("");
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState(room.me.name);
+  const [mounted, setMounted] = useState(false);
+  const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+
+  // Rendered into <body>: an ancestor with a transform/backdrop filter would otherwise trap the fixed overlay.
+  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
 
   const copy = async () => {
     if (!room.inviteUrl) return;
@@ -82,14 +93,24 @@ export function RoomDialog({ onClose }: { onClose: () => void }) {
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-[60] grid place-items-center bg-black/70 p-4" onClick={onClose}>
+  const share = async () => {
+    if (!room.inviteUrl) return;
+    try {
+      await navigator.share({ title: "CASEFILE – efterforsk med mig", text: `Kom med i min efterforskning. Rumkode ${room.code?.toUpperCase()}`, url: room.inviteUrl });
+    } catch {
+      /* cancelled or unsupported: copying still works */
+    }
+  };
+
+  if (!mounted) return null;
+  return createPortal(
+    <div className="fixed inset-0 z-[60] grid place-items-center overflow-y-auto bg-black/70 p-4" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label="Efterforskningshold" className="w-full max-w-md rounded-md border border-ink-700 bg-ink-900 shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between border-b border-ink-700 px-5 py-3">
+        <div className="flex items-center justify-between border-b border-ink-700 py-2 pr-2 pl-5">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-ink-50">
             <Users size={16} className="text-signal-400" /> Efterforskningshold
           </h2>
-          <button onClick={onClose} aria-label="Luk" className="focus-ring rounded text-ink-400 hover:text-ink-100">
+          <button onClick={onClose} aria-label="Luk" className="focus-ring grid h-10 w-10 place-items-center rounded text-ink-400 hover:text-ink-100">
             <X size={18} />
           </button>
         </div>
@@ -113,12 +134,20 @@ export function RoomDialog({ onClose }: { onClose: () => void }) {
                 <div className="text-[10px] tracking-widest text-ink-400 uppercase">Rumkode</div>
                 <div className="font-mono text-xl tracking-[0.2em] text-ink-50">{room.code?.toUpperCase()}</div>
                 {room.inviteUrl && (
-                  <div className="mt-2 flex items-center gap-2">
-                    <input readOnly value={room.inviteUrl} className="min-w-0 flex-1 truncate rounded border border-ink-700 bg-ink-900 px-2 py-1 font-mono text-[11px] text-ink-300" onFocus={(e) => e.target.select()} />
-                    <Button className="px-2.5 py-1 text-xs" onClick={copy}>
-                      {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? "Kopieret" : "Kopiér link"}
-                    </Button>
-                  </div>
+                  <>
+                    <p className="mt-2 text-xs text-ink-300">Send linket til dine kolleger. Når de åbner det, er I i samme rum.</p>
+                    <div className="mt-2 flex items-center gap-2">
+                      <input readOnly value={room.inviteUrl} aria-label="Invitationslink" className="min-w-0 flex-1 truncate rounded border border-ink-700 bg-ink-900 px-2 py-2 font-mono text-[11px] text-ink-300" onFocus={(e) => e.target.select()} />
+                      <Button className="min-h-9 px-2.5 text-xs" onClick={copy}>
+                        {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? "Kopieret" : "Kopiér link"}
+                      </Button>
+                    </div>
+                    {canShare && (
+                      <Button className="mt-2 w-full text-xs" onClick={share}>
+                        <Share2 size={13} /> Send invitation …
+                      </Button>
+                    )}
+                  </>
                 )}
               </div>
               <div>
@@ -132,11 +161,12 @@ export function RoomDialog({ onClose }: { onClose: () => void }) {
                     </li>
                   ))}
                 </ul>
+                {room.peers.length === 0 && <p className="mt-1.5 text-xs text-ink-400">Ingen andre endnu – del linket ovenfor.</p>}
               </div>
               <p className="flex items-start gap-2 rounded-[4px] border border-ink-700 p-2.5 text-xs text-ink-400">
                 <Radio size={14} className="mt-0.5 shrink-0 text-ink-300" />
                 {room.transport === "supabase"
-                  ? "Kortmarkeringer, alibi-vurderinger, tavlen, fund, chat og stemmer synkroniseres live mellem alle i rummet."
+                  ? "I deler kort, alibi-vurderinger, tavlen, fund, chat og stemmer live."
                   : "Supabase er ikke konfigureret i denne build – rummet synkroniserer kun mellem faner i denne browser."}
                 {room.status === "error" && <span className="text-signal-300"> Forbindelsesfejl: {room.statusDetail}</span>}
               </p>
@@ -146,12 +176,20 @@ export function RoomDialog({ onClose }: { onClose: () => void }) {
             </div>
           ) : (
             <div className="space-y-3">
-              <p className="text-ink-300">
-                Efterforsk sammen: alle i et rum deler kortmarkeringer, alibi-vurderinger, efterforskningstavlen og nye fund i realtid, og I kan skrive sammen i holdchatten. Den, der opretter rummet, bliver leder. Alle stemmer om gerningspersonen, og lederen indsender holdets slutrapport.
-              </p>
+              <p className="text-ink-200">Løs sagen sammen med andre. Sådan gør du:</p>
+              <ol className="space-y-1.5 text-[13px] text-ink-300">
+                {["Opret et rum nedenfor.", "Send linket til dine kolleger.", "De åbner linket – så deler I kort, tavle, fund og chat."].map((t, i) => (
+                  <li key={i} className="flex gap-2">
+                    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ink-750 font-mono text-[11px] text-ink-100">{i + 1}</span>
+                    {t}
+                  </li>
+                ))}
+              </ol>
+              <p className="text-xs text-ink-400">Den, der opretter rummet, bliver leder. Alle stemmer om gerningspersonen, og lederen sender holdets rapport.</p>
               <Button variant="primary" className="w-full" onClick={() => room.createRoom()}>
                 <Users size={14} /> Opret delt rum
               </Button>
+              <div className="pt-1 text-xs text-ink-400">Har du fået en kode af en kollega?</div>
               <form
                 className="flex gap-2"
                 onSubmit={(e) => {
@@ -175,6 +213,7 @@ export function RoomDialog({ onClose }: { onClose: () => void }) {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

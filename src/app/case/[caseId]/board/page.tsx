@@ -25,13 +25,14 @@ export default function BoardPage() {
       <PageHeader
         eyebrow="10 · Efterforskningstavle"
         title="Efterforskningstavle"
-        description="Byg din teori visuelt. Træk kort rundt, forbind personer, steder, materiale, hændelser og tidsperioder med snor, og skriv noter og teorier. Tavlen gemmes automatisk."
+        description="Saml dine spor ét sted: læg beviser, personer og steder på tavlen, forbind dem med rød snor, og skriv din teori. Tavlen gemmes automatisk."
         actions={
           shared ? (
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Badge tone="green">
                 <Users size={11} /> Delt tavle
               </Badge>
+              <span className="text-xs text-ink-400">Alle i rummet ser og ændrer den samme tavle.</span>
               <PeerDots />
               {shareOwnBoard && (
                 <Button onClick={shareOwnBoard} className="text-xs">

@@ -9,7 +9,7 @@ export default function EvidencePage() {
       <PageHeader
         eyebrow="05 · Beviser"
         title="Bevisarkiv"
-        description="Fotos, tekniske spor, teledata, overvågning og vidneudsagn. Åbn et bevis for den fulde visning, markér det som relevant og tilføj dine egne noter."
+        description="Fotos, spor, teledata, overvågning og vidneudsagn. Tryk på et bevis for at åbne det. Røde kort med »Ny« har du ikke set endnu."
       />
       <ItemArchive kind="evidence" />
     </>

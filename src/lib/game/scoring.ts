@@ -27,8 +27,10 @@ export function scoreReport(
   const methodOk = report.methodId === solution.methodId;
   const decisiveOk = solution.decisiveItemIds.includes(report.decisiveItemId);
 
-  const matched = report.supportingItemIds.filter((id) => solution.keyItemIds.includes(id));
-  const irrelevant = report.supportingItemIds.length - matched.length;
+  // The decisive item earns its own points, so citing it again as support counts for nothing.
+  const supporting = report.supportingItemIds.filter((id) => id !== report.decisiveItemId);
+  const matched = supporting.filter((id) => solution.keyItemIds.includes(id));
+  const irrelevant = supporting.length - matched.length;
   // Full marks for citing five key items (or all of them, when the decisive item leaves fewer); -1 per irrelevant item.
   const evidenceTarget = evidenceGoal(solution, report.decisiveItemId);
   const evidencePoints = Math.max(0, Math.min(15, Math.round((matched.length * 15) / evidenceTarget) - irrelevant));

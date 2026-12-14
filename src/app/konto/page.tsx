@@ -21,9 +21,11 @@ export default function AccountPage() {
     <div className="min-h-screen">
       <header className="border-b border-ink-800 bg-ink-900/60">
         <div className="mx-auto flex max-w-[1100px] items-center justify-between px-4 py-4 md:px-8">
-          <Logo />
-          <Link href="/" className="flex items-center gap-1.5 text-xs text-ink-400 hover:text-ink-200">
-            <ArrowLeft size={13} /> Til oversigten
+          <Link href="/" aria-label="CASEFILE – til oversigten" className="focus-ring rounded">
+            <Logo />
+          </Link>
+          <Link href="/" className="focus-ring flex min-h-10 items-center gap-1.5 rounded px-2 text-xs text-ink-300 hover:text-ink-100">
+            <ArrowLeft size={14} /> Til oversigten
           </Link>
         </div>
       </header>
@@ -31,6 +33,12 @@ export default function AccountPage() {
         <div className="mb-6">
           <div className="mb-1.5 text-[11px] font-semibold tracking-[0.22em] text-signal-400 uppercase">Efterforskerprofil</div>
           <h1 className="text-3xl font-semibold tracking-tight text-ink-50">Konto</h1>
+          {auth.configured && auth.ready && !auth.account && !auth.recovering && (
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-300">
+              <strong className="text-ink-100">En konto er valgfri.</strong> Du kan spille alle sager uden. Log ind, hvis du vil gemme din fremdrift i skyen og
+              fortsætte på en anden enhed.
+            </p>
+          )}
         </div>
         {!auth.configured ? (
           <Panel className="p-6 text-sm text-ink-300">Konti er ikke slået til i denne version. Din fremdrift gemmes i denne browser.</Panel>
@@ -89,12 +97,14 @@ function SignInForms() {
   const tab = (m: typeof mode, label: string) => (
     <button
       type="button"
+      role="tab"
+      aria-selected={mode === m}
       onClick={() => {
         setMode(m);
         setError("");
         setNotice("");
       }}
-      className={`border-b-2 px-3 py-2 text-sm ${mode === m ? "border-signal-500 text-ink-50" : "border-transparent text-ink-400 hover:text-ink-200"}`}
+      className={`focus-ring min-h-11 border-b-2 px-4 py-2 text-sm ${mode === m ? "border-signal-500 text-ink-50" : "border-transparent text-ink-400 hover:text-ink-200"}`}
     >
       {label}
     </button>
@@ -103,7 +113,7 @@ function SignInForms() {
   return (
     <div className="grid gap-6 md:grid-cols-[1fr_1fr]">
       <Panel>
-        <div className="flex border-b border-ink-800 px-2">
+        <div className="flex border-b border-ink-800 px-2" role="tablist" aria-label="Log ind eller opret konto">
           {tab("in", "Log ind")}
           {tab("up", "Opret konto")}
         </div>
@@ -166,16 +176,16 @@ function SignInForms() {
             </p>
           )}
           <div className="flex flex-wrap items-center gap-3">
-            <Button variant="primary" type="submit" disabled={busy} data-testid="auth-submit">
-              {mode === "in" ? "Log ind" : mode === "up" ? "Opret konto" : "Send link"}
+            <Button variant="primary" type="submit" disabled={busy} className="min-h-11" data-testid="auth-submit">
+              {busy ? "Vent …" : mode === "in" ? "Log ind" : mode === "up" ? "Opret konto" : "Send link"}
             </Button>
             {mode === "in" && (
-              <button type="button" onClick={() => setMode("reset")} className="text-xs text-ink-400 underline-offset-2 hover:text-ink-200 hover:underline">
+              <button type="button" onClick={() => setMode("reset")} className="focus-ring min-h-10 rounded px-1 text-xs text-ink-400 underline-offset-2 hover:text-ink-200 hover:underline">
                 Glemt adgangskode?
               </button>
             )}
             {mode === "reset" && (
-              <button type="button" onClick={() => setMode("in")} className="text-xs text-ink-400 hover:text-ink-200">
+              <button type="button" onClick={() => setMode("in")} className="focus-ring min-h-10 rounded px-1 text-xs text-ink-400 hover:text-ink-200">
                 Tilbage til log ind
               </button>
             )}
@@ -184,14 +194,14 @@ function SignInForms() {
       </Panel>
       <Panel className="p-5 text-sm leading-relaxed text-ink-300">
         <div className="mb-2 flex items-center gap-2 font-medium text-ink-100">
-          <Cloud size={15} className="text-signal-400" /> Hvorfor en konto?
+          <Cloud size={15} className="text-signal-400" /> Hvad giver en konto?
         </div>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>Din fremdrift gemmes i skyen, så du kan fortsætte på en anden computer eller telefon.</li>
           <li>Du får en oversigt over de sager, du har afsluttet, med point og spilletid.</li>
           <li>Dit navn bruges, når du efterforsker sammen med et hold.</li>
         </ul>
-        <p className="mt-3 text-ink-400">Det du allerede har lavet i denne browser, bliver lagt ind på kontoen, når du logger ind. Du kan stadig spille uden konto.</p>
+        <p className="mt-3 text-ink-400">Uden konto gemmes alt i denne browser. Det, du allerede har lavet her, bliver lagt ind på kontoen, når du logger ind – du mister ikke noget.</p>
       </Panel>
     </div>
   );
@@ -344,20 +354,20 @@ function CaseOverview() {
       <Panel>
         <PanelHeader title="Afsluttede sager" icon={<Award size={13} />} meta={history.length ? `${history.length} rapport${history.length === 1 ? "" : "er"}` : undefined} />
         {!ready ? null : history.length === 0 ? (
-          <div className="p-6 text-center text-sm text-ink-400">Du har ikke afsluttet en sag endnu. Indsend en slutrapport, så dukker den op her.</div>
+          <div className="p-6 text-center text-sm text-ink-400">Du har ikke afsluttet en sag endnu. Når du har indsendt en slutrapport, kan du se dit resultat her.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-ink-800 text-left text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase">
                   <th className="px-4 py-2.5">Sag</th>
-                  <th className="px-4 py-2.5">Indsendt</th>
+                  <th className="hidden px-4 py-2.5 sm:table-cell">Indsendt</th>
                   <th className="px-4 py-2.5">Resultat</th>
                   <th className="px-4 py-2.5 text-right">Point</th>
-                  <th className="px-4 py-2.5">Bedømmelse</th>
+                  <th className="hidden px-4 py-2.5 sm:table-cell">Bedømmelse</th>
                   <th className="px-4 py-2.5 text-right">Spilletid</th>
-                  <th className="px-4 py-2.5 text-right">Hints</th>
-                  <th className="px-4 py-2.5">Spillet</th>
+                  <th className="hidden px-4 py-2.5 text-right sm:table-cell">Hints</th>
+                  <th className="hidden px-4 py-2.5 sm:table-cell">Spillet</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink-800">
@@ -369,13 +379,13 @@ function CaseOverview() {
                         <div className="font-mono text-[10.5px] tracking-[0.15em] text-signal-400">{m?.number ?? h.caseId}</div>
                         <div className="text-ink-100">{m?.title ?? "Ukendt sag"}</div>
                       </td>
-                      <td className="px-4 py-3 text-ink-300">{new Date(h.submittedAt).toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric" })}</td>
+                      <td className="hidden px-4 py-3 text-ink-300 sm:table-cell">{new Date(h.submittedAt).toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric" })}</td>
                       <td className="px-4 py-3">{h.solved ? <Badge tone="green">Opklaret</Badge> : <Badge tone="red">Ikke opklaret</Badge>}</td>
                       <td className="tabular px-4 py-3 text-right font-semibold text-ink-50">{h.total}</td>
-                      <td className="px-4 py-3 text-ink-300">{h.rank}</td>
+                      <td className="hidden px-4 py-3 text-ink-300 sm:table-cell">{h.rank}</td>
                       <td className="tabular px-4 py-3 text-right text-ink-300">{formatDuration(h.playSeconds)}</td>
-                      <td className="tabular px-4 py-3 text-right text-ink-300">{h.hintsUsed}</td>
-                      <td className="px-4 py-3 text-ink-300">{h.team ? "Hold" : "Alene"}</td>
+                      <td className="tabular hidden px-4 py-3 text-right text-ink-300 sm:table-cell">{h.hintsUsed}</td>
+                      <td className="hidden px-4 py-3 text-ink-300 sm:table-cell">{h.team ? "Hold" : "Alene"}</td>
                     </tr>
                   );
                 })}

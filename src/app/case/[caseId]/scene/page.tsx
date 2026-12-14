@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin } from "lucide-react";
+import { Check, MapPin } from "lucide-react";
 import { useActiveCase } from "@/lib/game/useActiveCase";
 import { ItemCard } from "@/components/case/ItemCard";
 import { Scene } from "@/components/visuals/Scene";
@@ -19,7 +19,7 @@ export default function ScenePage() {
       <div className="grid gap-6 xl:grid-cols-[1.1fr_1fr]">
         <div className="space-y-6">
           <Panel>
-            <PanelHeader title={data.scene.plan.title} icon={<MapPin size={13} />} meta="Klik på et område" />
+            <PanelHeader title={data.scene.plan.title} icon={<MapPin size={13} />} meta="Vælg et område" />
             <div className="p-4">
               <svg viewBox="0 0 600 380" className="w-full rounded border border-ink-700 bg-ink-950">
                 <defs>
@@ -64,18 +64,29 @@ export default function ScenePage() {
                 ))}
               </svg>
               <div className="mt-3 flex flex-wrap gap-1.5">
-                {data.scene.zones.map((z) => (
-                  <button
-                    key={z.id}
-                    onClick={() => setZone(z.id)}
-                    className={cx(
-                      "focus-ring rounded-[4px] border px-2.5 py-1 text-xs",
-                      z.id === zone ? "border-signal-600 bg-signal-700/25 text-signal-300" : "border-ink-700 text-ink-300 hover:border-ink-500",
-                    )}
-                  >
-                    {z.name}
-                  </button>
-                ))}
+                {data.scene.zones.map((z) => {
+                  const fresh = z.items.filter((id) => !progress.viewed.includes(id)).length;
+                  return (
+                    <button
+                      key={z.id}
+                      onClick={() => setZone(z.id)}
+                      aria-pressed={z.id === zone}
+                      className={cx(
+                        "focus-ring flex min-h-9 items-center gap-1.5 rounded-[4px] border px-2.5 py-1 text-xs",
+                        z.id === zone ? "border-signal-600 bg-signal-700/25 text-signal-300" : "border-ink-700 text-ink-300 hover:border-ink-500",
+                      )}
+                    >
+                      {z.name}
+                      {fresh > 0 ? (
+                        <span className="rounded-[3px] bg-signal-600 px-1 text-[10px] font-semibold text-white" aria-label={`${fresh} ikke åbnet`}>
+                          {fresh}
+                        </span>
+                      ) : (
+                        z.items.length > 0 && <Check size={12} className="text-ink-400" aria-label="Alt set" />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </Panel>
@@ -91,7 +102,7 @@ export default function ScenePage() {
 
         <div className="space-y-6">
           <Panel>
-            <PanelHeader title={current.name} meta={`${current.items.length} spor`} />
+            <PanelHeader title={current.name} meta={`${current.items.length} spor · ${current.items.filter((id) => !progress.viewed.includes(id)).length} ikke åbnet`} />
             <div className="p-4">
               <p className="mb-4 text-sm text-ink-300">{current.description}</p>
               {current.markers && (

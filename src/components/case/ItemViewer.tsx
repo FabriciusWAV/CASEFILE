@@ -44,19 +44,44 @@ export function ItemViewer({ caseId, itemId, onClose }: { caseId: string; itemId
         aria-modal="true"
         aria-label={item.title}
       >
-        <header className="flex items-start justify-between gap-4 border-b border-ink-700 px-5 py-4">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs font-semibold text-signal-400">{item.code}</span>
-              <Badge>{item.kind === "document" ? "Dokument" : "Bevis"}</Badge>
-              <Badge tone="outline">{item.category}</Badge>
-              {relevant && <Badge tone="red">Markeret relevant</Badge>}
+        <header className="border-b border-ink-700 px-4 py-3 sm:px-5 sm:py-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-xs font-semibold text-signal-400">{item.code}</span>
+                <Badge>{item.kind === "document" ? "Dokument" : "Bevis"}</Badge>
+                <Badge tone="outline">{item.category}</Badge>
+              </div>
+              <h2 className="mt-1.5 text-base font-semibold text-ink-50 sm:text-lg">{item.title}</h2>
             </div>
-            <h2 className="mt-1.5 text-lg font-semibold text-ink-50">{item.title}</h2>
+            <button
+              onClick={onClose}
+              className="focus-ring -mt-1 -mr-1 flex h-11 shrink-0 items-center gap-1 rounded px-2.5 text-sm text-ink-300 hover:bg-ink-800 hover:text-ink-50"
+              aria-label="Luk"
+              title="Luk (Esc)"
+            >
+              <X size={20} />
+              <span className="sm:hidden">Luk</span>
+            </button>
           </div>
-          <button onClick={onClose} className="focus-ring rounded p-1.5 text-ink-300 hover:bg-ink-800 hover:text-ink-50" aria-label="Luk">
-            <X size={20} />
-          </button>
+          {!locked && (
+            // The relevance toggle lives in the header so it is always in reach, also on phones
+            // where the metadata column sits far below the document.
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Button
+                variant={relevant ? "primary" : "secondary"}
+                className="min-h-10 px-3 py-1.5 text-[13px]"
+                onClick={() => toggleRelevant(item.id)}
+                aria-pressed={relevant}
+              >
+                {relevant ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
+                {relevant ? "Markeret som relevant" : "Markér som relevant"}
+              </Button>
+              <span className="text-[11.5px] text-ink-400">
+                {relevant ? "Du finder det under »Relevante« i arkivet." : "Gem det, der kan blive vigtigt."}
+              </span>
+            </div>
+          )}
         </header>
 
         {locked ? (
@@ -106,11 +131,7 @@ export function ItemViewer({ caseId, itemId, onClose }: { caseId: string; itemId
                   </div>
                 </section>
               )}
-              <section className="space-y-3 p-5">
-                <Button variant={relevant ? "primary" : "secondary"} className="w-full" onClick={() => toggleRelevant(item.id)}>
-                  {relevant ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
-                  {relevant ? "Markeret som relevant" : "Markér som relevant"}
-                </Button>
+              <section className="p-5">
                 <label className="block">
                   <span className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.16em] text-ink-400 uppercase">
                     <NotebookPen size={12} /> Personlige noter

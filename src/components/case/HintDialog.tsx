@@ -34,11 +34,11 @@ export function HintDialog({ caseId, onClose }: { caseId: string; onClose: () =>
         className="w-full max-w-md rounded-md border border-ink-700 bg-ink-900 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-ink-700 px-5 py-3">
+        <div className="flex items-center justify-between border-b border-ink-700 py-1.5 pr-3 pl-5">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-ink-50">
             <Lightbulb size={16} className="text-signal-400" /> Hint
           </h2>
-          <button onClick={onClose} aria-label="Luk" className="focus-ring rounded text-ink-400 hover:text-ink-100">
+          <button onClick={onClose} aria-label="Luk" className="focus-ring grid h-10 w-10 place-items-center rounded text-ink-400 hover:text-ink-100">
             <X size={18} />
           </button>
         </div>
@@ -47,7 +47,7 @@ export function HintDialog({ caseId, onClose }: { caseId: string; onClose: () =>
           {closed ? (
             <p className="text-ink-300">Rapporten er afleveret. Hints er ikke længere tilgængelige for denne sag.</p>
           ) : !hint ? (
-            <p className="text-ink-300">Der er ingen hints lige nu.</p>
+            <p className="text-ink-300">Der er ingen hints lige nu. Gennemgå nyt materiale, eller se om der er nye spørgsmål i afhøringerne.</p>
           ) : (
             <>
               <div>
@@ -55,6 +55,7 @@ export function HintDialog({ caseId, onClose }: { caseId: string; onClose: () =>
                   TRIN {hintStep(data, hint)} AF {data.hints.length}
                 </div>
                 <div className="mt-0.5 font-semibold text-ink-50" data-testid="hint-title">{hint.title}</div>
+                {level === 0 && <p className="mt-1 text-[13px] text-ink-400">Start med et lille puf i den rigtige retning. Det koster ikke noget.</p>}
               </div>
 
               {level >= 1 ? (
@@ -62,7 +63,7 @@ export function HintDialog({ caseId, onClose }: { caseId: string; onClose: () =>
                   {hint.nudge}
                 </p>
               ) : (
-                <Button className="w-full justify-center" onClick={() => revealHint(hint.id, 1)}>
+                <Button variant="primary" className="w-full justify-center" onClick={() => revealHint(hint.id, 1)}>
                   Vis et puf (gratis)
                 </Button>
               )}

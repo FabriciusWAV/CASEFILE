@@ -30,9 +30,11 @@ export default function AboutPage() {
     <div className="min-h-screen">
       <header className="border-b border-ink-800 bg-ink-900/60">
         <div className="mx-auto flex max-w-[900px] items-center justify-between px-4 py-4 md:px-8">
-          <Logo />
-          <Link href="/" className="flex items-center gap-1.5 text-xs text-ink-400 hover:text-ink-200">
-            <ArrowLeft size={13} /> Til oversigten
+          <Link href="/" aria-label="CASEFILE – til oversigten" className="focus-ring rounded">
+            <Logo />
+          </Link>
+          <Link href="/" className="focus-ring flex min-h-10 items-center gap-1.5 rounded px-2 text-xs text-ink-300 hover:text-ink-100">
+            <ArrowLeft size={14} /> Til oversigten
           </Link>
         </div>
       </header>
@@ -40,9 +42,9 @@ export default function AboutPage() {
         <div className="mb-6">
           <div className="mb-1.5 text-[11px] font-semibold tracking-[0.22em] text-signal-400 uppercase">Version {APP_VERSION}</div>
           <h1 className="text-3xl font-semibold tracking-tight text-ink-50">Om CASEFILE</h1>
-          <nav aria-label="Indhold" className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <nav aria-label="Indhold" className="mt-4 flex flex-wrap gap-2 text-sm">
             {SECTIONS.map((s) => (
-              <a key={s.id} href={`#${s.id}`} className="text-ink-300 hover:text-ink-100">
+              <a key={s.id} href={`#${s.id}`} className="focus-ring inline-flex min-h-10 items-center rounded-[4px] border border-ink-700 px-3 text-ink-300 hover:border-ink-500 hover:text-ink-100">
                 {s.title}
               </a>
             ))}

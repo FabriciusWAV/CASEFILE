@@ -11,15 +11,16 @@ export function AccountChip() {
   const { state } = useSync();
   if (!configured)
     return (
-      <span className="flex items-center gap-1.5">
-        <HardDrive size={12} /> Lokal lagring
+      <span className="flex items-center gap-1.5 whitespace-nowrap" title="Din fremdrift gemmes i denne browser">
+        <HardDrive size={12} /> Gemt i browseren
       </span>
     );
   return (
     <Link
       href="/konto"
       data-testid="account-chip"
-      className="focus-ring flex items-center gap-1.5 rounded-[4px] border border-ink-700 px-2 py-1 text-ink-300 hover:border-ink-500 hover:text-ink-100"
+      aria-label={account ? `Konto: ${account.name || account.email}` : "Log ind eller opret konto (valgfrit)"}
+      className="focus-ring flex min-h-10 items-center gap-1.5 rounded-[4px] border border-ink-700 px-3 py-1 whitespace-nowrap text-ink-300 hover:border-ink-500 hover:text-ink-100"
     >
       {!ready ? (
         <UserRound size={12} />

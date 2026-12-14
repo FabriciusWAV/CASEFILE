@@ -8,6 +8,7 @@ import { isMet } from "@/lib/game/conditions";
 import { interrogationStatus } from "@/lib/game/progression";
 import { Portrait } from "@/components/visuals/Portrait";
 import { Badge, Button, PageHeader, Panel, cx } from "@/components/ui/primitives";
+import { ScrollTable } from "@/components/ui/ScrollTable";
 
 export default function SuspectsPage() {
   const { data, flags, progress } = useActiveCase();
@@ -23,10 +24,10 @@ export default function SuspectsPage() {
         description={data.overview.suspectsIntro}
         actions={
           <div className="flex rounded-[4px] border border-ink-700 p-0.5">
-            <Button variant={mode === "grid" ? "secondary" : "ghost"} className="px-2.5 py-1.5 text-xs" onClick={() => setMode("grid")}>
+            <Button variant={mode === "grid" ? "secondary" : "ghost"} className="min-h-9 px-2.5 py-1.5 text-xs" aria-pressed={mode === "grid"} onClick={() => setMode("grid")}>
               <LayoutGrid size={14} /> Profiler
             </Button>
-            <Button variant={mode === "compare" ? "secondary" : "ghost"} className="px-2.5 py-1.5 text-xs" onClick={() => setMode("compare")}>
+            <Button variant={mode === "compare" ? "secondary" : "ghost"} className="min-h-9 px-2.5 py-1.5 text-xs" aria-pressed={mode === "compare"} onClick={() => setMode("compare")}>
               <Columns3 size={14} /> Sammenlign
             </Button>
           </div>
@@ -58,6 +59,10 @@ export default function SuspectsPage() {
                     </div>
                   </div>
                   <p className="line-clamp-2 text-xs leading-relaxed text-ink-300">{s.relation}</p>
+                  <p className="line-clamp-2 text-xs leading-relaxed text-ink-400">
+                    <span className="font-semibold tracking-wide text-ink-300 uppercase">Alibi: </span>
+                    {s.statedAlibi}
+                  </p>
                   <div className="flex items-center justify-between pt-1">
                     <Badge tone={st.label === "Nye spørgsmål" ? "red" : st.label === "Ikke påbegyndt" ? "outline" : "neutral"}>{st.label}</Badge>
                     <span className="font-mono text-[10px] text-ink-400 tabular">
@@ -70,7 +75,8 @@ export default function SuspectsPage() {
           })}
         </div>
       ) : (
-        <Panel className="overflow-x-auto">
+        <Panel className="overflow-hidden">
+          <ScrollTable label="Sammenligning af mistænkte" fadeFrom="from-ink-850" hintClassName="px-3 pb-2 text-ink-400">
           <table className="w-full min-w-[900px] text-sm">
             <thead>
               <tr className="border-b border-ink-700">
@@ -126,6 +132,7 @@ export default function SuspectsPage() {
               />
             </tbody>
           </table>
+          </ScrollTable>
         </Panel>
       )}
     </>

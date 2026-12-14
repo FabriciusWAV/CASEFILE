@@ -1,14 +1,58 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, CheckSquare, Fingerprint, MessagesSquare, Sparkles, Square, Users } from "lucide-react";
+import { ArrowRight, CheckSquare, Compass, Fingerprint, Lightbulb, MessagesSquare, Sparkles, Square, Users } from "lucide-react";
 import { useActiveCase } from "@/lib/game/useActiveCase";
 import { interrogationStatus, investigationProgress } from "@/lib/game/progression";
 import { relativeTime, signatureName } from "@/lib/format";
 import { isMet } from "@/lib/game/conditions";
 import { Scene } from "@/components/visuals/Scene";
 import { Portrait } from "@/components/visuals/Portrait";
-import { Badge, PageHeader, Panel, PanelHeader, ProgressBar } from "@/components/ui/primitives";
+import { Badge, ButtonLink, PageHeader, Panel, PanelHeader, ProgressBar } from "@/components/ui/primitives";
+import type { CaseData } from "@/types/case";
+import type { CaseProgress } from "@/types/progress";
+
+interface NextStep {
+  text: string;
+  href: string;
+  cta: string;
+}
+
+/**
+ * The single most useful thing to do now, derived only from what the player can already see
+ * (unopened material, interrogation status, objectives) – never from the solution.
+ */
+function nextStep(
+  data: CaseData,
+  progress: CaseProgress,
+  flags: ReadonlySet<string>,
+  asked: ReadonlySet<string>,
+  checks: boolean[],
+): NextStep {
+  const base = `/case/${data.meta.id}`;
+  if (progress.status === "closed") return { text: "Sagen er afsluttet. Se opklaringen og dine point.", href: `${base}/report`, cta: "Se resultatet" };
+  if (progress.viewed.length === 0 && progress.askedQuestions.length === 0)
+    return { text: "Læs briefingen herunder. Gå derefter til gerningsstedet og se dig omkring.", href: `${base}/scene`, cta: "Gå til gerningsstedet" };
+
+  const unseen = progress.discovered.filter((id) => !progress.viewed.includes(id));
+  const kindOf = (id: string) => data.items.find((i) => i.id === id)?.kind;
+  const newEvidence = unseen.filter((id) => kindOf(id) === "evidence").length;
+  const newDocs = unseen.length - newEvidence;
+  const nameOf = (suspectId: string) => data.suspects.find((x) => x.id === suspectId)?.name.split(" ")[0] ?? "";
+  const status = data.interrogations.map((i) => ({ i, st: interrogationStatus(i, flags, asked) }));
+  const fresh = status.find((x) => x.st.label === "Nye spørgsmål");
+  const untouched = status.find((x) => x.st.label === "Ikke påbegyndt");
+
+  if (fresh) return { text: `Der er nye spørgsmål til ${nameOf(fresh.i.suspectId)} i afhøringen.`, href: `${base}/interrogations/${fresh.i.suspectId}`, cta: `Afhør ${nameOf(fresh.i.suspectId)}` };
+  if (newEvidence > 0)
+    return { text: `Du har ${newEvidence} ${newEvidence === 1 ? "nyt bevis" : "nye beviser"}, du ikke har åbnet endnu.`, href: `${base}/evidence`, cta: "Se beviserne" };
+  if (newDocs > 0)
+    return { text: `Du har ${newDocs} ${newDocs === 1 ? "nyt dokument" : "nye dokumenter"}, du ikke har læst endnu.`, href: `${base}/documents`, cta: "Læs dokumenterne" };
+  if (untouched) return { text: `Du har ikke afhørt ${nameOf(untouched.i.suspectId)} endnu.`, href: `${base}/interrogations/${untouched.i.suspectId}`, cta: `Afhør ${nameOf(untouched.i.suspectId)}` };
+  if (checks.slice(0, -1).every(Boolean))
+    return { text: "Du har gennemgået det vigtigste. Når du er sikker, afleverer du slutrapporten.", href: `${base}/report`, cta: "Gå til slutrapporten" };
+  return { text: "Sammenlign forklaringerne med tidslinjen. Hvad passer ikke sammen?", href: `${base}/timeline`, cta: "Åbn tidslinjen" };
+}
 
 export default function OverviewPage() {
   const { data, progress, flags, ui } = useActiveCase();
@@ -25,9 +69,49 @@ export default function OverviewPage() {
         : !!done && isMet(done, flags),
   );
 
+  const next = nextStep(data, progress, flags, asked, checks);
+  const currentGoal = checks.findIndex((c) => !c);
+
   return (
     <>
       <PageHeader eyebrow={`${data.meta.number} · Sagsoverblik`} title={data.meta.title} description={data.meta.tagline} />
+
+      {/* The practice case has its own floating guide; real cases get one clear next step here. */}
+      {!data.meta.tutorial && (
+        <section
+          aria-labelledby="next-step-title"
+          data-testid="next-step"
+          className="mb-6 flex flex-col gap-4 rounded-md border border-signal-700/50 bg-signal-700/10 p-4 sm:flex-row sm:items-center sm:p-5"
+        >
+          <span className="hidden h-10 w-10 shrink-0 place-items-center rounded-full border border-signal-700/60 bg-signal-700/15 text-signal-300 sm:grid">
+            <Compass size={18} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 id="next-step-title" className="font-mono text-[10.5px] tracking-[0.18em] text-signal-300 uppercase">
+              Næste skridt
+            </h2>
+            <p className="mt-1 text-[15px] font-medium text-ink-50">{next.text}</p>
+            {currentGoal >= 0 && progress.status !== "closed" && (
+              <p className="mt-1 text-[13px] text-ink-400">
+                Mål {currentGoal + 1} af {checks.length}: {data.overview.objectives[currentGoal].text}
+              </p>
+            )}
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <ButtonLink href={next.href} variant="primary" className="min-h-10 justify-center max-sm:flex-1">
+              {next.cta} <ArrowRight size={15} />
+            </ButtonLink>
+            {!progress.report && (
+              <button
+                onClick={ui.openHint}
+                className="focus-ring inline-flex min-h-10 items-center gap-1.5 rounded-[4px] px-3 text-[13px] text-ink-300 hover:bg-ink-800 hover:text-ink-100"
+              >
+                <Lightbulb size={14} /> Sidder du fast?
+              </button>
+            )}
+          </div>
+        </section>
+      )}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
         <div className="space-y-6">
@@ -97,12 +181,16 @@ export default function OverviewPage() {
           </Panel>
 
           <Panel>
-            <PanelHeader title="Efterforskningsmål" />
+            <PanelHeader title="Efterforskningsmål" meta={<span className="tabular">{checks.filter(Boolean).length}/{checks.length}</span>} />
             <ul className="space-y-2.5 p-4 text-sm">
               {data.overview.objectives.map(({ text: o }, i) => (
-                <li key={o} className="flex gap-2.5">
-                  {checks[i] ? <CheckSquare size={16} className="mt-0.5 shrink-0 text-ok" /> : <Square size={16} className="mt-0.5 shrink-0 text-ink-400" />}
-                  <span className={checks[i] ? "text-ink-400 line-through decoration-ink-600" : "text-ink-200"}>{o}</span>
+                <li key={o} className="flex gap-2.5" aria-current={i === currentGoal ? "step" : undefined}>
+                  {checks[i] ? (
+                    <CheckSquare size={16} className="mt-0.5 shrink-0 text-ok" aria-label="Klaret" />
+                  ) : (
+                    <Square size={16} className={`mt-0.5 shrink-0 ${i === currentGoal ? "text-signal-400" : "text-ink-400"}`} aria-label="Ikke klaret" />
+                  )}
+                  <span className={checks[i] ? "text-ink-400 line-through decoration-ink-600" : i === currentGoal ? "font-medium text-ink-50" : "text-ink-200"}>{o}</span>
                 </li>
               ))}
             </ul>
@@ -141,7 +229,7 @@ export default function OverviewPage() {
                   const item = data.items.find((x) => x.code === code);
                   return (
                     <li key={i}>
-                      <button onClick={() => item && ui.openItem(item.id)} className="flex w-full items-start gap-2 px-4 py-2.5 text-left text-[13px] text-ink-200 hover:bg-ink-800">
+                      <button onClick={() => item && ui.openItem(item.id)} className="focus-ring flex min-h-10 w-full items-start gap-2 px-4 py-2.5 text-left text-[13px] text-ink-200 hover:bg-ink-800">
                         <ArrowRight size={13} className="mt-0.5 shrink-0 text-signal-400" />
                         <span className="flex-1">{u.text.replace("Nyt materiale tilføjet: ", "")}</span>
                         <span className="shrink-0 font-mono text-[10px] text-ink-400">{relativeTime(u.at)}</span>

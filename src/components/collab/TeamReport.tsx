@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Crown, Send, Vote, Users } from "lucide-react";
+import { Check, Clock, Crown, Send, Vote, Users } from "lucide-react";
 import { useRoom } from "@/lib/collab/RoomProvider";
 import { majority, useLeader, useVotes } from "@/lib/collab/team";
 import type { TeamReportData, VoteData } from "@/lib/collab/types";
@@ -144,17 +144,73 @@ export function TeamVotePanel({
     room.upsert<TeamReportData>("teamReport", "final", { report, submittedBy: room.me.name, votes: votes.length });
   };
 
+  const questions = data.report.questions ?? [];
+  const missing = [
+    !draft.culprit && "gerningsperson",
+    !draft.motive && "motiv",
+    !draft.method && "fremgangsmåde",
+    ...questions.filter((q) => !draft.answers[q.id]).map((q) => q.short.toLowerCase()),
+    !draft.decisive && "afgørende bevis",
+    draft.supporting.length === 0 && "øvrige beviser",
+  ].filter(Boolean) as string[];
+
+  // Everyone in the room right now, with their vote status – the leader needs to see who is missing.
+  const members = [
+    { id: room.me.id, label: "Dig" },
+    ...room.peers.map((p) => ({ id: p.id, label: p.name })),
+  ].map((m) => ({ ...m, voted: voterIds.has(m.id), leader: lead.leader?.investigatorId === m.id }));
+  const myStep = !mine ? 1 : !lead.isLeader ? 2 : 3;
+
   return (
     <Panel data-testid="team-vote">
-      <PanelHeader title="Holdets afstemning" icon={<Users size={13} />} />
+      <PanelHeader title="Holdets afstemning" icon={<Users size={13} />} meta={`${votes.length} stemme${votes.length === 1 ? "" : "r"}`} />
       <div className="space-y-4 p-4 text-sm">
+        <ol className="space-y-1.5 text-xs" aria-label="Sådan afleverer holdet">
+          {[
+            "Udfyld rapporten med dit eget bud.",
+            "Afgiv din stemme.",
+            lead.isLeader ? "Du er leder: Udfyld med flertallet, ret til, og indsend." : "Lederen indsender én rapport for hele holdet.",
+          ].map((t, i) => (
+            <li key={t} className={cx("flex items-start gap-2", i + 1 === myStep ? "text-ink-100" : "text-ink-400")}>
+              <span
+                className={cx(
+                  "grid h-4 w-4 shrink-0 place-items-center rounded-full font-mono text-[10px]",
+                  i + 1 < myStep ? "bg-ok/20 text-ok" : i + 1 === myStep ? "bg-signal-600 text-white" : "bg-ink-750 text-ink-400",
+                )}
+              >
+                {i + 1 < myStep ? <Check size={10} /> : i + 1}
+              </span>
+              {t}
+            </li>
+          ))}
+        </ol>
+
         <div>
           <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase">
-            Gerningsperson
+            Hvem har stemt
             <span className="font-normal tracking-normal normal-case">
-              {votes.length} stemme{votes.length === 1 ? "" : "r"} · {onlineVoted}/{onlineIds.size} online har stemt
+              {onlineVoted}/{onlineIds.size} online
             </span>
           </div>
+          <ul className="flex flex-wrap gap-1.5" data-testid="voter-status">
+            {members.map((m) => (
+              <li
+                key={m.id}
+                className={cx(
+                  "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px]",
+                  m.voted ? "border-ok/40 bg-ok/10 text-ok" : "border-ink-600 text-ink-300",
+                )}
+              >
+                {m.voted ? <Check size={11} aria-label="har stemt" /> : <Clock size={11} aria-label="mangler at stemme" />}
+                {m.label}
+                {m.leader && <Crown size={11} className="text-amber-cf" aria-label="leder" />}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <div className="mb-1.5 text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase">Stemmer på gerningsperson</div>
           {votes.length === 0 ? (
             <p className="text-xs text-ink-400">Ingen har stemt endnu.</p>
           ) : (
@@ -181,7 +237,8 @@ export function TeamVotePanel({
 
         <div className="space-y-2">
           <Button
-            className="w-full"
+            className="min-h-11 w-full"
+            variant={mine && !voteChanged ? "secondary" : "primary"}
             disabled={!draft.culprit || (!!mine && !voteChanged)}
             onClick={() => {
               cast(vote);
@@ -192,14 +249,15 @@ export function TeamVotePanel({
           >
             <Vote size={15} /> {justVoted ? "Stemme afgivet" : mine ? (voteChanged ? "Opdatér min stemme" : "Du har stemt") : "Afgiv stemme"}
           </Button>
+          {!draft.culprit && <p className="text-[11px] text-ink-400">Vælg mindst en gerningsperson (punkt 1) for at stemme.</p>}
+          {mine && voteChanged && <p className="text-[11px] text-amber-cf">Du har ændret rapporten siden din stemme. Opdatér den, så holdet ser dit nye bud.</p>}
           {mine && (
-            <button onClick={withdraw} className="w-full text-center text-[11px] text-ink-400 hover:text-ink-300">
+            <button onClick={withdraw} className="focus-ring min-h-9 w-full rounded text-center text-[11px] text-ink-400 hover:text-ink-300">
               Træk min stemme tilbage
             </button>
           )}
-          {!draft.culprit && <p className="text-[11px] text-ink-400">Vælg mindst en gerningsperson for at stemme.</p>}
           {votes.length > 0 && (
-            <Button variant="ghost" className="w-full border-ink-700 text-xs" onClick={() => onApply(top)} data-testid="apply-majority">
+            <Button variant="ghost" className="min-h-10 w-full border-ink-700 text-xs" onClick={() => onApply(top)} data-testid="apply-majority">
               Udfyld med holdets flertal
             </Button>
           )}
@@ -208,20 +266,21 @@ export function TeamVotePanel({
         <div className="border-t border-ink-700 pt-4">
           {lead.isLeader ? (
             !confirming ? (
-              <Button variant="primary" className="w-full" disabled={!complete || !allVoted} onClick={() => setConfirming(true)} data-testid="submit-team">
+              <Button variant="primary" className="min-h-11 w-full" disabled={!complete || !allVoted} onClick={() => setConfirming(true)} data-testid="submit-team">
                 <Crown size={15} /> Indsend holdets rapport
               </Button>
             ) : (
-              <div className="space-y-2 animate-fade-in">
+              <div className="space-y-2 rounded-md border border-amber-cf/40 bg-amber-cf/5 p-3 animate-fade-in" role="alertdialog" aria-label="Bekræft holdets rapport">
+                <p className="text-sm font-semibold text-ink-50">Indsend for hele holdet?</p>
                 {top.culprit && draft.culprit !== top.culprit && (
                   <p className="text-xs text-signal-300">Rapporten peger på {name(draft.culprit)}, men flertallet stemte på {name(top.culprit)}.</p>
                 )}
-                <p className="text-xs text-amber-cf">Sagen lukkes for hele holdet, og rapporten kan ikke ændres.</p>
+                <p className="text-xs text-amber-cf">Sagen lukkes for alle på holdet, og rapporten kan ikke ændres bagefter.</p>
                 <div className="flex gap-2">
-                  <Button variant="primary" className="flex-1" disabled={!allVoted} onClick={submitTeam} data-testid="confirm-team">
+                  <Button variant="primary" className="min-h-11 flex-1" disabled={!allVoted} onClick={submitTeam} data-testid="confirm-team">
                     <Send size={14} /> Ja, indsend
                   </Button>
-                  <Button variant="ghost" onClick={() => setConfirming(false)}>
+                  <Button variant="ghost" className="min-h-11" onClick={() => setConfirming(false)}>
                     Annullér
                   </Button>
                 </div>
@@ -231,11 +290,15 @@ export function TeamVotePanel({
             <p className={cx("flex items-start gap-2 text-xs", lead.leader ? "text-ink-400" : "text-amber-cf")}>
               <Crown size={13} className="mt-0.5 shrink-0" />
               {lead.leader
-                ? `${lead.leader.name} er holdets leder og afleverer rapporten med det, I er blevet enige om.`
+                ? `${lead.leader.name} er leder og indsender rapporten for holdet. Du skal bare stemme.`
                 : "Holdet har ingen leder. Åbn Hold i topbjælken for at blive leder."}
             </p>
           )}
-          {lead.isLeader && !complete && <p className="mt-2 text-[11px] text-ink-400">Udfyld alle punkter – fx med holdets flertal – før du indsender.</p>}
+          {lead.isLeader && !complete && (
+            <p className="mt-2 text-[11px] text-ink-300">
+              Mangler i rapporten: <span className="text-amber-cf">{missing.join(", ")}</span>. Tryk evt. “Udfyld med holdets flertal”.
+            </p>
+          )}
           {lead.isLeader && !allVoted && (
             <p className="mt-2 text-[11px] text-amber-cf" data-testid="waiting-votes">
               Venter på stemme fra {waitingFor.join(", ")}. Alle online skal stemme, før rapporten kan indsendes.

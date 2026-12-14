@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
-  ArrowLeft, Building2, Cctv, Clock, FileText, Info, LayoutGrid, Link2, MapPin, Navigation, Plus, Trash2, Users, X,
+  ArrowLeft, Building2, Check, Cctv, Clock, FileText, Info, LayoutGrid, Link2, MapPin, Navigation, Plus, Trash2, Users, X,
 } from "lucide-react";
 import type { CaseData } from "@/types/case";
 import type { CaseLocation, LngLat, MarkerKind } from "@/types/geo";
@@ -32,8 +32,8 @@ export interface DetailActions {
 function Header({ kind, title, badge, onBack }: { kind: MarkerKind; title: string; badge: React.ReactNode; onBack: () => void }) {
   return (
     <div className="border-b border-ink-700 p-4">
-      <button onClick={onBack} className="focus-ring mb-3 flex items-center gap-1 rounded text-xs text-ink-400 hover:text-ink-100">
-        <ArrowLeft size={13} /> Tilbage
+      <button onClick={onBack} className="focus-ring -mt-1 -ml-1 mb-2 flex min-h-9 items-center gap-1 rounded px-1 text-xs text-ink-300 hover:text-ink-100">
+        <ArrowLeft size={14} /> Tilbage
       </button>
       <div className="flex items-start gap-2.5">
         <span className="mt-1 h-3.5 w-3.5 shrink-0 rounded-full border-2" style={{ background: MARKER_COLORS[kind].fill, borderColor: MARKER_COLORS[kind].ring }} />
@@ -60,14 +60,14 @@ function Section({ title, icon, children }: { title: string; icon: React.ReactNo
 function ActionRow({ a }: { a: DetailActions }) {
   return (
     <div className="grid grid-cols-3 gap-1.5 border-b border-ink-800 px-4 py-3">
-      <Button className="px-2 py-1.5 text-xs" onClick={a.onRouteFrom}>
+      <Button className="min-h-10 px-2 py-1.5 text-xs" onClick={a.onRouteFrom}>
         <Navigation size={13} /> Rute herfra
       </Button>
-      <Button className="px-2 py-1.5 text-xs" onClick={a.onRouteTo}>
+      <Button className="min-h-10 px-2 py-1.5 text-xs" onClick={a.onRouteTo}>
         <MapPin size={13} /> Rute hertil
       </Button>
-      <Button className="px-2 py-1.5 text-xs" onClick={a.onAddToBoard} disabled={a.onBoard}>
-        <LayoutGrid size={13} /> {a.onBoard ? "På tavlen" : "Til tavle"}
+      <Button className="min-h-10 px-2 py-1.5 text-xs" onClick={a.onAddToBoard} disabled={a.onBoard} title="Læg stedet på efterforskningstavlen">
+        {a.onBoard ? <Check size={13} /> : <LayoutGrid size={13} />} {a.onBoard ? "På tavlen" : "Til tavle"}
       </Button>
     </div>
   );
@@ -333,7 +333,7 @@ export function MarkerDetails({ id, data, discovered, a }: { id: string; data: C
               role="radio"
               aria-checked={m.kind === k}
               onClick={() => save({ kind: k })}
-              className={cx("focus-ring flex items-center gap-1.5 rounded-[4px] border px-2 py-1 text-[11px]", m.kind === k ? "border-ink-300 bg-ink-750 text-ink-50" : "border-ink-700 text-ink-300 hover:border-ink-500")}
+              className={cx("focus-ring flex items-center gap-1.5 rounded-[4px] border px-2 py-1 text-[11px] pointer-coarse:min-h-9", m.kind === k ? "border-ink-300 bg-ink-750 text-ink-50" : "border-ink-700 text-ink-300 hover:border-ink-500")}
             >
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: MARKER_COLORS[k].fill }} />
               {MARKER_COLORS[k].label}
@@ -445,10 +445,10 @@ export function ResultDetails({ place, onAdd, a }: { place: RealPlace; onAdd: ()
           <Plus size={14} /> Tilføj til efterforskningen
         </Button>
         <div className="grid grid-cols-2 gap-1.5">
-          <Button className="px-2 py-1.5 text-xs" onClick={a.onRouteFrom}>
+          <Button className="min-h-10 px-2 py-1.5 text-xs" onClick={a.onRouteFrom}>
             <Navigation size={13} /> Rute herfra
           </Button>
-          <Button className="px-2 py-1.5 text-xs" onClick={a.onRouteTo}>
+          <Button className="min-h-10 px-2 py-1.5 text-xs" onClick={a.onRouteTo}>
             <MapPin size={13} /> Rute hertil
           </Button>
         </div>

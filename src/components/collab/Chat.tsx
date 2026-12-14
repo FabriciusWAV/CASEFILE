@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Crown, FileText, LayoutGrid, MapPin, MessagesSquare, Send, Trash2, X } from "lucide-react";
 import { useRoom } from "@/lib/collab/RoomProvider";
 import { MAX_CHAT, splitCodes, useChat, useComments, useLeader, type ChatMessage } from "@/lib/collab/team";
@@ -53,7 +54,7 @@ function Message({ m, showRef, onDelete }: { m: ChatMessage; showRef: boolean; o
           <span className="font-semibold text-ink-200">{mine ? "Dig" : m.authorName}</span>
           <span className="font-mono text-ink-400">{time(m.updatedAt)}</span>
           {mine && onDelete && (
-            <button onClick={onDelete} aria-label="Slet besked" className="ml-auto text-ink-400 opacity-0 group-hover:opacity-100 hover:text-signal-300">
+            <button onClick={onDelete} aria-label="Slet besked" className="focus-ring -my-1 ml-auto grid h-7 w-7 place-items-center rounded text-ink-400 opacity-0 group-hover:opacity-100 hover:text-signal-300 focus-visible:opacity-100 pointer-coarse:opacity-100">
               <Trash2 size={12} />
             </button>
           )}
@@ -146,7 +147,7 @@ export function TeamButton() {
         }}
         data-testid="team-button"
         aria-label={unread ? `Holdchat, ${unread} ulæste` : "Holdchat"}
-        className="focus-ring relative flex items-center gap-1.5 rounded-[4px] border border-ink-700 px-2 py-1 text-ink-200 hover:border-ink-500"
+        className="focus-ring relative flex min-h-9 items-center gap-1.5 rounded-[4px] border border-ink-700 px-2.5 py-1 text-ink-200 hover:border-ink-500"
       >
         <MessagesSquare size={14} /> <span className="hidden sm:inline">Hold</span>
         {unread > 0 && (
@@ -155,14 +156,16 @@ export function TeamButton() {
           </span>
         )}
       </button>
-      {open && (
+      {open &&
+        createPortal(
         <TeamPanel
           onClose={() => {
             markRead();
             setOpen(false);
           }}
-        />
-      )}
+        />,
+          document.body,
+        )}
     </>
   );
 }
@@ -196,11 +199,11 @@ function TeamPanel({ onClose }: { onClose: () => void }) {
         className="flex h-full w-full max-w-sm flex-col border-l border-ink-700 bg-ink-900 shadow-2xl animate-fade-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-ink-700 px-4 py-3">
+        <div className="flex items-center justify-between border-b border-ink-700 px-4 py-1.5">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-ink-50">
             <MessagesSquare size={16} className="text-signal-400" /> Holdet · rum {room.code?.toUpperCase()}
           </h2>
-          <button onClick={onClose} aria-label="Luk" className="focus-ring rounded text-ink-400 hover:text-ink-100">
+          <button onClick={onClose} aria-label="Luk" className="focus-ring -mr-2 grid h-10 w-10 place-items-center rounded text-ink-400 hover:text-ink-100">
             <X size={18} />
           </button>
         </div>
@@ -248,8 +251,9 @@ function TeamPanel({ onClose }: { onClose: () => void }) {
 
         <ul ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-3" data-testid="chat-list">
           {messages.length === 0 && (
-            <li className="py-8 text-center text-xs text-ink-400">
-              Ingen beskeder endnu. Skriv fx »Se E-20 – bilen kørte nordpå kl. 22.21«: koder som E-20 bliver til links.
+            <li className="py-8 text-center text-xs leading-relaxed text-ink-400">
+              <span className="block text-[13px] text-ink-200">Ingen beskeder endnu.</span>
+              Del et fund med holdet. Skriv en kode som E-20, så bliver den et link, kollegerne kan trykke på.
             </li>
           )}
           {messages.map((m) => (
