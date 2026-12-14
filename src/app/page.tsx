@@ -56,7 +56,7 @@ export default function Dashboard() {
           <Stat label="Afsluttede sager" value={ready ? closed.length : "–"} sub={`${closed.filter((r) => r.progress.score?.solved).length} opklaret`} icon={<Archive size={14} />} />
           <Stat label="Samlet spilletid" value={ready ? formatDuration(totalTime) : "–"} sub="Registreres, mens sagen er åben" icon={<Clock size={14} />} />
           <Stat
-            label="Efterforskningsstatus"
+            label="Fremskridt"
             value={ready ? `${rows.length ? Math.round(rows.reduce((n, r) => n + investigationProgress(r.data, r.progress).percent, 0) / rows.length) : 0}%` : "–"}
             sub="Materiale og afhøringer gennemgået"
             icon={<Gauge size={14} />}
@@ -67,7 +67,7 @@ export default function Dashboard() {
           <section>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-[11px] font-semibold tracking-[0.18em] text-ink-300 uppercase">Tilgængelige sager</h2>
-              <span className="text-xs text-ink-500">{CASES.length} {CASES.length === 1 ? "sag" : "sager"} i pre-alpha</span>
+              <span className="text-xs text-ink-400">{CASES.length} {CASES.length === 1 ? "sag" : "sager"} i pre-alpha</span>
             </div>
             {rows.map(({ data, progress }) => {
               const p = investigationProgress(data, progress);
@@ -76,7 +76,7 @@ export default function Dashboard() {
                 <Panel key={data.meta.id} className="overflow-hidden">
                   <div className="grid md:grid-cols-[1.15fr_1fr]">
                     <Link href={href} className="group relative block overflow-hidden border-b border-ink-700 md:border-r md:border-b-0" aria-label={`Åbn ${data.meta.title}`}>
-                      <Scene id={data.meta.cover} className="aspect-[16/10] h-full w-full transition-transform duration-700 group-hover:scale-[1.03]" />
+                      <Scene id={data.meta.cover} priority sizes="(min-width: 768px) 50vw, 100vw" className="aspect-[16/10] h-full w-full transition-transform duration-700 group-hover:scale-[1.03]" />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                       <div className="absolute bottom-4 left-4">
                         <div className="font-mono text-[11px] tracking-[0.2em] text-signal-400">{data.meta.number}</div>
@@ -145,7 +145,7 @@ export default function Dashboard() {
               );
             })}
             <div className="mt-4 flex items-start gap-3 rounded-md border border-ink-800 bg-ink-900/60 p-4 text-xs leading-relaxed text-ink-400">
-              <ShieldAlert size={16} className="mt-0.5 shrink-0 text-ink-500" />
+              <ShieldAlert size={16} className="mt-0.5 shrink-0 text-ink-400" />
               Alle personer, virksomheder og hændelser i CASEFILE er fiktive. Ligheder med virkelige personer er tilfældige.
             </div>
           </section>
@@ -154,7 +154,7 @@ export default function Dashboard() {
             <Panel className="h-full">
               <PanelHeader title="Seneste aktiviteter" icon={<Activity size={13} />} />
               {!ready ? null : activity.length === 0 ? (
-                <div className="p-6 text-center text-sm text-ink-500">Ingen aktivitet endnu. Start en efterforskning for at komme i gang.</div>
+                <div className="p-6 text-center text-sm text-ink-400">Ingen aktivitet endnu. Start en efterforskning for at komme i gang.</div>
               ) : (
                 <ol className="divide-y divide-ink-800">
                   {activity.map((a, i) => (
@@ -162,7 +162,7 @@ export default function Dashboard() {
                       <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${a.type === "unlock" ? "bg-signal-500" : a.type === "report" ? "bg-ok" : "bg-ink-500"}`} />
                       <div className="min-w-0">
                         <div className="text-[13px] leading-snug text-ink-200">{a.text}</div>
-                        <div className="mt-0.5 font-mono text-[10.5px] text-ink-500">
+                        <div className="mt-0.5 font-mono text-[10.5px] text-ink-400">
                           {a.caseNo} · {relativeTime(a.at)}
                         </div>
                       </div>
@@ -181,7 +181,7 @@ export default function Dashboard() {
 function Fact({ label, value, icon }: { label: string; value: React.ReactNode; icon?: React.ReactNode }) {
   return (
     <div>
-      <dt className="flex items-center gap-1 text-[10px] font-semibold tracking-[0.14em] text-ink-500 uppercase">
+      <dt className="flex items-center gap-1 text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase">
         {icon}
         {label}
       </dt>

@@ -32,6 +32,7 @@ Lokalt: `GITHUB_PAGES=true NEXT_BASE_PATH=/CASEFILE npm run build`.
 | `npm run validate:case` | Kontrollerer sagsdata: alle referencer findes, og alle spor og spørgsmål kan nås af en spiller |
 | `npm run case:report -- case-002` | Sagsrapport: oplåsningslag, nøglebeviser og deres dybde, materiale uden for løsningen, sagsprofil |
 | `npm run case:new -- 003 "Titel" "By"` | Opretter et skelet til en ny sag og registrerer den |
+| `npm run media:variants` | Laver de små billedvarianter (`<id>-sm.webp`) til alle billeder i manifestet |
 
 ## Funktioner
 
@@ -129,7 +130,7 @@ Regler for nye billeder:
   referencebillede (`medias` med rollen `image_references`), samme ansigt, frisure, skæg og tøjstil. Udtrykket må gerne skifte (vred, glad, træt) – personen skal bare ligne sig selv.
   Tjek resultatet side om side med portrættet, før det tages i brug.
 - Billedet skal matche sagens spor (fx glasskår udenfor terrassedøren, våde skuldre på gallafotoet kl. 23:21).
-- Gem som webp (portrætter 640 px, scener 1344 px, kortsteder 1024 px brede) i `public/media/portraits/<id>.webp`, `public/media/scenes/<id>.webp` eller `public/media/locations/<loc-id>.webp`, og tilføj id'et i manifestet.
+- Gem som webp (portrætter 640 px, scener 1344 px, kortsteder 1024 px brede) i `public/media/portraits/<id>.webp`, `public/media/scenes/<id>.webp` eller `public/media/locations/<loc-id>.webp`, tilføj id'et i manifestet, og kør `npm run media:variants`, som laver de mindre varianter, browseren henter på små skærme.
 
 ## Ny sag
 

@@ -19,6 +19,11 @@ export function scenePhoto(id: SceneId): string | null {
   return scenes.has(id) ? `${base}/media/scenes/${id}.webp` : null;
 }
 
+/** Responsive srcset for a photo path from the functions above (small variant: <id>-sm.webp, see npm run media:variants). */
+export function photoSrcSet(src: string, smallWidth: number, fullWidth: number): string {
+  return `${src.replace(/\.webp$/, "-sm.webp")} ${smallWidth}w, ${src} ${fullWidth}w`;
+}
+
 /** Establishing shot of a map location (case location id, e.g. "loc-hotel"). */
 export function locationPhoto(id: string): string | null {
   return locations.has(id) ? `${base}/media/locations/${id}.webp` : null;

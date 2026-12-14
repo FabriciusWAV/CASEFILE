@@ -32,7 +32,7 @@ export function AccountChip() {
       ) : (
         <UserRound size={12} />
       )}
-      {account ? <span className="max-w-[140px] truncate">{account.name || account.email}</span> : "Log ind · Gem i skyen"}
+      {account ? <span className="max-w-[140px] truncate">{account.name || account.email}</span> : <>Log ind<span className="hidden sm:inline"> · Gem i skyen</span></>}
     </Link>
   );
 }

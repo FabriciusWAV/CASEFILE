@@ -149,14 +149,14 @@ export function TeamVotePanel({
       <PanelHeader title="Holdets afstemning" icon={<Users size={13} />} />
       <div className="space-y-4 p-4 text-sm">
         <div>
-          <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold tracking-[0.14em] text-ink-500 uppercase">
+          <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase">
             Gerningsperson
             <span className="font-normal tracking-normal normal-case">
               {votes.length} stemme{votes.length === 1 ? "" : "r"} · {onlineVoted}/{onlineIds.size} online har stemt
             </span>
           </div>
           {votes.length === 0 ? (
-            <p className="text-xs text-ink-500">Ingen har stemt endnu.</p>
+            <p className="text-xs text-ink-400">Ingen har stemt endnu.</p>
           ) : (
             <ul className="space-y-1.5" data-testid="vote-tally">
               {data.suspects
@@ -172,7 +172,7 @@ export function TeamVotePanel({
                     <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-ink-800">
                       <div className="h-full bg-signal-500" style={{ width: `${(voters.length / votes.length) * 100}%` }} />
                     </div>
-                    <div className="mt-0.5 truncate text-[11px] text-ink-500">{voters.map((v) => (v.author === room.me.id ? "dig" : v.authorName)).join(", ")}</div>
+                    <div className="mt-0.5 truncate text-[11px] text-ink-400">{voters.map((v) => (v.author === room.me.id ? "dig" : v.authorName)).join(", ")}</div>
                   </li>
                 ))}
             </ul>
@@ -193,11 +193,11 @@ export function TeamVotePanel({
             <Vote size={15} /> {justVoted ? "Stemme afgivet" : mine ? (voteChanged ? "Opdatér min stemme" : "Du har stemt") : "Afgiv stemme"}
           </Button>
           {mine && (
-            <button onClick={withdraw} className="w-full text-center text-[11px] text-ink-500 hover:text-ink-300">
+            <button onClick={withdraw} className="w-full text-center text-[11px] text-ink-400 hover:text-ink-300">
               Træk min stemme tilbage
             </button>
           )}
-          {!draft.culprit && <p className="text-[11px] text-ink-500">Vælg mindst en gerningsperson for at stemme.</p>}
+          {!draft.culprit && <p className="text-[11px] text-ink-400">Vælg mindst en gerningsperson for at stemme.</p>}
           {votes.length > 0 && (
             <Button variant="ghost" className="w-full border-ink-700 text-xs" onClick={() => onApply(top)} data-testid="apply-majority">
               Udfyld med holdets flertal
@@ -235,7 +235,7 @@ export function TeamVotePanel({
                 : "Holdet har ingen leder. Åbn Hold i topbjælken for at blive leder."}
             </p>
           )}
-          {lead.isLeader && !complete && <p className="mt-2 text-[11px] text-ink-500">Udfyld alle punkter – fx med holdets flertal – før du indsender.</p>}
+          {lead.isLeader && !complete && <p className="mt-2 text-[11px] text-ink-400">Udfyld alle punkter – fx med holdets flertal – før du indsender.</p>}
           {lead.isLeader && !allVoted && (
             <p className="mt-2 text-[11px] text-amber-cf" data-testid="waiting-votes">
               Venter på stemme fra {waitingFor.join(", ")}. Alle online skal stemme, før rapporten kan indsendes.

@@ -22,7 +22,7 @@ export default function VictimPage() {
             <dl className="divide-y divide-ink-800 border-t border-ink-700 text-sm">
               {v.personal.map(([k, val]) => (
                 <div key={k} className="px-4 py-2.5">
-                  <dt className="text-[10px] font-semibold tracking-[0.14em] text-ink-500 uppercase">{k}</dt>
+                  <dt className="text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase">{k}</dt>
                   <dd className="mt-0.5 text-ink-100">{val}</dd>
                 </div>
               ))}
@@ -53,7 +53,7 @@ export default function VictimPage() {
           <Panel>
             <PanelHeader title="Sidste kendte bevægelser" icon={<Activity size={13} />} meta="Fredag 6. november" />
             <ol className="relative space-y-4 p-5 pl-8">
-              <span className="absolute top-6 bottom-6 left-[19px] w-px bg-ink-700" />
+              <li aria-hidden className="absolute top-6 bottom-6 left-[19px] w-px list-none bg-ink-700" />
               {v.lastKnown.map((l) => {
                 const [time, ...rest] = l.split(" — ");
                 return (

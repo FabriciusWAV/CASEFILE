@@ -2,13 +2,17 @@
 
 import { useId } from "react";
 import type { SceneId } from "@/types/case";
-import { scenePhoto } from "@/lib/media";
+import { photoSrcSet, scenePhoto } from "@/lib/media";
 
 /**
  * Procedurally drawn evidence imagery (SVG). Rendered with film grain,
  * vignette and flash falloff so it reads as photographic material.
  */
-export function Scene({ id, className = "" }: { id: SceneId; className?: string }) {
+/**
+ * @param sizes   rendered width hint for the browser's srcset choice (thumbnails pass e.g. "320px")
+ * @param priority load eagerly with high priority – for the page's main (LCP) image
+ */
+export function Scene({ id, className = "", sizes = "(min-width: 1024px) 60vw, 100vw", priority = false }: { id: SceneId; className?: string; sizes?: string; priority?: boolean }) {
   const uid = useId().replace(/:/g, "");
   const grain = `g${uid}`;
   const vig = `v${uid}`;
@@ -21,8 +25,11 @@ export function Scene({ id, className = "" }: { id: SceneId; className?: string 
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp */}
         <img
           src={photo}
-          alt={id}
-          loading="lazy"
+          srcSet={photoSrcSet(photo, 672, 1344)}
+          sizes={sizes}
+          alt=""
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
           style={mono ? { filter: "grayscale(1) contrast(1.15)" } : undefined}

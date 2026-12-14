@@ -42,7 +42,7 @@ export function ItemCard({
       {!compact && (
         <div className="relative aspect-[16/9] overflow-hidden border-b border-ink-700 bg-ink-900">
           {item.thumbnail ? (
-            <Scene id={item.thumbnail} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+            <Scene id={item.thumbnail} sizes="(min-width: 768px) 320px, 50vw" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
           ) : (
             <div className="grid-bg flex h-full w-full items-center justify-center">
               <div className={cx("paper flex h-[78%] w-[52%] flex-col gap-1.5 rounded-[2px] p-3", item.kind === "evidence" && "w-[44%]")}>
@@ -72,7 +72,7 @@ export function ItemCard({
         </div>
         <div className="text-sm font-medium leading-snug text-ink-50">{item.title}</div>
         <div className="line-clamp-2 text-xs leading-relaxed text-ink-400">{item.summary}</div>
-        <div className="mt-auto pt-1 font-mono text-[10.5px] text-ink-500">{item.datetime}</div>
+        <div className="mt-auto pt-1 font-mono text-[10.5px] text-ink-400">{item.datetime}</div>
       </div>
     </button>
   );
@@ -81,8 +81,8 @@ export function ItemCard({
 export function LockedCard({ label }: { label: string }) {
   return (
     <div className="flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-md border border-dashed border-ink-700 bg-ink-900/50 p-4 text-center">
-      <Lock size={16} className="text-ink-600" />
-      <div className="text-xs text-ink-500">{label}</div>
+      <Lock size={16} className="text-ink-400" />
+      <div className="text-xs text-ink-400">{label}</div>
     </div>
   );
 }

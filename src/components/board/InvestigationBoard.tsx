@@ -300,7 +300,7 @@ export function InvestigationBoard({ data, board: saved, discovered, flags, plac
                   >
                     <span className="w-9 shrink-0 font-mono text-[10px] text-signal-400">{i.code}</span>
                     <span className="flex-1 truncate">{i.title}</span>
-                    {!added && <Plus size={13} className="text-ink-500" />}
+                    {!added && <Plus size={13} className="text-ink-400" />}
                   </button>
                 );
               })
@@ -315,9 +315,9 @@ export function InvestigationBoard({ data, board: saved, discovered, flags, plac
                   >
                     <span className="flex-1">
                       <span className="block text-ink-100">{p.name}</span>
-                      <span className="text-ink-500">{p.role}</span>
+                      <span className="text-ink-400">{p.role}</span>
                     </span>
-                    {!added && <Plus size={13} className="text-ink-500" />}
+                    {!added && <Plus size={13} className="text-ink-400" />}
                   </button>
                 );
               })}
@@ -550,7 +550,7 @@ function NodeCard({
     body = (
       <div className="bg-[#f4f1ea] p-2 pb-2.5 text-paper-ink shadow-[0_8px_20px_rgba(0,0,0,0.55)]">
         {item.thumbnail ? (
-          <Scene id={item.thumbnail} className="aspect-[4/3] w-full" />
+          <Scene id={item.thumbnail} className="aspect-[4/3] w-full" sizes="240px" />
         ) : (
           <div className="flex aspect-[4/3] w-full flex-col gap-1 bg-paper p-2.5">
             <div className="h-1.5 w-2/3 bg-paper-ink/40" />
@@ -689,37 +689,37 @@ function PlacesPalette({
   const row = "mb-1 flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs text-ink-200 hover:bg-ink-800 disabled:opacity-35";
   return (
     <div>
-      <div className="px-2 pt-1 pb-1 text-[10px] tracking-widest text-ink-500 uppercase">Sagssteder</div>
+      <div className="px-2 pt-1 pb-1 text-[10px] tracking-widest text-ink-400 uppercase">Sagssteder</div>
       {locations.map((l) => {
         const added = onBoard.has(`location:${l.id}`);
         return (
           <button key={l.id} disabled={added} className={row} onClick={() => onAdd({ type: "location", refId: l.id, origin: "case", text: l.name, subtitle: l.caseAddress }, l.name)}>
             <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: MARKER_COLORS[l.kind].fill }} />
             <span className="flex-1 truncate">{l.name}</span>
-            {!added && <Plus size={13} className="text-ink-500" />}
+            {!added && <Plus size={13} className="text-ink-400" />}
           </button>
         );
       })}
-      <div className="px-2 pt-3 pb-1 text-[10px] tracking-widest text-ink-500 uppercase">Fra kortet</div>
-      {places.length === 0 && <p className="px-2 pb-1 text-[11px] text-ink-500">Tilføj steder fra efterforskningskortet for at bruge dem her.</p>}
+      <div className="px-2 pt-3 pb-1 text-[10px] tracking-widest text-ink-400 uppercase">Fra kortet</div>
+      {places.length === 0 && <p className="px-2 pb-1 text-[11px] text-ink-400">Tilføj steder fra efterforskningskortet for at bruge dem her.</p>}
       {places.map((p) => {
         const added = onBoard.has(`location:${p.id}`);
         return (
           <button key={p.id} disabled={added} className={row} onClick={() => onAdd({ type: "location", refId: p.id, origin: p.origin, text: p.name, subtitle: p.subtitle }, p.name)}>
             <MapPin size={12} className="shrink-0 text-ink-400" />
             <span className="flex-1 truncate">{p.name}</span>
-            {!added && <Plus size={13} className="text-ink-500" />}
+            {!added && <Plus size={13} className="text-ink-400" />}
           </button>
         );
       })}
-      <div className="px-2 pt-3 pb-1 text-[10px] tracking-widest text-ink-500 uppercase">Hændelser</div>
+      <div className="px-2 pt-3 pb-1 text-[10px] tracking-widest text-ink-400 uppercase">Hændelser</div>
       {events.map((e) => {
         const added = onBoard.has(`event:${e.id}`);
         return (
           <button key={e.id} disabled={added} className={row} onClick={() => onAdd({ type: "event", refId: e.id, text: e.title }, e.title)}>
             <span className="w-10 shrink-0 font-mono text-[10px] text-sky-300">{formatEventTime(e.at)}</span>
             <span className="flex-1 truncate">{e.title}</span>
-            {!added && <Plus size={13} className="text-ink-500" />}
+            {!added && <Plus size={13} className="text-ink-400" />}
           </button>
         );
       })}

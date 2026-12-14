@@ -51,9 +51,9 @@ function Message({ m, showRef, onDelete }: { m: ChatMessage; showRef: boolean; o
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2 text-[11px]">
           <span className="font-semibold text-ink-200">{mine ? "Dig" : m.authorName}</span>
-          <span className="font-mono text-ink-500">{time(m.updatedAt)}</span>
+          <span className="font-mono text-ink-400">{time(m.updatedAt)}</span>
           {mine && onDelete && (
-            <button onClick={onDelete} aria-label="Slet besked" className="ml-auto text-ink-600 opacity-0 group-hover:opacity-100 hover:text-signal-300">
+            <button onClick={onDelete} aria-label="Slet besked" className="ml-auto text-ink-400 opacity-0 group-hover:opacity-100 hover:text-signal-300">
               <Trash2 size={12} />
             </button>
           )}
@@ -100,7 +100,7 @@ function Composer({ onSend, placeholder, testId }: { onSend: (t: string) => void
         placeholder={placeholder}
         aria-label={placeholder}
         data-testid={testId}
-        className="focus-ring max-h-28 min-h-[38px] min-w-0 flex-1 resize-none rounded-[4px] border border-ink-600 bg-ink-950 px-3 py-2 text-[13px] text-ink-100 placeholder:text-ink-500"
+        className="focus-ring max-h-28 min-h-[38px] min-w-0 flex-1 resize-none rounded-[4px] border border-ink-600 bg-ink-950 px-3 py-2 text-[13px] text-ink-100 placeholder:text-ink-400"
       />
       <Button type="submit" variant="primary" className="h-[38px] px-3" disabled={!text.trim()} aria-label="Send">
         <Send size={14} />
@@ -117,7 +117,7 @@ export function Comments({ target }: { target: ChatRef }) {
   return (
     <div className="space-y-2" data-testid="comments">
       <div className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase">
-        <MessagesSquare size={12} /> Holdets kommentarer {thread.length > 0 && <span className="text-ink-500">({thread.length})</span>}
+        <MessagesSquare size={12} /> Holdets kommentarer {thread.length > 0 && <span className="text-ink-400">({thread.length})</span>}
       </div>
       {thread.length > 0 && (
         <ul className="max-h-56 space-y-2.5 overflow-y-auto pr-1">
@@ -213,15 +213,15 @@ function TeamPanel({ onClose }: { onClose: () => void }) {
                 <li key={p.id} className="flex items-center gap-2 text-[13px] text-ink-200">
                   <span className="h-2.5 w-2.5 rounded-full" style={{ background: p.color }} />
                   <span className="truncate">{p.name}</span>
-                  {p.id === room.me.id && <span className="text-ink-500">(dig)</span>}
-                  {p.view && <span className="truncate text-[11px] text-ink-500">· på {VIEW_LABELS[p.view] ?? p.view}</span>}
+                  {p.id === room.me.id && <span className="text-ink-400">(dig)</span>}
+                  {p.view && <span className="truncate text-[11px] text-ink-400">· på {VIEW_LABELS[p.view] ?? p.view}</span>}
                   <span className="ml-auto flex shrink-0 items-center gap-1.5">
                     {leads ? (
                       <span className="flex items-center gap-1 rounded-[3px] border border-amber-cf/40 bg-amber-cf/10 px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-amber-cf uppercase" data-testid="leader-badge">
                         <Crown size={10} /> Leder
                       </span>
                     ) : (
-                      <span className="text-[10px] tracking-wider text-ink-500 uppercase">Efterforsker</span>
+                      <span className="text-[10px] tracking-wider text-ink-400 uppercase">Efterforsker</span>
                     )}
                     {lead.isLeader && !leads && (
                       <button onClick={() => lead.handOver(p.id, p.name)} className="rounded border border-ink-700 px-1.5 py-0.5 text-[10px] text-ink-300 hover:border-ink-500" data-testid="hand-over">
@@ -241,14 +241,14 @@ function TeamPanel({ onClose }: { onClose: () => void }) {
               </Button>
             </div>
           )}
-          <p className="mt-2 text-[11px] leading-relaxed text-ink-500">
+          <p className="mt-2 text-[11px] leading-relaxed text-ink-400">
             Lederen afleverer holdets slutrapport, når I har stemt. Alle kan efterforske, kommentere og stemme.
           </p>
         </div>
 
         <ul ref={listRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-3" data-testid="chat-list">
           {messages.length === 0 && (
-            <li className="py-8 text-center text-xs text-ink-500">
+            <li className="py-8 text-center text-xs text-ink-400">
               Ingen beskeder endnu. Skriv fx »Se E-20 – bilen kørte nordpå kl. 22:21«: koder som E-20 bliver til links.
             </li>
           )}

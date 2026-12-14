@@ -76,9 +76,9 @@ export function ButtonLink({ variant = "secondary", className, ...rest }: Compon
 export function Stat({ label, value, sub, icon }: { label: string; value: ReactNode; sub?: ReactNode; icon?: ReactNode }) {
   return (
     <Panel className="p-4">
-      <div className="flex items-center justify-between text-[11px] font-semibold tracking-[0.16em] text-ink-400 uppercase">
-        {label}
-        <span className="text-ink-500">{icon}</span>
+      <div className="flex items-start justify-between gap-2 text-[11px] font-semibold tracking-[0.16em] text-ink-400 uppercase">
+        <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{label}</span>
+        <span className="shrink-0 text-ink-400">{icon}</span>
       </div>
       <div className="tabular mt-2 text-2xl font-semibold text-ink-50">{value}</div>
       {sub && <div className="mt-1 text-xs text-ink-400">{sub}</div>}
@@ -97,7 +97,7 @@ export function ProgressBar({ value, className }: { value: number; className?: s
 export function EmptyState({ icon, title, children }: { icon?: ReactNode; title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-md border border-dashed border-ink-700 px-6 py-12 text-center">
-      <div className="mb-3 text-ink-500">{icon}</div>
+      <div className="mb-3 text-ink-400">{icon}</div>
       <div className="text-sm font-medium text-ink-200">{title}</div>
       {children && <div className="mt-1 max-w-md text-sm text-ink-400">{children}</div>}
     </div>

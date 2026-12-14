@@ -128,7 +128,7 @@ export function RoomDialog({ onClose }: { onClose: () => void }) {
                     <li key={p.id} className="flex items-center gap-2 text-[13px] text-ink-200">
                       <span className="h-2.5 w-2.5 rounded-full" style={{ background: p.color }} />
                       {p.name}
-                      {p.id === room.me.id ? <span className="text-ink-500">(dig)</span> : p.view && <span className="text-ink-500">· på {VIEW_LABELS[p.view] ?? p.view}</span>}
+                      {p.id === room.me.id ? <span className="text-ink-400">(dig)</span> : p.view && <span className="text-ink-400">· på {VIEW_LABELS[p.view] ?? p.view}</span>}
                     </li>
                   ))}
                 </ul>
@@ -170,7 +170,7 @@ export function RoomDialog({ onClose }: { onClose: () => void }) {
                   Deltag
                 </Button>
               </form>
-              {!supabaseConfigured && <p className="text-xs text-ink-500">Bemærk: Supabase er ikke konfigureret i denne build, så rum virker kun i denne browser.</p>}
+              {!supabaseConfigured && <p className="text-xs text-ink-400">Bemærk: Supabase er ikke konfigureret i denne build, så rum virker kun i denne browser.</p>}
             </div>
           )}
         </div>

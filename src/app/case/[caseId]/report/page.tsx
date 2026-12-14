@@ -84,7 +84,7 @@ function ReportForm() {
       )}
 
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <Section n={1} title={data.report.culpritTitle ?? "Hvem begik drabet?"}>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               {data.suspects.map((s) => (
@@ -127,7 +127,8 @@ function ReportForm() {
             <select
               value={decisive}
               onChange={(e) => setDecisive(e.target.value)}
-              className="focus-ring w-full rounded border border-ink-600 bg-ink-900 px-3 py-2.5 text-sm text-ink-100"
+              aria-label="Afgørende dokumentation"
+              className="focus-ring w-full min-w-0 max-w-full truncate rounded border border-ink-600 bg-ink-900 px-3 py-2.5 text-sm text-ink-100"
             >
               <option value="">Vælg materiale …</option>
               {items.map((i) => (
@@ -142,7 +143,7 @@ function ReportForm() {
             <div className="mb-2 text-xs text-ink-400 tabular">
               {supporting.length}/{max} valgt
             </div>
-            <div className="grid gap-1.5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {items.map((i) => {
                 const on = supporting.includes(i.id);
                 return (
@@ -151,15 +152,15 @@ function ReportForm() {
                     onClick={() => toggle(i.id)}
                     disabled={!on && supporting.length >= max}
                     className={cx(
-                      "focus-ring flex items-center gap-2.5 rounded-[4px] border px-3 py-2 text-left text-[13px] transition-colors disabled:opacity-35",
+                      "focus-ring flex min-w-0 items-center gap-2.5 rounded-[4px] border px-3 py-2 text-left text-[13px] transition-colors disabled:opacity-35",
                       on ? "border-signal-600 bg-signal-700/20 text-ink-50" : "border-ink-700 bg-ink-900 text-ink-200 hover:border-ink-500",
                     )}
                   >
-                    <span className={cx("grid h-4 w-4 shrink-0 place-items-center rounded-[3px] border", on ? "border-signal-400 bg-signal-500" : "border-ink-500")}>
+                    <span className={cx("grid h-4 w-4 shrink-0 place-items-center rounded-[3px] border", on ? "border-signal-400 bg-signal-500" : "border-ink-400")}>
                       {on && <Check size={11} className="text-white" />}
                     </span>
                     <span className="w-9 shrink-0 font-mono text-[11px] text-signal-400">{i.code}</span>
-                    <span className="truncate">{i.title}</span>
+                    <span className="min-w-0 truncate" title={i.title}>{i.title}</span>
                   </button>
                 );
               })}
@@ -172,7 +173,7 @@ function ReportForm() {
               onChange={(e) => setNarrative(e.target.value)}
               rows={6}
               placeholder="Fredag kl. … "
-              className="focus-ring w-full rounded border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-500"
+              className="focus-ring w-full rounded border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-400"
             />
           </Section>
         </div>
@@ -209,7 +210,7 @@ function ReportForm() {
                   </div>
                 </div>
               )}
-              {!complete && <p className="mt-2 text-[11px] text-ink-500">Udfyld punkt 1–{nDecisive + 1} for at indsende.</p>}
+              {!complete && <p className="mt-2 text-[11px] text-ink-400">Udfyld punkt 1–{nDecisive + 1} for at indsende.</p>}
             </div>
             )}
           </Panel>
@@ -232,7 +233,7 @@ function ReportForm() {
               />
             </div>
           )}
-          <div className="mt-3 flex items-center gap-2 px-1 text-[11px] text-ink-500">
+          <div className="mt-3 flex items-center gap-2 px-1 text-[11px] text-ink-400">
             <Lock size={11} /> Løsningen er forseglet indtil indsendelse.
           </div>
         </div>
@@ -268,9 +269,9 @@ function Options({ options, value, onChange }: { options: { id: string; label: s
             value === o.id ? "border-signal-600 bg-signal-700/20 text-ink-50" : "border-ink-700 bg-ink-900 text-ink-200 hover:border-ink-500",
           )}
         >
-          <span className={cx("mt-1 h-3.5 w-3.5 shrink-0 rounded-full border-2", value === o.id ? "border-signal-400 bg-signal-500" : "border-ink-500")} />
+          <span className={cx("mt-1 h-3.5 w-3.5 shrink-0 rounded-full border-2", value === o.id ? "border-signal-400 bg-signal-500" : "border-ink-400")} />
           <span>
-            <span className="mr-1.5 font-mono text-xs text-ink-500">{i + 1}.</span>
+            <span className="mr-1.5 font-mono text-xs text-ink-400">{i + 1}.</span>
             {o.label}
           </span>
         </button>
@@ -282,8 +283,8 @@ function Options({ options, value, onChange }: { options: { id: string; label: s
 function Summary({ label, value }: { label: string; value?: string }) {
   return (
     <div>
-      <dt className="text-[10px] font-semibold tracking-[0.14em] text-ink-500 uppercase">{label}</dt>
-      <dd className={cx("mt-0.5", value ? "text-ink-100" : "text-ink-600")}>{value ?? "Ikke valgt"}</dd>
+      <dt className="text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase">{label}</dt>
+      <dd className={cx("mt-0.5", value ? "text-ink-100" : "text-ink-400")}>{value ?? "Ikke valgt"}</dd>
     </div>
   );
 }
@@ -303,7 +304,7 @@ function Debrief() {
   const r = progress.report!;
   const s = progress.score!;
   const team = useTeamReport();
-  if (!sol) return <div className="py-20 text-center font-mono text-xs tracking-widest text-ink-500 uppercase">Åbner forseglet løsning …</div>;
+  if (!sol) return <div className="py-20 text-center font-mono text-xs tracking-widest text-ink-400 uppercase">Åbner forseglet løsning …</div>;
 
   const culprit = data.suspects.find((x) => x.id === sol.culpritId)!;
   const yourCulprit = data.suspects.find((x) => x.id === r.culpritId);
@@ -364,7 +365,7 @@ function Debrief() {
           <div className="flex flex-col items-center justify-center border-t border-ink-700 bg-ink-900 p-6 md:border-t-0 md:border-l">
             <div className="text-[10px] font-semibold tracking-[0.18em] text-ink-400 uppercase">Efterforskningsscore</div>
             <div className={cx("mt-1 text-6xl font-semibold tabular", s.solved ? "text-ink-50" : "text-signal-300")}>{s.total}</div>
-            <div className="text-xs text-ink-500">af 100 point</div>
+            <div className="text-xs text-ink-400">af 100 point</div>
           </div>
         </div>
       </Panel>
@@ -497,10 +498,10 @@ function Debrief() {
               <ul className="space-y-1 p-3">
                 {s.overlooked.map((id) => (
                   <li key={id} className="flex items-center gap-2 rounded px-2 py-1.5 text-[13px] text-ink-300">
-                    <CircleSlash size={13} className="text-ink-500" />
+                    <CircleSlash size={13} className="text-ink-400" />
                     <span className="shrink-0 font-mono text-[11px] whitespace-nowrap text-signal-400">{item(id).code}</span>
                     {item(id).title}
-                    {!progress.discovered.includes(id) && <span className="ml-auto text-[10px] text-ink-500">aldrig fremskaffet</span>}
+                    {!progress.discovered.includes(id) && <span className="ml-auto text-[10px] text-ink-400">aldrig fremskaffet</span>}
                   </li>
                 ))}
               </ul>

@@ -262,13 +262,13 @@ function HeartChart({ block }: { block: Extract<DocBlock, { type: "chart" }> }) 
         {[60, 80, 100, 120, 140].map((v) => (
           <g key={v}>
             <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke="#252a31" />
-            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="10" fill="#6b737e" fontFamily="monospace">
+            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="10" fill="#848c97" fontFamily="monospace">
               {v}
             </text>
           </g>
         ))}
         {ticks.map((p) => (
-          <text key={p.t} x={x(p.t)} y={H - 10} textAnchor="middle" fontSize="10" fill="#6b737e" fontFamily="monospace">
+          <text key={p.t} x={x(p.t)} y={H - 10} textAnchor="middle" fontSize="10" fill="#848c97" fontFamily="monospace">
             {p.t}
           </text>
         ))}

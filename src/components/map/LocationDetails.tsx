@@ -14,7 +14,7 @@ import { useRoom } from "@/lib/collab/RoomProvider";
 import { visibleTimeline } from "@/lib/game/progression";
 import { formatEventTime } from "@/lib/format";
 import { Scene } from "@/components/visuals/Scene";
-import { locationPhoto } from "@/lib/media";
+import { locationPhoto, photoSrcSet } from "@/lib/media";
 import { Portrait } from "@/components/visuals/Portrait";
 import { Badge, Button, cx } from "@/components/ui/primitives";
 import { MARKER_COLORS } from "./markerStyle";
@@ -123,26 +123,26 @@ export function CaseLocationDetails({ loc, data, flags, discovered, a }: { loc: 
           {photo ? (
             <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[3px] bg-ink-900">
               {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp */}
-              <img src={photo} alt={loc.name} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" data-testid="location-photo" />
+              <img src={photo} srcSet={photoSrcSet(photo, 512, 1024)} sizes="400px" alt={loc.name} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" data-testid="location-photo" />
             </div>
           ) : (
-            loc.illustration && <Scene id={loc.illustration} className="aspect-[16/9] w-full rounded-[3px]" />
+            loc.illustration && <Scene id={loc.illustration} className="aspect-[16/9] w-full rounded-[3px]" sizes="400px" />
           )}
-          <p className="mt-1.5 text-[11px] text-ink-500">Illustration til sagen – ikke et foto af det virkelige sted.</p>
+          <p className="mt-1.5 text-[11px] text-ink-400">Illustration til sagen – ikke et foto af det virkelige sted.</p>
         </div>
       )}
       <Section title="Adresse" icon={<Building2 size={12} />}>
         <dl className="space-y-1.5 text-[13px]">
           <div>
-            <dt className="text-[11px] text-ink-500">Sagsadresse</dt>
+            <dt className="text-[11px] text-ink-400">Sagsadresse</dt>
             <dd className="text-ink-100">{loc.caseAddress}</dd>
           </div>
           <div>
-            <dt className="text-[11px] text-ink-500">Virkeligt område</dt>
+            <dt className="text-[11px] text-ink-400">Virkeligt område</dt>
             <dd className="text-ink-200">{loc.realArea}</dd>
           </div>
           <div>
-            <dt className="text-[11px] text-ink-500">Nærmeste vej ifølge OpenStreetMap</dt>
+            <dt className="text-[11px] text-ink-400">Nærmeste vej ifølge OpenStreetMap</dt>
             <dd className="text-ink-300">{street === undefined ? "Henter …" : street ?? "Ikke tilgængelig"}</dd>
           </div>
         </dl>
@@ -175,7 +175,7 @@ export function CaseLocationDetails({ loc, data, flags, discovered, a }: { loc: 
       )}
       <Section title="Beviser og dokumenter" icon={<FileText size={12} />}>
         {items.length === 0 ? (
-          <p className="text-xs text-ink-500">Intet fundet materiale knyttet til stedet endnu.</p>
+          <p className="text-xs text-ink-400">Intet fundet materiale knyttet til stedet endnu.</p>
         ) : (
           <ul className="space-y-1">
             {items.map((i) => (
@@ -194,14 +194,14 @@ export function CaseLocationDetails({ loc, data, flags, discovered, a }: { loc: 
           </ul>
         )}
         {(loc.surveillance ?? []).some((id) => discovered.includes(id)) && (
-          <p className="mt-2 flex items-center gap-1.5 text-[11px] text-ink-500">
+          <p className="mt-2 flex items-center gap-1.5 text-[11px] text-ink-400">
             <Cctv size={12} className="text-amber-cf" /> = overvågningsmateriale (kamera, log eller teledata)
           </p>
         )}
       </Section>
       <Section title="Tidspunkter" icon={<Clock size={12} />}>
         {events.length === 0 ? (
-          <p className="text-xs text-ink-500">Ingen kendte hændelser endnu.</p>
+          <p className="text-xs text-ink-400">Ingen kendte hændelser endnu.</p>
         ) : (
           <ol className="space-y-1.5">
             {events.map((e) => (
@@ -219,7 +219,7 @@ export function CaseLocationDetails({ loc, data, flags, discovered, a }: { loc: 
       <Section title="Holdets noter" icon={<Users size={12} />}>
         {notes.filter((n) => n.id !== myNoteId && n.data.text.trim()).map((n) => (
           <p key={n.id} className="mb-2 rounded-[3px] bg-ink-850 p-2 text-[12.5px] text-ink-200">
-            <span className="mb-0.5 block text-[10px] text-ink-500">{n.authorName}</span>
+            <span className="mb-0.5 block text-[10px] text-ink-400">{n.authorName}</span>
             {n.data.text}
           </p>
         ))}
@@ -230,7 +230,7 @@ export function CaseLocationDetails({ loc, data, flags, discovered, a }: { loc: 
           rows={3}
           placeholder="Din note om stedet (deles med holdet) …"
           aria-label="Din note om stedet"
-          className="focus-ring w-full resize-y rounded-[4px] border border-ink-700 bg-ink-850 p-2 text-[13px] text-ink-100 placeholder:text-ink-500"
+          className="focus-ring w-full resize-y rounded-[4px] border border-ink-700 bg-ink-850 p-2 text-[13px] text-ink-100 placeholder:text-ink-400"
         />
       </Section>
       {room.shared && (
@@ -307,18 +307,18 @@ export function MarkerDetails({ id, data, discovered, a }: { id: string; data: C
         <dl className="space-y-1.5 text-[13px]">
           {m.address && (
             <div>
-              <dt className="text-[11px] text-ink-500">Adresse (OpenStreetMap)</dt>
+              <dt className="text-[11px] text-ink-400">Adresse (OpenStreetMap)</dt>
               <dd className="text-ink-100">{m.address}</dd>
             </div>
           )}
           {m.category && (
             <div>
-              <dt className="text-[11px] text-ink-500">Type</dt>
+              <dt className="text-[11px] text-ink-400">Type</dt>
               <dd className="text-ink-200">{m.category}</dd>
             </div>
           )}
           <div>
-            <dt className="text-[11px] text-ink-500">Koordinater</dt>
+            <dt className="text-[11px] text-ink-400">Koordinater</dt>
             <dd className="font-mono text-[12px] text-ink-300">
               {m.position[1].toFixed(5)}, {m.position[0].toFixed(5)}
             </dd>
@@ -351,12 +351,12 @@ export function MarkerDetails({ id, data, discovered, a }: { id: string; data: C
               ) : (
                 labelFor(l)
               )}
-              <button aria-label={`Fjern forbindelse ${labelFor(l)}`} onClick={() => save({ links: m.links.filter((x) => x !== l) })} className="text-ink-500 hover:text-ink-100">
+              <button aria-label={`Fjern forbindelse ${labelFor(l)}`} onClick={() => save({ links: m.links.filter((x) => x !== l) })} className="text-ink-400 hover:text-ink-100">
                 <X size={12} />
               </button>
             </span>
           ))}
-          {m.links.length === 0 && !linking && <span className="text-xs text-ink-500">Ingen endnu.</span>}
+          {m.links.length === 0 && !linking && <span className="text-xs text-ink-400">Ingen endnu.</span>}
         </div>
         {linking ? (
           <select
@@ -391,7 +391,7 @@ export function MarkerDetails({ id, data, discovered, a }: { id: string; data: C
           rows={4}
           placeholder="Hvorfor er stedet relevant? (deles med holdet)"
           aria-label="Note om stedet"
-          className="focus-ring w-full resize-y rounded-[4px] border border-ink-700 bg-ink-850 p-2 text-[13px] text-ink-100 placeholder:text-ink-500"
+          className="focus-ring w-full resize-y rounded-[4px] border border-ink-700 bg-ink-850 p-2 text-[13px] text-ink-100 placeholder:text-ink-400"
         />
       </Section>
       {room.shared && (
@@ -427,11 +427,11 @@ export function ResultDetails({ place, onAdd, a }: { place: RealPlace; onAdd: ()
       <Section title="Sted" icon={<Building2 size={12} />}>
         <dl className="space-y-1.5 text-[13px]">
           <div>
-            <dt className="text-[11px] text-ink-500">Adresse</dt>
+            <dt className="text-[11px] text-ink-400">Adresse</dt>
             <dd className="text-ink-100">{place.address || "Ingen adresse registreret i OpenStreetMap"}</dd>
           </div>
           <div>
-            <dt className="text-[11px] text-ink-500">Type</dt>
+            <dt className="text-[11px] text-ink-400">Type</dt>
             <dd className="text-ink-200">{place.category}</dd>
           </div>
         </dl>

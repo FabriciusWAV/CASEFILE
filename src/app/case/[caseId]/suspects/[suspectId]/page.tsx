@@ -45,12 +45,12 @@ export default function SuspectProfilePage() {
             <Portrait id={s.portrait} />
             <dl className="divide-y divide-ink-800 border-t border-ink-700 text-sm">
               <div className="px-4 py-2.5">
-                <dt className="text-[10px] font-semibold tracking-[0.14em] text-ink-500 uppercase">Alder</dt>
+                <dt className="text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase">Alder</dt>
                 <dd className="mt-0.5 text-ink-100">{s.age} år</dd>
               </div>
               {s.personal.map(([k, v]) => (
                 <div key={k} className="px-4 py-2.5">
-                  <dt className="text-[10px] font-semibold tracking-[0.14em] text-ink-500 uppercase">{k}</dt>
+                  <dt className="text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase">{k}</dt>
                   <dd className="mt-0.5 text-ink-100">{v}</dd>
                 </div>
               ))}
@@ -92,7 +92,7 @@ export default function SuspectProfilePage() {
             <Panel>
               <PanelHeader title="Efterforskningsfund" icon={<Search size={13} />} meta={findings.length} />
               {findings.length === 0 ? (
-                <p className="p-4 text-sm text-ink-500">Ingen fund endnu. Gennemgå materiale og afhør personen.</p>
+                <p className="p-4 text-sm text-ink-400">Ingen fund endnu. Gennemgå materiale og afhør personen.</p>
               ) : (
                 <ul className="divide-y divide-ink-800">
                   {findings.map((f) => (
@@ -117,7 +117,7 @@ export default function SuspectProfilePage() {
             <Panel className={contradictions.length ? "border-signal-700/60" : ""}>
               <PanelHeader title="Modsigelser" icon={<AlertTriangle size={13} className="text-signal-400" />} meta={contradictions.length} />
               {contradictions.length === 0 ? (
-                <p className="p-4 text-sm text-ink-500">Ingen modsigelser afdækket endnu.</p>
+                <p className="p-4 text-sm text-ink-400">Ingen modsigelser afdækket endnu.</p>
               ) : (
                 <ul className="divide-y divide-ink-800">
                   {contradictions.map((f) => (
@@ -152,9 +152,9 @@ export default function SuspectProfilePage() {
                 onBlur={(e) => setNote(noteKey, e.target.value)}
                 rows={4}
                 placeholder="Indtryk, mistanker, ting der skal undersøges …"
-                className="focus-ring w-full rounded border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-500"
+                className="focus-ring w-full rounded border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-400"
               />
-              <div className="mt-1 text-[11px] text-ink-500">Gemmes, når feltet forlades.</div>
+              <div className="mt-1 text-[11px] text-ink-400">Gemmes, når feltet forlades.</div>
             </div>
           </Panel>
         </div>

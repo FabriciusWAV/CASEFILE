@@ -138,7 +138,7 @@ export function AmbienceToggle() {
       aria-label={on ? "Slå stemningslyd fra" : "Slå stemningslyd til"}
       title={on ? "Stemningslyd: til" : "Stemningslyd: fra"}
       data-testid="ambience-toggle"
-      className={`focus-ring grid h-7 w-7 place-items-center rounded-[4px] ${on ? "text-signal-300" : "text-ink-500 hover:text-ink-200"}`}
+      className={`focus-ring grid h-7 w-7 place-items-center rounded-[4px] ${on ? "text-signal-300" : "text-ink-400 hover:text-ink-200"}`}
     >
       {on ? <Volume2 size={15} /> : <VolumeX size={15} />}
     </button>

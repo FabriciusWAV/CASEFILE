@@ -33,7 +33,7 @@ export default function OverviewPage() {
         <div className="space-y-6">
           <Panel className="overflow-hidden">
             <div className="relative">
-              <Scene id={data.meta.cover} className="aspect-[21/8] w-full" />
+              <Scene id={data.meta.cover} className="aspect-[21/8] w-full" priority />
               <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent" />
               <div className="absolute inset-y-0 left-0 flex max-w-lg flex-col justify-center p-6">
                 <div className="font-mono text-[11px] tracking-[0.2em] text-signal-400">J.NR. {data.meta.journal}</div>
@@ -101,12 +101,12 @@ export default function OverviewPage() {
             <ul className="space-y-2.5 p-4 text-sm">
               {data.overview.objectives.map(({ text: o }, i) => (
                 <li key={o} className="flex gap-2.5">
-                  {checks[i] ? <CheckSquare size={16} className="mt-0.5 shrink-0 text-ok" /> : <Square size={16} className="mt-0.5 shrink-0 text-ink-500" />}
+                  {checks[i] ? <CheckSquare size={16} className="mt-0.5 shrink-0 text-ok" /> : <Square size={16} className="mt-0.5 shrink-0 text-ink-400" />}
                   <span className={checks[i] ? "text-ink-400 line-through decoration-ink-600" : "text-ink-200"}>{o}</span>
                 </li>
               ))}
             </ul>
-            <p className="px-4 pb-4 text-[11px] text-ink-500">Afkrydses, når det relevante materiale er gennemgået – ikke når du har ret.</p>
+            <p className="px-4 pb-4 text-[11px] text-ink-400">Afkrydses, når det relevante materiale er gennemgået – ikke når du har ret.</p>
           </Panel>
 
           <Panel>
@@ -133,7 +133,7 @@ export default function OverviewPage() {
           <Panel>
             <PanelHeader title="Nye spor" icon={<Sparkles size={13} />} />
             {unlocks.length === 0 ? (
-              <p className="p-4 text-sm text-ink-500">Nye spor dukker op her, når afhøringer og dokumenter fører til nyt materiale.</p>
+              <p className="p-4 text-sm text-ink-400">Nye spor dukker op her, når afhøringer og dokumenter fører til nyt materiale.</p>
             ) : (
               <ul className="divide-y divide-ink-800">
                 {unlocks.map((u, i) => {
@@ -144,7 +144,7 @@ export default function OverviewPage() {
                       <button onClick={() => item && ui.openItem(item.id)} className="flex w-full items-start gap-2 px-4 py-2.5 text-left text-[13px] text-ink-200 hover:bg-ink-800">
                         <ArrowRight size={13} className="mt-0.5 shrink-0 text-signal-400" />
                         <span className="flex-1">{u.text.replace("Nyt materiale tilføjet: ", "")}</span>
-                        <span className="shrink-0 font-mono text-[10px] text-ink-500">{relativeTime(u.at)}</span>
+                        <span className="shrink-0 font-mono text-[10px] text-ink-400">{relativeTime(u.at)}</span>
                       </button>
                     </li>
                   );

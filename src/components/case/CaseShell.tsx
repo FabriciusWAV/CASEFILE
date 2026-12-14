@@ -77,7 +77,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
   const openNotebook = useCallback(() => setNotebookOpen(true), []);
 
   if (!data) return <div className="p-10 text-ink-300">Sagen findes ikke.</div>;
-  if (!ready) return <div className="grid min-h-screen place-items-center font-mono text-xs tracking-widest text-ink-500 uppercase">Indlæser sagsmappe …</div>;
+  if (!ready) return <div className="grid min-h-screen place-items-center font-mono text-xs tracking-widest text-ink-400 uppercase">Indlæser sagsmappe …</div>;
 
   const base = `/case/${caseId}`;
   const newItems = progress.discovered.filter((id) => !progress.viewed.includes(id));
@@ -101,7 +101,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
               active ? "bg-ink-750 text-ink-50" : "text-ink-300 hover:bg-ink-800 hover:text-ink-100",
             )}
           >
-            <span className={cx("w-4 font-mono text-[10px] tabular", active ? "text-signal-400" : "text-ink-500")}>{String(s.n).padStart(2, "0")}</span>
+            <span className={cx("w-4 font-mono text-[10px] tabular", active ? "text-signal-400" : "text-ink-400")}>{String(s.n).padStart(2, "0")}</span>
             <Icon size={15} className={active ? "text-signal-400" : "text-ink-400 group-hover:text-ink-200"} />
             <span className="flex-1">{s.label}</span>
             {count > 0 && <span className="rounded-full bg-signal-600 px-1.5 text-[10px] font-semibold text-white tabular">{count}</span>}
@@ -183,7 +183,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
             </button>
             <div className="hidden items-center gap-2 font-mono text-[11px] tracking-wider text-ink-400 sm:flex">
               <FileSearch size={13} /> {data.meta.journal}
-              <span className="text-ink-600">/</span>
+              <span className="text-ink-400">/</span>
               <span className="text-ink-200">{SECTIONS.find((s) => (s.slug ? pathname.startsWith(`${base}/${s.slug}`) : pathname === base))?.label}</span>
             </div>
             <div className="ml-auto flex items-center gap-4 text-xs">

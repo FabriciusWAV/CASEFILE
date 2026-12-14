@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import type { PortraitId } from "@/types/case";
-import { portraitPhoto } from "@/lib/media";
+import { photoSrcSet, portraitPhoto } from "@/lib/media";
 
 interface Look {
   skin: string;
@@ -69,7 +69,7 @@ export function Portrait({ id, className = "" }: { id: PortraitId; className?: s
     return (
       <div className={`relative block aspect-[4/5] w-full overflow-hidden bg-ink-900 ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized webp */}
-        <img src={photo} alt={`Portræt: ${id}`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
+        <img src={photo} srcSet={photoSrcSet(photo, 320, 640)} sizes="(min-width: 768px) 240px, 50vw" alt={`Portræt: ${id}`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-top" />
       </div>
     );
   }

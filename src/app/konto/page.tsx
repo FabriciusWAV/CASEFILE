@@ -286,12 +286,12 @@ function CaseOverview() {
       <Panel>
         <PanelHeader title="Afsluttede sager" icon={<Award size={13} />} meta={history.length ? `${history.length} rapport${history.length === 1 ? "" : "er"}` : undefined} />
         {!ready ? null : history.length === 0 ? (
-          <div className="p-6 text-center text-sm text-ink-500">Du har ikke afsluttet en sag endnu. Indsend en slutrapport, så dukker den op her.</div>
+          <div className="p-6 text-center text-sm text-ink-400">Du har ikke afsluttet en sag endnu. Indsend en slutrapport, så dukker den op her.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-ink-800 text-left text-[10px] font-semibold tracking-[0.14em] text-ink-500 uppercase">
+                <tr className="border-b border-ink-800 text-left text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase">
                   <th className="px-4 py-2.5">Sag</th>
                   <th className="px-4 py-2.5">Indsendt</th>
                   <th className="px-4 py-2.5">Resultat</th>

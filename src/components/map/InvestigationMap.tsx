@@ -502,16 +502,16 @@ function PlacesTab({ locations: locs, markers, onSelect }: { locations: CaseLoca
               <span className="mt-1 h-3 w-3 shrink-0 rounded-full border" style={{ background: MARKER_COLORS[l.kind].fill, borderColor: MARKER_COLORS[l.kind].ring }} />
               <span className="min-w-0">
                 <span className="block text-[13px] text-ink-100">{l.name}</span>
-                <span className="block truncate text-[11px] text-ink-500">{l.caseAddress}</span>
+                <span className="block truncate text-[11px] text-ink-400">{l.caseAddress}</span>
               </span>
             </button>
           </li>
         ))}
       </ul>
-      <p className="px-2 pt-1 text-[11px] text-ink-500">Flere steder dukker op, efterhånden som efterforskningen skrider frem.</p>
+      <p className="px-2 pt-1 text-[11px] text-ink-400">Flere steder dukker op, efterhånden som efterforskningen skrider frem.</p>
       <h2 className="mt-4 px-1 pb-1.5 text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Holdets markeringer</h2>
       {markers.length === 0 ? (
-        <p className="px-2 text-[12px] text-ink-500">Ingen endnu. Søg efter virkelige steder under »Søg«, eller sæt en kortnål.</p>
+        <p className="px-2 text-[12px] text-ink-400">Ingen endnu. Søg efter virkelige steder under »Søg«, eller sæt en kortnål.</p>
       ) : (
         <ul className="space-y-0.5">
           {markers.map((m) => (
@@ -520,7 +520,7 @@ function PlacesTab({ locations: locs, markers, onSelect }: { locations: CaseLoca
                 <span className="mt-1 h-3 w-3 shrink-0 rounded-full border" style={{ background: MARKER_COLORS[m.data.kind].fill, borderColor: MARKER_COLORS[m.data.kind].ring }} />
                 <span className="min-w-0">
                   <span className="block text-[13px] text-ink-100">{m.data.name}</span>
-                  <span className="block truncate text-[11px] text-ink-500">
+                  <span className="block truncate text-[11px] text-ink-400">
                     {m.data.origin === "osm" ? "Virkeligt sted" : "Kortnål"} · {m.authorName}
                   </span>
                 </span>
@@ -581,7 +581,7 @@ function SearchTab({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Adresse, vej, virksomhed …"
-          className="focus-ring min-w-0 flex-1 rounded-[4px] border border-ink-600 bg-ink-850 px-3 py-2 text-[13px] text-ink-100 placeholder:text-ink-500"
+          className="focus-ring min-w-0 flex-1 rounded-[4px] border border-ink-600 bg-ink-850 px-3 py-2 text-[13px] text-ink-100 placeholder:text-ink-400"
         />
         <Button type="submit" variant="primary" disabled={busy || q.trim().length < 2} aria-label="Søg">
           {busy ? <Loader2 size={14} className="animate-spin" /> : <Search size={14} />}
@@ -619,7 +619,7 @@ function SearchTab({
                   <MapPin size={14} className="mt-0.5 shrink-0 text-ink-400" />
                   <span className="min-w-0">
                     <span className="block text-[13px] text-ink-100">{p.name}</span>
-                    <span className="block text-[11px] text-ink-500">
+                    <span className="block text-[11px] text-ink-400">
                       {p.category}
                       {p.address ? ` · ${p.address}` : ""}
                     </span>
@@ -630,7 +630,7 @@ function SearchTab({
           </ul>
         </div>
       )}
-      <p className="mt-4 text-[10.5px] leading-snug text-ink-500">
+      <p className="mt-4 text-[10.5px] leading-snug text-ink-400">
         Søgning via Nominatim og Overpass ({mapConfig.attribution}). Resultater er virkelige steder og indgår ikke i sagen, før du selv tilføjer dem.
       </p>
     </div>
@@ -693,7 +693,7 @@ function AlibiTab({
             <button onClick={() => onLocate(c.locationId)} className="text-[11px] text-ink-400 hover:text-ink-100 hover:underline">
               {locName(c.locationId)}
             </button>
-            <div className="mt-0.5 font-mono text-[10.5px] text-ink-500">
+            <div className="mt-0.5 font-mono text-[10.5px] text-ink-400">
               {c.arrival ? `Ankomst ${formatEventTime(c.arrival)}` : ""}
               {c.departure ? ` · Afgang ${formatEventTime(c.departure)}` : ""} · {c.source}
             </div>
@@ -716,7 +716,7 @@ function AlibiTab({
         className="mt-1 w-full accent-[#7c4ddb]"
       />
       {observations.length === 0 ? (
-        <p className="mt-2 text-xs text-ink-500">Ingen dokumenterede observationer fundet endnu. Gennemgå materiale og afhøringer.</p>
+        <p className="mt-2 text-xs text-ink-400">Ingen dokumenterede observationer fundet endnu. Gennemgå materiale og afhøringer.</p>
       ) : (
         <ol className="mt-2 space-y-2">
           {observations.map((o, i) => {
@@ -767,7 +767,7 @@ function AlibiTab({
                     </button>
                   ))}
                   {others.map((t) => (
-                    <span key={t.id} className="text-[10px] text-ink-500">
+                    <span key={t.id} className="text-[10px] text-ink-400">
                       · {t.authorName}: {STANCES.find((s) => s.id === t.data.stance)?.label.toLowerCase()}
                     </span>
                   ))}
@@ -782,7 +782,7 @@ function AlibiTab({
       {notes.map((n) => (
         <div key={n.id} className="mb-1.5 flex items-start gap-2 rounded-[3px] bg-ink-850 p-2 text-[12.5px] text-ink-200">
           <div className="flex-1">
-            <span className="block text-[10px] text-ink-500">
+            <span className="block text-[10px] text-ink-400">
               {n.authorName}
               {n.data.at ? ` · kl. ${n.data.at}` : ""}
               {n.data.locationRef ? ` · ${locName(n.data.locationRef)}` : ""}
@@ -790,7 +790,7 @@ function AlibiTab({
             {n.data.text}
           </div>
           {n.author === room.me.id && (
-            <button onClick={() => room.remove("alibiNote", n.id)} className="text-[10px] text-ink-500 hover:text-signal-300" aria-label="Slet observation">
+            <button onClick={() => room.remove("alibiNote", n.id)} className="text-[10px] text-ink-400 hover:text-signal-300" aria-label="Slet observation">
               Slet
             </button>
           )}
@@ -812,7 +812,7 @@ function AlibiTab({
           rows={2}
           placeholder="Tilføj en observation eller et spørgsmål til alibiet …"
           aria-label="Ny observation"
-          className="focus-ring w-full rounded-[4px] border border-ink-700 bg-ink-850 p-2 text-[13px] text-ink-100 placeholder:text-ink-500"
+          className="focus-ring w-full rounded-[4px] border border-ink-700 bg-ink-850 p-2 text-[13px] text-ink-100 placeholder:text-ink-400"
         />
         <div className="flex gap-1.5">
           <input type="time" value={noteAt} onChange={(e) => setNoteAt(e.target.value)} aria-label="Tidspunkt" className="focus-ring w-24 rounded-[4px] border border-ink-700 bg-ink-850 px-2 py-1 text-[12px] text-ink-100" />
@@ -895,7 +895,7 @@ function RouteTab({
         </Button>
         {result && <Button onClick={onClear}>Ryd</Button>}
       </div>
-      {a && b && !result && <p className="text-[11px] text-ink-500">Fugleflugt: {formatDistance(haversine(a.position, b.position))}</p>}
+      {a && b && !result && <p className="text-[11px] text-ink-400">Fugleflugt: {formatDistance(haversine(a.position, b.position))}</p>}
 
       {result && (
         <div className="rounded-[4px] border border-ink-600 bg-ink-850 p-3" data-testid="route-result">
@@ -936,7 +936,7 @@ function RouteTab({
             </li>
           ))}
         </ul>
-        <p className="mt-2 text-[10.5px] text-ink-500">Kun forhold fra sagsakterne vises her. Nutidige ruteestimater og sagens dokumentation holdes adskilt.</p>
+        <p className="mt-2 text-[10.5px] text-ink-400">Kun forhold fra sagsakterne vises her. Nutidige ruteestimater og sagens dokumentation holdes adskilt.</p>
       </div>
     </div>
   );

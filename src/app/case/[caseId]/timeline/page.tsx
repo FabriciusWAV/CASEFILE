@@ -67,7 +67,7 @@ export default function TimelinePage() {
       <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
         <div className="space-y-4 lg:sticky lg:top-16 lg:self-start">
           <Panel className="p-3">
-            <div className="mb-2 text-[10px] font-semibold tracking-[0.16em] text-ink-500 uppercase">Kategorier</div>
+            <div className="mb-2 text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Kategorier</div>
             <div className="space-y-1">
               {CATS.map((c) => (
                 <label key={c} className="flex cursor-pointer items-center gap-2 rounded px-1.5 py-1 text-sm text-ink-200 hover:bg-ink-800">
@@ -79,10 +79,11 @@ export default function TimelinePage() {
             </div>
           </Panel>
           <Panel className="p-3">
-            <div className="mb-2 text-[10px] font-semibold tracking-[0.16em] text-ink-500 uppercase">Person</div>
+            <div className="mb-2 text-[10px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Person</div>
             <select
               value={person}
               onChange={(e) => setPerson(e.target.value)}
+              aria-label="Vis bevægelser for person"
               className="focus-ring w-full rounded border border-ink-600 bg-ink-900 px-2 py-1.5 text-sm text-ink-100"
             >
               <option value="alle">Alle personer</option>
@@ -97,7 +98,7 @@ export default function TimelinePage() {
               Vis påstande fra afhøringer
             </label>
           </Panel>
-          <div className="px-1 text-xs text-ink-500">
+          <div className="px-1 text-xs text-ink-400">
             {events.length} hændelser afdækket. {progress.viewed.length < data.items.length && "Gennemgå mere materiale for at udfylde tidslinjen."}
           </div>
         </div>
@@ -182,12 +183,12 @@ function Lanes({ events, people }: { events: TimelineEvent[]; people: { id: stri
   const H = people.length * rowH + 34;
 
   return (
-    <div className="overflow-x-auto p-4">
+    <div className="overflow-x-auto p-4" tabIndex={0} role="region" aria-label="Bevægelsesspor">
       <svg viewBox={`0 0 ${W} ${H}`} className="min-w-[760px]">
         {ticks.map((m) => (
           <g key={m}>
             <line x1={x(m)} x2={x(m)} y1={0} y2={H - 24} stroke="#252a31" />
-            <text x={x(m)} y={H - 8} textAnchor="middle" fontSize="11" fill="#6b737e" fontFamily="monospace">
+            <text x={x(m)} y={H - 8} textAnchor="middle" fontSize="11" fill="#848c97" fontFamily="monospace">
               {String(Math.floor(m / 60)).padStart(2, "0")}:{String(m % 60).padStart(2, "0")}
             </text>
           </g>
@@ -220,7 +221,7 @@ function Lanes({ events, people }: { events: TimelineEvent[]; people: { id: stri
         })}
       </svg>
       {fri.length === 0 && (
-        <div className="flex items-center gap-2 text-xs text-ink-500">
+        <div className="flex items-center gap-2 text-xs text-ink-400">
           <AlertTriangle size={12} /> Ingen hændelser i tidsrummet endnu.
         </div>
       )}

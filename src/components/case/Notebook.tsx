@@ -42,13 +42,13 @@ export function Notebook({ caseId, onClose, onOpenItem }: { caseId: string; onCl
               onChange={(e) => setText(e.target.value)}
               rows={10}
               placeholder="Hvem lyver? Hvad passer ikke sammen?"
-              className="focus-ring w-full rounded border border-ink-600 bg-ink-950 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-500"
+              className="focus-ring w-full rounded border border-ink-600 bg-ink-950 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-400"
             />
           </label>
           <section>
             <h3 className="mb-2 text-[11px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Markeret relevant ({relevant.length})</h3>
             {relevant.length === 0 ? (
-              <p className="text-sm text-ink-500">Ingen endnu. Markér materiale som relevant i bevisvisningen.</p>
+              <p className="text-sm text-ink-400">Ingen endnu. Markér materiale som relevant i bevisvisningen.</p>
             ) : (
               <ul className="space-y-1">
                 {relevant.map((i) => (
@@ -65,7 +65,7 @@ export function Notebook({ caseId, onClose, onOpenItem }: { caseId: string; onCl
           <section>
             <h3 className="mb-2 text-[11px] font-semibold tracking-[0.16em] text-ink-400 uppercase">Noter på materiale ({noted.length})</h3>
             {noted.length === 0 ? (
-              <p className="text-sm text-ink-500">Ingen noter endnu.</p>
+              <p className="text-sm text-ink-400">Ingen noter endnu.</p>
             ) : (
               <ul className="space-y-2">
                 {noted.map((i) => (

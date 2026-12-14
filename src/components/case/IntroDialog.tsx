@@ -117,7 +117,7 @@ export function IntroDialog({ onClose, task }: { onClose: () => void; task: stri
               <Icon size={18} />
             </span>
             <div>
-              <div className="font-mono text-[10px] tracking-widest text-ink-500">
+              <div className="font-mono text-[10px] tracking-widest text-ink-400">
                 {step + 1} / {STEPS.length}
               </div>
               <div className="text-lg font-semibold text-ink-50" data-testid="intro-title">{s.title}</div>

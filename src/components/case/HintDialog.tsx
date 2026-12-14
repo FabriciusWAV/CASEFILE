@@ -50,7 +50,7 @@ export function HintDialog({ caseId, onClose }: { caseId: string; onClose: () =>
           ) : (
             <>
               <div>
-                <div className="font-mono text-[10px] tracking-widest text-ink-500">
+                <div className="font-mono text-[10px] tracking-widest text-ink-400">
                   TRIN {hintStep(data, hint)} AF {data.hints.length}
                 </div>
                 <div className="mt-0.5 font-semibold text-ink-50" data-testid="hint-title">{hint.title}</div>
@@ -80,7 +80,7 @@ export function HintDialog({ caseId, onClose }: { caseId: string; onClose: () =>
             </>
           )}
 
-          <p className="border-t border-ink-800 pt-3 text-xs text-ink-500">
+          <p className="border-t border-ink-800 pt-3 text-xs text-ink-400">
             Et puf er gratis. Et konkret hint koster {HINT_COST} point i slutrapporten, højst {HINT_MAX_PENALTY} i alt.
             {penalty.used > 0 && (
               <>

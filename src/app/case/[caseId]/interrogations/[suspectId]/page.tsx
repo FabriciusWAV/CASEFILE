@@ -77,7 +77,7 @@ export default function InterrogationRoom() {
             <PanelHeader title="Spørgsmål" meta={`${pending.length} ustillede`} />
             <div className="p-2">
               {pending.length === 0 && (
-                <p className="px-2 py-3 text-sm text-ink-500">
+                <p className="px-2 py-3 text-sm text-ink-400">
                   Ingen nye spørgsmål lige nu. Find mere materiale, eller afhør de andre – nye oplysninger kan give anledning til opfølgning.
                 </p>
               )}
@@ -86,7 +86,7 @@ export default function InterrogationRoom() {
                 if (!qs.length) return null;
                 return (
                   <div key={cat} className="mb-2">
-                    <div className={cx("px-2 pt-2 pb-1 text-[10px] font-semibold tracking-[0.16em] uppercase", cat === "Konfrontation" ? "text-signal-400" : "text-ink-500")}>{cat}</div>
+                    <div className={cx("px-2 pt-2 pb-1 text-[10px] font-semibold tracking-[0.16em] uppercase", cat === "Konfrontation" ? "text-signal-400" : "text-ink-400")}>{cat}</div>
                     {qs.map((q) => (
                       <button
                         key={q.id}
@@ -114,7 +114,7 @@ export default function InterrogationRoom() {
                 );
               })}
               {locked > 0 && (
-                <div className="mx-1 mt-2 flex items-start gap-2 rounded-[4px] border border-dashed border-ink-700 px-3 py-2.5 text-xs text-ink-500">
+                <div className="mx-1 mt-2 flex items-start gap-2 rounded-[4px] border border-dashed border-ink-700 px-3 py-2.5 text-xs text-ink-400">
                   <Lock size={12} className="mt-0.5 shrink-0" />
                   {locked} yderligere spørgsmål kræver flere oplysninger i sagen.
                 </div>
@@ -129,13 +129,13 @@ export default function InterrogationRoom() {
             <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-ink-300 uppercase">
               <CircleDot size={12} className="animate-pulse text-signal-500" /> Afhøringsudskrift
             </div>
-            <div className="font-mono text-[11px] text-ink-500">{inter.room}</div>
+            <div className="font-mono text-[11px] text-ink-400">{inter.room}</div>
           </div>
           <div className="space-y-6 p-5 md:p-7">
             <p className="border-l-2 border-ink-600 pl-3 text-sm text-ink-400 italic">{inter.intro}</p>
             {transcript.length === 0 && (
-              <div className="py-10 text-center text-sm text-ink-500">
-                <MessageSquareQuote className="mx-auto mb-2 text-ink-600" />
+              <div className="py-10 text-center text-sm text-ink-400">
+                <MessageSquareQuote className="mx-auto mb-2 text-ink-400" />
                 Vælg et spørgsmål for at begynde afhøringen.
               </div>
             )}

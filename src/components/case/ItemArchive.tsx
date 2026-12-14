@@ -33,12 +33,12 @@ export function ItemArchive({ kind }: { kind: ItemKind }) {
     <>
       <Panel className="mb-5 flex flex-wrap items-center gap-3 p-3">
         <label className="relative min-w-[200px] flex-1">
-          <Search size={14} className="absolute top-1/2 left-3 -translate-y-1/2 text-ink-500" />
+          <Search size={14} className="absolute top-1/2 left-3 -translate-y-1/2 text-ink-400" />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Søg i titel, nummer, kilde …"
-            className="focus-ring w-full rounded border border-ink-600 bg-ink-900 py-2 pr-3 pl-9 text-sm text-ink-100 placeholder:text-ink-500"
+            className="focus-ring w-full rounded border border-ink-600 bg-ink-900 py-2 pr-3 pl-9 text-sm text-ink-100 placeholder:text-ink-400"
           />
         </label>
         <div className="flex flex-wrap gap-1">
@@ -69,7 +69,7 @@ export function ItemArchive({ kind }: { kind: ItemKind }) {
       </Panel>
 
       {filtered.length === 0 ? (
-        <div className="rounded-md border border-dashed border-ink-700 p-10 text-center text-sm text-ink-500">Intet materiale matcher filtrene.</div>
+        <div className="rounded-md border border-dashed border-ink-700 p-10 text-center text-sm text-ink-400">Intet materiale matcher filtrene.</div>
       ) : view === "grid" ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {filtered.map((i) => (
@@ -84,10 +84,10 @@ export function ItemArchive({ kind }: { kind: ItemKind }) {
           ))}
         </div>
       ) : (
-        <Panel className="overflow-x-auto">
+        <Panel className="overflow-x-auto" tabIndex={0} role="region" aria-label="Materialeliste">
           <table className="w-full min-w-[720px] text-sm">
             <thead>
-              <tr className="border-b border-ink-700 text-left text-[10px] tracking-[0.14em] text-ink-500 uppercase">
+              <tr className="border-b border-ink-700 text-left text-[10px] tracking-[0.14em] text-ink-400 uppercase">
                 <th className="p-3">Nr.</th>
                 <th className="p-3">Titel</th>
                 <th className="p-3">Kategori</th>
@@ -121,7 +121,7 @@ export function ItemArchive({ kind }: { kind: ItemKind }) {
 
       {lockedCount > 0 && (
         <div className="mt-5 flex items-center gap-2 rounded-md border border-ink-800 bg-ink-900/60 px-4 py-3 text-xs text-ink-400">
-          <Lock size={13} className="text-ink-500" />
+          <Lock size={13} className="text-ink-400" />
           {lockedCount} {kind === "evidence" ? "bevis(er)" : "dokument(er)"} er endnu ikke fremskaffet. Nyt materiale rekvireres, når afhøringer og analyser giver anledning til det.
         </div>
       )}

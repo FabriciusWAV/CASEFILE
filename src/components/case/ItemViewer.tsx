@@ -118,9 +118,9 @@ export function ItemViewer({ caseId, itemId, onClose }: { caseId: string; itemId
                     onChange={(e) => setLocalNote(e.target.value)}
                     rows={6}
                     placeholder="Skriv dine observationer om dette materiale …"
-                    className="focus-ring w-full resize-y rounded border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-500"
+                    className="focus-ring w-full resize-y rounded border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-400"
                   />
-                  <span className="mt-1 block text-[11px] text-ink-500">Gemmes automatisk.</span>
+                  <span className="mt-1 block text-[11px] text-ink-400">Gemmes automatisk.</span>
                 </label>
               </section>
             </aside>

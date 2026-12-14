@@ -11,7 +11,8 @@
     "predev": "node scripts/copy-maplibre-worker.mjs",
     "prebuild": "node scripts/copy-maplibre-worker.mjs",
     "case:new": "tsx scripts/new-case.ts",
-    "case:report": "tsx scripts/case-report.ts"
+    "case:report": "tsx scripts/case-report.ts",
+    "media:variants": "tsx scripts/media-variants.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
@@ -29,6 +30,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2"

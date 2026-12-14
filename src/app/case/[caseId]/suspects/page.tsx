@@ -60,7 +60,7 @@ export default function SuspectsPage() {
                   <p className="line-clamp-2 text-xs leading-relaxed text-ink-300">{s.relation}</p>
                   <div className="flex items-center justify-between pt-1">
                     <Badge tone={st.label === "Nye spørgsmål" ? "red" : st.label === "Ikke påbegyndt" ? "outline" : "neutral"}>{st.label}</Badge>
-                    <span className="font-mono text-[10px] text-ink-500 tabular">
+                    <span className="font-mono text-[10px] text-ink-400 tabular">
                       {st.asked}/{st.total} spm.
                     </span>
                   </div>
@@ -74,7 +74,7 @@ export default function SuspectsPage() {
           <table className="w-full min-w-[900px] text-sm">
             <thead>
               <tr className="border-b border-ink-700">
-                <th className="w-40 p-3 text-left text-[10px] font-semibold tracking-[0.14em] text-ink-500 uppercase" />
+                <th className="w-40 p-3 text-left text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase" />
                 {data.suspects.map((s) => (
                   <th key={s.id} className="p-3 text-left align-bottom">
                     <div className="flex items-center gap-2.5">
@@ -105,7 +105,7 @@ export default function SuspectsPage() {
                       ))}
                     </ul>
                   ) : (
-                    <span className="text-ink-500">Ingen fund endnu</span>
+                    <span className="text-ink-400">Ingen fund endnu</span>
                   );
                 })}
               />
@@ -120,7 +120,7 @@ export default function SuspectsPage() {
                       ))}
                     </ul>
                   ) : (
-                    <span className="text-ink-500">Ingen afdækket</span>
+                    <span className="text-ink-400">Ingen afdækket</span>
                   );
                 })}
               />
@@ -135,7 +135,7 @@ export default function SuspectsPage() {
 function CompareRow({ label, cells }: { label: string; cells: React.ReactNode[] }) {
   return (
     <tr className="border-b border-ink-800 align-top">
-      <th className="p-3 text-left text-[10px] font-semibold tracking-[0.14em] text-ink-500 uppercase">{label}</th>
+      <th className="p-3 text-left text-[10px] font-semibold tracking-[0.14em] text-ink-400 uppercase">{label}</th>
       {cells.map((c, i) => (
         <td key={i} className={cx("p-3 text-[13px] leading-relaxed text-ink-200")}>
           {c}

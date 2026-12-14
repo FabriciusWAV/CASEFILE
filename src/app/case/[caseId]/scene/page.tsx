@@ -131,8 +131,8 @@ export default function ScenePage() {
 }
 
 const SHAPE: Record<ScenePlan["shapes"][number]["kind"], { fill: string; stroke: string; text: string }> = {
-  wall: { fill: "url(#hatch)", stroke: "#6b737e", text: "#6b737e" },
-  room: { fill: "#121418", stroke: "#4a515b", text: "#6b737e" },
+  wall: { fill: "url(#hatch)", stroke: "#6b737e", text: "#848c97" },
+  room: { fill: "#121418", stroke: "#4a515b", text: "#848c97" },
   outdoor: { fill: "#0e1410", stroke: "#24302a", text: "#3e5a48" },
   water: { fill: "#0d1824", stroke: "#1f3a52", text: "#4b7397" },
   road: { fill: "#17191d", stroke: "#2d3239", text: "#5f6772" },
