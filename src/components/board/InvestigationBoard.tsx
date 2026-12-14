@@ -346,8 +346,37 @@ export function InvestigationBoard({ data, board: saved, discovered, flags, plac
           onPointerCancel={onPointerUp}
         >
           <div className="absolute top-0 left-0 origin-top-left" style={{ transform: `translate(${vx}px, ${vy}px) scale(${zoom})` }}>
-            {/* Strings */}
+            {/* Nodes */}
+            {board.nodes.map((n) => (
+              <NodeCard
+                key={n.id}
+                n={n}
+                data={data}
+                selected={selected?.type === "node" && selected.id === n.id}
+                linking={linkFrom === n.id}
+                linkTarget={!!linkFrom && linkFrom !== n.id}
+                editing={editing === n.id}
+                onPointerDown={(e) => onNodePointerDown(e, n)}
+                onStartLink={() => setLinkFrom(n.id)}
+                onOpen={() => n.refId && n.type === "item" && onOpenItem(n.refId)}
+                onEdit={() => setEditing(n.id)}
+                onText={(t) => updateNodeText(n.id, t)}
+                onDoneEdit={() => setEditing(null)}
+                onDelete={() => {
+                  setSelected({ type: "node", id: n.id });
+                  commit({ ...board, nodes: board.nodes.filter((x) => x.id !== n.id), edges: board.edges.filter((e) => e.from !== n.id && e.to !== n.id) });
+                }}
+              />
+            ))}
+
+            {/* Strings: drawn above the cards, like red thread pinned over the material */}
             <svg className="pointer-events-none absolute top-0 left-0 overflow-visible" width="1" height="1">
+              <defs>
+                <radialGradient id="pin-head" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stopColor="#ff8a8f" />
+                  <stop offset="60%" stopColor="#a4232b" />
+                </radialGradient>
+              </defs>
               {board.edges.map((e) => {
                 const a = nodeById(e.from);
                 const b = nodeById(e.to);
@@ -383,33 +412,22 @@ export function InvestigationBoard({ data, board: saved, discovered, flags, plac
                   </g>
                 );
               })}
+              {/* Pin heads on top of the strings */}
+              {board.nodes
+                .filter((n) => board.edges.some((e) => e.from === n.id || e.to === n.id))
+                .map((n) => {
+                  const p = pin(n);
+                  return (
+                    <g key={`pin-${n.id}`}>
+                      <circle cx={p.x + 1} cy={p.y + 2} r="7" fill="rgba(0,0,0,0.45)" />
+                      <circle cx={p.x} cy={p.y} r="7" fill="url(#pin-head)" stroke="rgba(0,0,0,0.4)" />
+                    </g>
+                  );
+                })}
               {linkFrom && mouse && nodeById(linkFrom) && (
                 <line x1={pin(nodeById(linkFrom)!).x} y1={pin(nodeById(linkFrom)!).y} x2={mouse.x} y2={mouse.y} stroke="#e0525a" strokeWidth="2" strokeDasharray="6 4" />
               )}
             </svg>
-
-            {/* Nodes */}
-            {board.nodes.map((n) => (
-              <NodeCard
-                key={n.id}
-                n={n}
-                data={data}
-                selected={selected?.type === "node" && selected.id === n.id}
-                linking={linkFrom === n.id}
-                linkTarget={!!linkFrom && linkFrom !== n.id}
-                editing={editing === n.id}
-                onPointerDown={(e) => onNodePointerDown(e, n)}
-                onStartLink={() => setLinkFrom(n.id)}
-                onOpen={() => n.refId && n.type === "item" && onOpenItem(n.refId)}
-                onEdit={() => setEditing(n.id)}
-                onText={(t) => updateNodeText(n.id, t)}
-                onDoneEdit={() => setEditing(null)}
-                onDelete={() => {
-                  setSelected({ type: "node", id: n.id });
-                  commit({ ...board, nodes: board.nodes.filter((x) => x.id !== n.id), edges: board.edges.filter((e) => e.from !== n.id && e.to !== n.id) });
-                }}
-              />
-            ))}
           </div>
 
           {board.nodes.length === 0 && (

@@ -6,7 +6,7 @@ import type { DocBlock, PhoneApps, PhoneMedia, PhoneThread, SceneId } from "@/ty
 import { Scene } from "@/components/visuals/Scene";
 import { CaseUIContext } from "@/components/case/CaseContext";
 import { useCase } from "@/lib/game/store";
-import { videoSrc } from "@/lib/media";
+import { scenePhoto, videoSrc } from "@/lib/media";
 import { cx } from "@/components/ui/primitives";
 
 type PhoneBlock = Extract<DocBlock, { type: "phone" }>;
@@ -25,11 +25,20 @@ function useFinder() {
 /** A clip with a poster. Falls back to the poster when the file is missing. */
 export function VideoClip({ video, poster, stamp, autoPlay }: { video?: string; poster: SceneId; stamp?: string; autoPlay?: boolean }) {
   const src = video ? videoSrc(video) : null;
+  const [failed, setFailed] = useState(false);
   return (
     <div className="relative bg-black">
-      {src ? (
+      {src && !failed ? (
         // eslint-disable-next-line jsx-a11y/media-has-caption -- the transcript is shown under the clip
-        <video src={src} controls playsInline autoPlay={autoPlay} preload="metadata" className="block aspect-video w-full bg-black object-contain" data-testid="video-player" />
+        <video
+          src={`${src}#t=0.1`}
+          poster={scenePhoto(poster) ?? undefined}
+          controls
+          playsInline
+          autoPlay={autoPlay}
+          preload="metadata"
+          onError={() => setFailed(true)}
+          className="block aspect-video w-full bg-black object-contain" data-testid="video-player" />
       ) : (
         <div className="relative">
           <Scene id={poster} />
