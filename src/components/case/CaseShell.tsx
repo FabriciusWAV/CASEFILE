@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   BookOpen, Clock, FileSearch, FileText, Fingerprint, FolderOpen, Gavel, LayoutGrid, Map, Menu,
   MessagesSquare, NotebookPen, Route, Skull, UserRound, Users, X, ChevronLeft, MapPinned, Lightbulb, CircleHelp, MessageSquareText,
 } from "lucide-react";
 import { useCase } from "@/lib/game/store";
 import { formatClock } from "@/lib/format";
+import { IDLE_LIMIT, isVideoPlaying } from "@/lib/game/playtime";
 import { Logo } from "@/components/ui/Logo";
 import { Badge, cx } from "@/components/ui/primitives";
 import { CaseUIContext } from "./CaseContext";
@@ -53,14 +54,39 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
     if (ready && progress.status === "not_started") start();
   }, [ready, progress.status, start]);
 
-  // Playtime: counts while the tab is visible.
+  // Track the last user activity so idle time is not counted as playtime.
+  const lastActivity = useRef(0);
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    lastActivity.current = Date.now();
+    const mark = () => {
+      lastActivity.current = Date.now();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") mark();
+    };
+    const opts: AddEventListenerOptions = { passive: true, capture: true };
+    const events = ["pointerdown", "pointermove", "keydown", "wheel", "scroll", "touchstart"] as const;
+    for (const e of events) window.addEventListener(e, mark, opts);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      for (const e of events) window.removeEventListener(e, mark, opts);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
+  // Playtime: counts while the tab is visible and the player is not idle.
   useEffect(() => {
     if (!ready || progress.status !== "active") return;
     const id = setInterval(() => {
-      if (document.visibilityState === "visible") tick(1);
+      if (isVideoPlaying()) lastActivity.current = Date.now();
+      const isIdle = Date.now() - lastActivity.current >= IDLE_LIMIT;
+      setIdle(isIdle);
+      if (!isIdle && document.visibilityState === "visible") tick(1);
     }, 1000);
     return () => clearInterval(id);
   }, [ready, progress.status, tick]);
+  const clockPaused = idle && progress.status === "active";
 
   useEffect(() => setNavOpen(false), [pathname]);
 
@@ -210,8 +236,14 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
               </span>
               <TeamButton />
               <AmbienceToggle />
-              <span className="flex items-center gap-1.5 font-mono text-ink-300 tabular">
-                <Clock size={13} className={progress.status === "active" ? "text-signal-400" : ""} />
+              <span
+                data-testid="play-clock"
+                data-idle={clockPaused ? "true" : "false"}
+                title={clockPaused ? "Timeren er sat på pause – ingen aktivitet" : undefined}
+                aria-label={clockPaused ? `Spilletid ${formatClock(progress.playSeconds)} – timeren er sat på pause, ingen aktivitet` : undefined}
+                className={cx("flex items-center gap-1.5 font-mono tabular transition-colors", clockPaused ? "text-ink-500" : "text-ink-300")}
+              >
+                <Clock size={13} className={progress.status === "active" && !clockPaused ? "text-signal-400" : ""} />
                 {formatClock(progress.playSeconds)}
               </span>
               {progress.status === "closed" ? <Badge tone="green">Afsluttet</Badge> : <Badge tone="red">Aktiv</Badge>}

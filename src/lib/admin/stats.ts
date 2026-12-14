@@ -32,6 +32,10 @@ export interface StageRow {
   playing: number;
   nudges: number;
   concrete: number;
+  /** Median active play time (seconds) at which players reached this step. */
+  medianSecondsAt: number | null;
+  /** Median active play time (seconds) spent on this step, for players who moved on (or submitted). */
+  medianSecondsSpent: number | null;
 }
 
 export interface CaseStats {
@@ -41,6 +45,14 @@ export interface CaseStats {
   solved: number;
   avgScore: number | null;
   medianSeconds: number | null;
+  /** Median play time of submitted reports that solved / did not solve the case. */
+  medianSecondsSolved: number | null;
+  medianSecondsUnsolved: number | null;
+  /** 25th and 75th percentile of the play time of submitted reports. */
+  p25Seconds: number | null;
+  p75Seconds: number | null;
+  /** Median last known play time of players counted as stopped (idle, no report). */
+  medianSecondsBeforeStop: number | null;
   avgHints: number | null;
   team: number;
   /** Count per answer 1..5 (For nem … For svær). */
@@ -55,6 +67,17 @@ const median = (xs: number[]) => {
   const m = Math.floor(s.length / 2);
   return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
 };
+/** Percentile (0..1) with linear interpolation between the closest ranks. */
+const percentile = (xs: number[], q: number) => {
+  if (xs.length === 0) return null;
+  const s = [...xs].sort((a, b) => a - b);
+  const pos = (s.length - 1) * q;
+  const lo = Math.floor(pos);
+  const hi = Math.ceil(pos);
+  return Math.round(s[lo] + (s[hi] - s[lo]) * (pos - lo));
+};
+const hasSeconds = (e: PlayEventRow | undefined): e is PlayEventRow & { play_seconds: number } =>
+  e != null && typeof e.play_seconds === "number" && Number.isFinite(e.play_seconds);
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
 
 export function caseStats(data: CaseData, events: PlayEventRow[], now = Date.now()): CaseStats {
@@ -68,9 +91,13 @@ export function caseStats(data: CaseData, events: PlayEventRow[], now = Date.now
 
   const finalIndex = data.hints.length + 1;
   const stages: StageRow[] = [
-    ...data.hints.map((h, i) => ({ index: i + 1, id: h.id, title: h.title, reached: 0, stopped: 0, playing: 0, nudges: 0, concrete: 0 })),
-    { index: finalIndex, id: "klar-til-rapport", title: "Alle trin klaret – mangler at aflevere rapporten", reached: 0, stopped: 0, playing: 0, nudges: 0, concrete: 0 },
+    ...data.hints.map((h, i) => ({ index: i + 1, id: h.id, title: h.title, reached: 0, stopped: 0, playing: 0, nudges: 0, concrete: 0, medianSecondsAt: null, medianSecondsSpent: null })),
+    { index: finalIndex, id: "klar-til-rapport", title: "Alle trin klaret – mangler at aflevere rapporten", reached: 0, stopped: 0, playing: 0, nudges: 0, concrete: 0, medianSecondsAt: null, medianSecondsSpent: null },
   ];
+  // Per step: the play times at which sessions reached it, and how long they then spent on it.
+  const secondsAt = new Map<number, number[]>(stages.map((s) => [s.index, []]));
+  const secondsSpent = new Map<number, number[]>(stages.map((s) => [s.index, []]));
+  const beforeStop: number[] = [];
   const submits: PlayEventRow[] = [];
   const ratings: number[] = [];
 
@@ -84,6 +111,30 @@ export function caseStats(data: CaseData, events: PlayEventRow[], now = Date.now
     const submit = [...list].reverse().find((e) => e.kind === "submit");
     if (submit) submits.push(submit);
     const done = attempt.some((e) => e.kind === "submit");
+    const attemptSubmit = [...attempt].reverse().find((e) => e.kind === "submit");
+
+    // Play time when each step was first reached in this attempt (events without a time are skipped).
+    const reachedAt = new Map<number, number>();
+    for (const e of attempt) {
+      if (e.kind === "stage" && e.stage_index && hasSeconds(e) && !reachedAt.has(e.stage_index)) reachedAt.set(e.stage_index, e.play_seconds);
+    }
+    const startEvent = attempt[0]?.kind === "start" ? attempt[0] : undefined;
+    if (!reachedAt.has(1) && hasSeconds(startEvent)) reachedAt.set(1, startEvent.play_seconds);
+    // A report at 0 s comes from a version without the play clock: no usable time.
+    const submitSeconds = hasSeconds(attemptSubmit) && attemptSubmit.play_seconds > 0 ? attemptSubmit.play_seconds : null;
+    // All steps done but no "klar-til-rapport" event seen (e.g. the last steps and the report in one burst).
+    const finalFromSubmit = !reachedAt.has(finalIndex) && submitSeconds != null;
+    if (finalFromSubmit) reachedAt.set(finalIndex, submitSeconds);
+    for (const [index, at] of reachedAt) {
+      secondsAt.get(index)?.push(at);
+      if (index === finalIndex && finalFromSubmit) continue; // reached and left at the same moment: no time on the step
+      // Moved on: the first later step reached (or the report), whichever came first.
+      const next = [...reachedAt].filter(([i]) => i > index).map(([, t]) => t);
+      if (submitSeconds != null) next.push(submitSeconds);
+      if (next.length === 0) continue;
+      const spent = Math.min(...next) - at;
+      if (spent >= 0) secondsSpent.get(index)?.push(spent);
+    }
 
     for (const e of attempt) {
       if (e.kind !== "hint") continue;
@@ -100,11 +151,22 @@ export function caseStats(data: CaseData, events: PlayEventRow[], now = Date.now
       const current = stages.find((s) => s.index === (lastStage?.stage_index ?? 1));
       const lastAt = Date.parse(attempt[attempt.length - 1]?.created_at ?? list[list.length - 1].created_at);
       if (current) {
-        if (now - lastAt > IDLE_MS) current.stopped++;
-        else current.playing++;
+        if (now - lastAt > IDLE_MS) {
+          current.stopped++;
+          const lastTimed = [...attempt].reverse().find(hasSeconds);
+          if (lastTimed) beforeStop.push(lastTimed.play_seconds);
+        } else current.playing++;
       }
     }
   }
+
+  for (const s of stages) {
+    s.medianSecondsAt = median(secondsAt.get(s.index) ?? []);
+    s.medianSecondsSpent = median(secondsSpent.get(s.index) ?? []);
+  }
+  // Completion times: a time of 0 means the report came from a version without the play clock.
+  const submitSeconds = (list: PlayEventRow[]) => list.map((s) => s.play_seconds ?? 0).filter((x) => x > 0);
+  const allTimes = submitSeconds(submits);
 
   const difficulty = [0, 0, 0, 0, 0];
   ratings.forEach((r) => difficulty[r - 1]++);
@@ -114,7 +176,12 @@ export function caseStats(data: CaseData, events: PlayEventRow[], now = Date.now
     submitted: submits.length,
     solved: submits.filter((s) => s.solved).length,
     avgScore: avg(submits.map((s) => s.score ?? 0)),
-    medianSeconds: median(submits.map((s) => s.play_seconds ?? 0).filter((x) => x > 0)),
+    medianSeconds: median(allTimes),
+    medianSecondsSolved: median(submitSeconds(submits.filter((s) => s.solved))),
+    medianSecondsUnsolved: median(submitSeconds(submits.filter((s) => s.solved === false))),
+    p25Seconds: percentile(allTimes, 0.25),
+    p75Seconds: percentile(allTimes, 0.75),
+    medianSecondsBeforeStop: median(beforeStop),
     avgHints: avg(submits.map((s) => s.hints_used ?? 0)),
     team: submits.filter((s) => s.team).length,
     difficulty,

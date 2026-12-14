@@ -39,7 +39,7 @@ function diff(caseId: string, p: CaseProgress, before: Sent | undefined, sent: R
   }
   if (!rec || rec.startedAt !== p.startedAt) {
     // A new (or restarted) case. Hints opened before statistics existed are not replayed.
-    events.push({ kind: "start", caseId });
+    events.push({ kind: "start", caseId, playSeconds: p.playSeconds });
     rec = { startedAt: p.startedAt, hints: rec ? [] : [...(p.hints ?? [])] };
   }
   const hints = p.hints ?? [];
@@ -47,14 +47,14 @@ function diff(caseId: string, p: CaseProgress, before: Sent | undefined, sent: R
     if (rec.hints.includes(key)) continue;
     const [hintId, level] = key.split(":");
     const step = data.hints.findIndex((h) => h.id === hintId);
-    events.push({ kind: "hint", caseId, stage: hintId, stageIndex: step >= 0 ? step + 1 : null, hintLevel: level === "2" ? 2 : 1 });
+    events.push({ kind: "hint", caseId, stage: hintId, stageIndex: step >= 0 ? step + 1 : null, hintLevel: level === "2" ? 2 : 1, playSeconds: p.playSeconds });
   }
   rec = { ...rec, hints: [...hints] };
   if (p.status === "active") {
     const hint = nextHint(data, new Set(p.flags));
     const stage = hint?.id ?? "klar-til-rapport";
     if (stage !== rec.stage) {
-      events.push({ kind: "stage", caseId, stage, stageIndex: hint ? hintStep(data, hint) : data.hints.length + 1 });
+      events.push({ kind: "stage", caseId, stage, stageIndex: hint ? hintStep(data, hint) : data.hints.length + 1, playSeconds: p.playSeconds });
       rec = { ...rec, stage };
     }
   }

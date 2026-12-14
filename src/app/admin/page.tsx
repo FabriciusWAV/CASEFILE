@@ -52,6 +52,7 @@ const caseName = (id: string | null) => {
 };
 
 const pct = (n: number, of: number) => (of ? Math.round((n / of) * 100) : 0);
+const dur = (seconds: number | null) => (seconds == null ? "—" : formatDuration(seconds));
 
 export default function AdminPage() {
   const auth = useAuth();
@@ -210,7 +211,7 @@ function Dashboard() {
         <SectionTitle
           icon={<AlertTriangle size={15} />}
           title="Hvor sidder folk fast?"
-          sub="Hvert trin er sagens hint-trin i den tilsigtede rækkefølge. “Stoppet her” = sidste kendte position, ingen aktivitet i 30 min og ingen rapport afleveret."
+          sub="Hvert trin er sagens hint-trin i den tilsigtede rækkefølge. “Stoppet her” = sidste kendte position, ingen aktivitet i 30 min og ingen rapport afleveret. Tiderne er aktiv spilletid (uret står stille, når fanen er skjult, eller spilleren er inaktiv); “tid på trinnet” tæller kun spillere, der kom videre."
         />
         <StuckView stats={stats} />
       </section>
@@ -259,7 +260,14 @@ function CaseCard({ s }: { s: CaseStats }) {
         <Figure label="Afleveret" value={s.submitted} sub={s.players ? `${pct(s.submitted, s.players)}% af startede` : undefined} />
         <Figure label="Opklaret" value={s.submitted ? `${pct(s.solved, s.submitted)}%` : "—"} sub={s.submitted ? `${s.solved} af ${s.submitted}` : undefined} />
         <Figure label="Gns. score" value={s.avgScore == null ? "—" : Math.round(s.avgScore)} />
-        <Figure label="Median tid" value={s.medianSeconds == null ? "—" : formatDuration(s.medianSeconds)} />
+        <Figure
+          label="Median tid"
+          value={dur(s.medianSeconds)}
+          sub={s.p25Seconds != null && s.p75Seconds != null ? `25–75 %: ${formatDuration(s.p25Seconds)} – ${formatDuration(s.p75Seconds)}` : undefined}
+        />
+        <Figure label="Tid · opklaret" value={dur(s.medianSecondsSolved)} />
+        <Figure label="Tid · ikke opklaret" value={dur(s.medianSecondsUnsolved)} />
+        <Figure label="Tid før de giver op" value={dur(s.medianSecondsBeforeStop)} sub="Median, sidst kendte spilletid" />
         <Figure label="Hints pr. rapport" value={s.avgHints == null ? "—" : s.avgHints.toFixed(1)} />
         <Figure label="Som hold" value={s.team} />
         <Figure label="Spillernes dom" value={verdict} sub={answers ? `${answers} svar` : undefined} />
@@ -301,6 +309,10 @@ function StuckView({ stats }: { stats: CaseStats[] }) {
   const s = stats.find((x) => x.caseId === caseId) ?? stats[0];
   const top = Math.max(1, ...s.stages.map((r) => r.reached));
   const worst = [...s.stages].sort((a, b) => b.stopped - a.stopped)[0];
+  const slowest = s.stages.reduce<(typeof s.stages)[number] | null>(
+    (best, r) => (r.medianSecondsSpent != null && r.medianSecondsSpent > 0 && (best == null || r.medianSecondsSpent > (best.medianSecondsSpent ?? 0)) ? r : best),
+    null,
+  );
   return (
     <Panel>
       <div className="flex flex-wrap gap-1 border-b border-ink-800 p-2" role="tablist">
@@ -328,11 +340,13 @@ function StuckView({ stats }: { stats: CaseStats[] }) {
             </div>
           )}
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] text-left text-sm">
+            <table className="w-full min-w-[960px] text-left text-sm">
               <thead className="text-[11px] tracking-wide text-ink-400 uppercase">
                 <tr className="border-b border-ink-800">
                   <th className="px-4 py-2 font-medium">Trin</th>
                   <th className="px-4 py-2 font-medium">Nået hertil</th>
+                  <th className="px-4 py-2 text-right font-medium">Median tid ved trin</th>
+                  <th className="px-4 py-2 text-right font-medium">Median tid på trinnet</th>
                   <th className="px-4 py-2 text-right font-medium">Spiller nu</th>
                   <th className="px-4 py-2 text-right font-medium">Stoppet her</th>
                   <th className="px-4 py-2 text-right font-medium">Puf</th>
@@ -353,6 +367,13 @@ function StuckView({ stats }: { stats: CaseStats[] }) {
                         </div>
                         <span className="tabular w-8 text-right text-xs text-ink-300">{r.reached}</span>
                       </div>
+                    </td>
+                    <td className="tabular px-4 py-2 text-right whitespace-nowrap text-ink-300">{r.medianSecondsAt == null ? "—" : formatDuration(r.medianSecondsAt)}</td>
+                    <td
+                      className={cx("tabular px-4 py-2 text-right whitespace-nowrap", r === slowest ? "font-semibold text-amber-cf" : "text-ink-300")}
+                      title={r === slowest ? "Det trin spillerne bruger længst tid på" : undefined}
+                    >
+                      {r.medianSecondsSpent == null ? "—" : formatDuration(r.medianSecondsSpent)}
                     </td>
                     <td className="tabular px-4 py-2 text-right text-ink-300">{r.playing || ""}</td>
                     <td className={cx("tabular px-4 py-2 text-right", r.stopped ? "font-semibold text-signal-300" : "text-ink-400")}>{r.stopped || ""}</td>
