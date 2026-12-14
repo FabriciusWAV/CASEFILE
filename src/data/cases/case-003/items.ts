@@ -74,7 +74,7 @@ export const items: CaseItem[] = [
     thumbnail: "l-cap",
     observations: [
       "Gul strikhue, gennemblødt. Identificeret af vennerne og kæresten som Rasmus'.",
-      "Fundet i tanglinjen ca. 2,1 km nord for sommerhuset og ca. 1,1 km nord for bunkerne i klitkanten.",
+      "Fundet i tanglinjen ca. 2,1 km nord for sommerhuset og knap 1 km nord for bunkerne i klitkanten.",
       "Strømmen langs kysten løb lørdag aften og natten til søndag mod nord.",
       "Der er sand inde i huen – mere, end der normalt er i noget, der har ligget i vandet.",
     ],
@@ -239,7 +239,7 @@ export const items: CaseItem[] = [
         type: "table",
         columns: ["Mast", "Placering", "Dækker"],
         rows: [
-          ["LØK-1", "Løkken by", "Løkken by, havnen, nedkørslen til stranden og stranden nord for byen"],
+          ["LØK-1", "Løkken by", "Løkken by, strandfronten, nedkørslen syd for byen og stranden nord for byen"],
           ["HVK-2", "Hvorup Klit", "Sommerhusområdet Hvorup Klit, klitterne og stranden fra Løkkens sydkant til Grønhøj, inkl. bunkerne"],
         ],
       },
@@ -259,7 +259,7 @@ export const items: CaseItem[] = [
     observations: [
       "Kl. 18:32 sendte telefonen 41 MB data – typisk for en video, der uploades til en sky.",
       "Sidste kontakt med nettet kl. 18:47 på HVK-2. Herefter er telefonen slukket eller ødelagt.",
-      "De ubesvarede opkald fra Thomas kl. 20:45 og senere er gået direkte på telefonsvareren.",
+      "Opkaldene fra Thomas og Emil fra kl. 20:45 gik direkte på telefonsvareren – telefonen var ikke længere på nettet.",
     ],
     content: [
       {
@@ -271,6 +271,9 @@ export const items: CaseItem[] = [
           ["18:32", "Data op: 41 MB", "HVK-2"],
           ["18:47", "Sidste registrering på nettet", "HVK-2"],
           ["20:45", "Indgående opkald (Thomas Vinther) – ikke forbundet", "—"],
+          ["21:03", "Indgående opkald (Thomas Vinther) – ikke forbundet", "—"],
+          ["21:10", "Indgående opkald (Emil Sørensen) – ikke forbundet", "—"],
+          ["22:30", "Indgående opkald (Thomas Vinther) – ikke forbundet", "—"],
         ],
         emphasis: [2, 3],
       },
@@ -288,7 +291,7 @@ export const items: CaseItem[] = [
     title: "Rasmus Krogs iCloud (spejling af telefonen)",
     category: "Digitalt spor",
     datetime: "Synkroniseret senest lør. 10. okt. 2026, 18:33",
-    location: "iCloud – adgang givet af Louise Holm",
+    location: "iCloud – adgang via Louise Holm, efter kendelse",
     source: "IT-efterforskningen, Nordjyllands Politi",
     summary: "Beskeder og fotos fra den forsvundne telefon, som de lå i skyen.",
     thumbnail: "l-bunker-video",
@@ -325,7 +328,7 @@ export const items: CaseItem[] = [
               contact: "Anders",
               flag: "found:anders-thread",
               messages: [
-                { dir: "out", time: "Lør. 15:02", text: "Jeg går til politiet mandag og fortæller om 15. august. Du kan nå at gøre det selv først. Det er bedre for dig" },
+                { dir: "out", time: "Lør. 15:02", text: "Jeg går til politiet mandag og fortæller om natten til den 16. august. Du kan nå at gøre det selv først. Det er bedre for dig" },
                 { dir: "in", time: "Lør. 15:09", text: "Lad være med at skrive om det. Vi snakker. Bare os to" },
                 { dir: "out", time: "Lør. 17:52", text: "Jeg går ned til bunkerne. Kom hvis du vil snakke. Kun dig" },
               ],
@@ -614,15 +617,15 @@ export const items: CaseItem[] = [
               { t: "18:00", v: 80 },
               { t: "18:10", v: 120 },
               { t: "18:20", v: 960 },
-              { t: "18:30", v: 1030 },
-              { t: "18:40", v: 410 },
-              { t: "18:50", v: 980 },
+              { t: "18:30", v: 380 },
+              { t: "18:40", v: 520 },
+              { t: "18:50", v: 940 },
               { t: "19:00", v: 230 },
               { t: "19:10", v: 90 },
               { t: "19:20", v: 140 },
             ],
             summary: [
-              ["Skridt 18:20–19:00", "3.380"],
+              ["Skridt 18:20–19:00", "2.800"],
               ["Etager 18:20–19:00", "9 (stigning ca. 27 m)"],
               ["Gennemsnitlig gangfart 18:20–18:30", "Rask gang"],
             ],
@@ -729,6 +732,7 @@ export const items: CaseItem[] = [
       "18:19 på LØK-1 (Løkken by og nedkørslen til stranden).",
       "18:28–18:52 på HVK-2 – masten, der dækker klitterne og bunkerne syd for Løkken.",
       "18:58–19:09 igen på LØK-1. 19:14 tilbage på HVK-2 (sommerhuset).",
+      "HVK-2 dækker også sommerhuset. Men vennerne siger, at Anders først kom hjem ca. kl. 19:15, og terrassevideoen kl. 18:24 viser, at hans bil var væk.",
     ],
     content: [
       {
@@ -860,7 +864,7 @@ export const items: CaseItem[] = [
     requires: ["viewed:e-lastvideo-analysis", "found:anders-steps"],
     observations: [
       "Ligsøgningshunden markerede kl. 10:40 i læsiden af bunkeren, ca. 3 m under bunkerens tag.",
-      "Rasmus Krog blev fundet under ca. 60 cm sand. Han var fuldt påklædt. Telefonen var ikke på ham.",
+      "Rasmus Krog blev fundet under ca. 40 cm sand, hvoraf en del var føget til i løbet af natten og søndagen. Han var fuldt påklædt. Telefonen var ikke på ham.",
       "Bunkerens tag er en skrå betonplade 2,8 m over sandet. Der er blod på den nederste kant.",
       "På hans jakke sidder sorte hundehår.",
     ],
@@ -871,7 +875,7 @@ export const items: CaseItem[] = [
         rows: [
           ["Fundet", "Tirs. 13.10.2026 kl. 10:40"],
           ["Sted", "Læsiden af bunkeren, 57,3556 N / 9,6912 Ø"],
-          ["Dybde", "Ca. 60 cm sand"],
+          ["Dybde", "Ca. 40 cm sand (delvis fygesand)"],
           ["Spor", "Blod på bunkerens nederste betonkant; sorte hundehår på jakken"],
         ],
       },
@@ -892,9 +896,9 @@ export const items: CaseItem[] = [
     requires: ["viewed:d-dogsearch"],
     observations: [
       "Dødsårsag: kraniebrud i baghovedet efter fald fra højde mod en betonkant.",
-      "To blå mærker på brystet, som passer med et kraftigt skub med to hænder.",
+      "To blå mærker midt på brystet, som er forenelige med et kraftigt skub med to hænder.",
       "Intet sand i luftvejene: Han var død, da han blev dækket med sand.",
-      "Maveindhold og ligpletter passer med, at døden indtrådte lørdag aften, ca. 1–2 timer efter et måltid omkring kl. 17.",
+      "Ligforandringerne er forenelige med, at døden indtrådte lørdag aften. Et mere præcist tidspunkt kan ikke fastslås retsmedicinsk – det må fastlægges ud fra efterforskningen.",
     ],
     content: [
       { type: "heading", text: "Obduktionserklæring (uddrag)" },
@@ -904,7 +908,7 @@ export const items: CaseItem[] = [
           ["Dødsårsag", "Kraniebrud efter fald fra højde mod betonkant"],
           ["Øvrige fund", "To blå mærker midt på brystet (skub)"],
           ["Luftveje", "Intet sand – død før tildækning"],
-          ["Tidspunkt", "Lørdag aften, sandsynligvis mellem kl. 18 og 19"],
+          ["Tidspunkt", "Forenelig med lørdag aften – kan ikke fastslås nærmere"],
         ],
       },
       { type: "signature", name: "Overlæge S. Brix", role: "Retsmedicinsk Institut", date: "14.10.2026" },
@@ -1011,7 +1015,7 @@ export const items: CaseItem[] = [
     title: "Vagtplan og kollegaforklaring – fiskerestauranten",
     category: "Vidneudsagn",
     datetime: "Lør. 10. okt. 2026",
-    location: "Fiskerestaurant ved Løkken havn (fiktiv)",
+    location: "Fiskerestaurant ved stranden i Løkken (fiktiv)",
     source: "Politiassistent K. Dahl",
     summary: "Kims vagt i køkkenet lørdag aften.",
     requires: ["asked:kim.night"],
@@ -1047,10 +1051,10 @@ export const items: CaseItem[] = [
     category: "Telefondata",
     datetime: "Lør. 10. okt. 2026",
     location: "Master ved Løkken",
-    source: "Teleoperatør, efter kendelse",
+    source: "Teleoperatør, efter samtykke fra Kim Mølgaard",
     summary: "Kims telefon lørdag aften.",
     requires: ["asked:kim.msg"],
-    observations: ["Kims telefon var på LØK-1 (Løkken by og havnen) uafbrudt fra 15:48 til 23:10. Den var aldrig på HVK-2."],
+    observations: ["Kims telefon var på LØK-1 (Løkken by og strandfronten) uafbrudt fra 15:48 til 23:10. Den var aldrig på HVK-2."],
     content: [
       {
         type: "table",

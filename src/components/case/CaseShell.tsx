@@ -10,6 +10,7 @@ import {
 import { useCase } from "@/lib/game/store";
 import { formatClock } from "@/lib/format";
 import { IDLE_LIMIT, isVideoPlaying } from "@/lib/game/playtime";
+import { victimRole } from "@/lib/game/victimRole";
 import { Logo } from "@/components/ui/Logo";
 import { Badge, cx } from "@/components/ui/primitives";
 import { CaseUIContext } from "./CaseContext";
@@ -133,7 +134,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
           >
             <span className={cx("w-4 font-mono text-[10px] tabular", active ? "text-signal-400" : "text-ink-400")}>{String(s.n).padStart(2, "0")}</span>
             <Icon size={15} className={active ? "text-signal-400" : "text-ink-400 group-hover:text-ink-200"} />
-            <span className="flex-1">{s.label}</span>
+            <span className="flex-1">{s.slug === "victim" ? victimRole(data.meta.crimeType).nav : s.label}</span>
             {count > 0 && <span className="rounded-full bg-signal-600 px-1.5 text-[10px] font-semibold text-white tabular">{count}</span>}
             {s.slug === "report" && progress.status === "closed" && <Badge tone="green">Indsendt</Badge>}
           </Link>
@@ -254,6 +255,8 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
             className={cx(
               "w-full flex-1 animate-fade-in",
               pathname.replace(/\/$/, "").endsWith("/map") ? "min-h-0" : "mx-auto max-w-[1400px] px-4 py-6 md:px-8 md:py-8",
+              // The practice case's floating coach covers the bottom of the page on phones.
+              data.meta.tutorial && !pathname.replace(/\/$/, "").endsWith("/map") && "max-md:pb-72",
             )}
           >
             {children}

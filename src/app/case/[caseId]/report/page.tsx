@@ -6,7 +6,7 @@ import { AlertTriangle, Check, CheckCircle2, CircleSlash, FileWarning, Gavel, Lo
 import type { CaseSolution } from "@/types/case";
 import type { SubmittedReport } from "@/types/progress";
 import { useActiveCase } from "@/lib/game/useActiveCase";
-import { scoreReport } from "@/lib/game/scoring";
+import { evidenceGoal, scoreReport } from "@/lib/game/scoring";
 import { investigationProgress } from "@/lib/game/progression";
 import { formatDuration } from "@/lib/format";
 import { Portrait } from "@/components/visuals/Portrait";
@@ -173,7 +173,7 @@ function ReportForm() {
               value={narrative}
               onChange={(e) => setNarrative(e.target.value)}
               rows={6}
-              placeholder="Fredag kl. … "
+              placeholder="Hvem gjorde hvad, hvornår og hvordan …"
               className="focus-ring w-full rounded border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-400"
             />
           </Section>
@@ -315,7 +315,7 @@ function Debrief() {
   const rows = [
     { label: "Gerningsperson", ok: s.culprit.correct, pts: s.culprit, yours: yourCulprit?.name ?? "—", truth: culprit.name },
     { label: "Motiv", ok: s.motive.correct, pts: s.motive, yours: data.report.motives.find((m) => m.id === r.motiveId)?.label ?? "—", truth: data.report.motives.find((m) => m.id === sol.motiveId)!.label },
-    { label: "Hændelsesforløb", ok: s.method.correct, pts: s.method, yours: `Mulighed ${data.report.methods.findIndex((m) => m.id === r.methodId) + 1}`, truth: data.report.methods.find((m) => m.id === sol.methodId)!.label },
+    { label: "Hændelsesforløb", ok: s.method.correct, pts: s.method, yours: data.report.methods.find((m) => m.id === r.methodId)?.label ?? "—", truth: data.report.methods.find((m) => m.id === sol.methodId)!.label },
     ...(data.report.questions ?? []).map((q) => {
       const pts = s.questions?.find((x) => x.id === q.id) ?? { correct: false, points: 0, max: 0 };
       const label = (id?: string) => q.options.find((o) => o.id === id)?.label ?? "—";
@@ -398,7 +398,8 @@ function Debrief() {
               <div className="grid gap-3 p-4 md:grid-cols-[170px_1fr_70px]">
                 <div className="text-sm font-medium text-ink-100">Understøttende beviser</div>
                 <div className="text-[13px] text-ink-400">
-                  {s.evidence.matched.length} af {r.supportingItemIds.length} valgte beviser er centrale i sagen.
+                  {s.evidence.matched.length} af {r.supportingItemIds.length} valgte beviser er centrale i sagen. Fuld score kræver {evidenceGoal(sol, r.decisiveItemId)} centrale
+                  beviser; hvert bevis uden betydning for sagen koster 1 point.
                 </div>
                 <div className="text-right font-mono text-sm text-ink-300 tabular">
                   {s.evidence.points}/{s.evidence.max}

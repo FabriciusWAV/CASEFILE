@@ -28,7 +28,7 @@ export const suspects: Suspect[] = [
         sources: ["e-snap"],
       },
       {
-        text: "Han har ikke kørekort. Fra Dalum til bageriet tager det ca. 20 minutter på cykel – hver vej.",
+        text: "Han har ikke kørekort. Fra Dalum til bageriet er der ca. 4 km – ca. 15–20 minutter på cykel hver vej.",
         requires: ["asked:mads.night"],
         sources: ["d-staff"],
       },
@@ -103,7 +103,7 @@ export const suspects: Suspect[] = [
     statedAlibi: "Hjemme i Hunderup med sin mand hele lørdag aften.",
     findings: [
       {
-        text: "Hendes mand bekræfter, at de var hjemme. De havde videoopkald med hendes søster fra 20:45 til ca. 21:40.",
+        text: "Hendes mand bekræfter, at de var hjemme. De havde videoopkald med hendes søster fra 20:45 til ca. 21:40 – det viser også opkaldsloggen på hendes telefon.",
         requires: ["viewed:d-lene-husband"],
         sources: ["d-lene-husband"],
       },

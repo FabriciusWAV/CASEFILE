@@ -152,8 +152,13 @@ export default function InterrogationRoom() {
                     </div>
                   ) : (
                     <div key={i} className="flex gap-3">
-                      <span className="mt-0.5 w-14 shrink-0 font-mono text-[10.5px] font-semibold tracking-wider text-ink-400 uppercase">
-                        {s.name.split(" ")[0].slice(0, 6)}
+                      <span
+                        className={cx(
+                          "mt-0.5 w-14 shrink-0 font-mono text-[10.5px] font-semibold tracking-wider uppercase",
+                          a.by === "detective" ? "text-signal-400" : "text-ink-400",
+                        )}
+                      >
+                        {a.by === "detective" ? "Efterf." : s.name.split(" ")[0].slice(0, 8)}
                       </span>
                       <p className="text-[14px] leading-relaxed text-ink-200">{a.text}</p>
                     </div>

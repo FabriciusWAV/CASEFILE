@@ -145,23 +145,23 @@ export const report: ReportForm = {
   methodTitle: "Hvad skete der med Jesper Kragh?",
   motives: [
     { id: "inheritance", label: "At arve boet og pensionen, før skilsmissen blev underskrevet" },
-    { id: "jealousy", label: "Jalousi: afdøde havde fundet en ny" },
+    { id: "jealousy", label: "Jalousi: ægtefællen havde opdaget, at afdøde havde en elskerinde" },
     { id: "firm-sale", label: "At forhindre salget af familiefirmaet" },
     { id: "drunk-driving", label: "At skjule en spirituskørsel" },
     { id: "revenge", label: "Hævn over en uretfærdig fyring" },
-    { id: "rejection", label: "Afvisning: afdøde afsluttede et hemmeligt forhold – og en fælles fremtid – samme aften" },
+    { id: "rejection", label: "Afvisning: afdøde afsluttede et hemmeligt forhold samme aften" },
     { id: "robbery", label: "Røveri af telefon og penge" },
   ],
   methods: [
-    { id: "accident", label: "Ulykke: Jesper gik hjem langs havnen, faldt i vandet fra kajen ved Toldbodgade og druknede." },
-    { id: "assault-quay", label: "Jesper blev overfaldet på vej hjem langs havnen, slået ned og skubbet i vandet." },
-    { id: "hit-run", label: "Jesper blev påkørt af en beruset bilist på Toldbodgade og lagt i havnen for at skjule påkørslen." },
+    { id: "accident", label: "Ulykke: Jesper gik beruset hjem langs havnen, faldt, slog hovedet mod kajkanten og druknede. Telefonen gik tabt i vandet." },
+    { id: "assault-quay", label: "Jesper blev overfaldet på vej hjem langs havnen, slået ned bagfra og skubbet i vandet. Gerningspersonen tog telefonen med." },
+    { id: "hit-run", label: "Jesper blev påkørt af en beruset bilist på vej hjem og lagt i vandet for at skjule påkørslen. Telefonen blev smidt væk." },
     {
       id: "jetty",
       label:
-        "Jesper blev hentet i bil og kørt til en træbro opstrøms. Under et skænderi blev han skubbet, slog hovedet og faldt bevidstløs i åen. Gerningspersonen lod ham ligge, tog hans telefon og sendte en sms, så det så ud, som om han stadig var i live.",
+        "Jesper blev kørt væk fra byen og skubbet under et skænderi, slog hovedet og faldt bevidstløs i vandet. Bagefter blev hans telefon brugt til at sende et falsk livstegn.",
     },
-    { id: "suicide", label: "Selvmord: Jesper gik selv i vandet efter at have sendt en sidste besked." },
+    { id: "suicide", label: "Selvmord: Jesper gik selv i vandet efter at have sendt en sidste besked og slået telefonen fra." },
   ],
   questions: [
     {
@@ -173,7 +173,7 @@ export const report: ReportForm = {
         { id: "quay", label: "Kajen ved Toldbodgade – på vejen hjem" },
         { id: "findspot", label: "Kajen ved Bådevænget – hvor han blev fundet" },
         { id: "bridge", label: "Stien ved broen over Gudenåen ved Tørvebryggen" },
-        { id: "jetty", label: "Kanobroen ved Vasen – ca. 3,5 km opstrøms" },
+        { id: "jetty", label: "Kanobroen ved Vasen" },
       ],
     },
     {
@@ -181,10 +181,10 @@ export const report: ReportForm = {
       short: "Tidspunkt",
       title: "Hvornår gik han i vandet?",
       options: [
-        { id: "t0055", label: "Mellem 00:55 og 01:05 – lige efter, at han gik fra julefrokosten" },
+        { id: "t0055", label: "Mellem 00:55 og 01:05" },
         { id: "t0119", label: "Mellem 01:19 og 01:23" },
-        { id: "t0145", label: "Mellem 01:45 og 02:00 – efter den sidste sms" },
-        { id: "t0400", label: "Mellem kl. 04 og 06 om morgenen" },
+        { id: "t0145", label: "Mellem 01:45 og 02:00" },
+        { id: "t0400", label: "Mellem 04:00 og 06:00" },
       ],
     },
     {
@@ -193,7 +193,7 @@ export const report: ReportForm = {
       title: "Havde gerningspersonen hjælp?",
       options: [
         { id: "none", label: "Nej – gerningspersonen handlede alene" },
-        { id: "maria", label: "Ja – Maria Kragh kørte til havnen og hjalp bagefter" },
+        { id: "maria", label: "Ja – Maria Kragh kørte til byen og hjalp bagefter" },
         { id: "nikolaj", label: "Ja – Nikolaj Kragh dækkede med sms'en om, at Jesper sov hos ham" },
         { id: "kenneth", label: "Ja – Kenneth Bach lokkede Jesper ud fra restauranten" },
       ],

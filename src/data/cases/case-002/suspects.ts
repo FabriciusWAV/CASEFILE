@@ -18,7 +18,7 @@ export const suspects: Suspect[] = [
     background: [
       "Jesper flyttede hjemmefra i september efter mange skænderier. Maria blev boende i huset i Dronningborg med Ida og Oscar.",
       "Skilsmissepapirerne var udfyldt, men ikke underskrevet. Venner fortæller, at parret i de sidste uger var begyndt at tale sammen igen.",
-      "Beskrives som rolig og ordentlig. Hun ringede selv til politiet lørdag middag, da Jesper ikke kom til Idas opvisning.",
+      "Beskrives som rolig og ordentlig. Hun fik dødsbudskabet lørdag kl. 10:20, mens hun gjorde Ida klar til sin opvisning – Jesper havde lovet at komme.",
     ],
     motive:
       "Da skilsmissen ikke var underskrevet, arver hun som ægtefælle en stor del af boet – herunder Jespers 70 % af firmaet – og hun er begunstiget i hans pensionsordning på 3,1 mio. kr.",
@@ -179,7 +179,7 @@ export const suspects: Suspect[] = [
       "Var aftenens chauffør til julefrokosten og drak ikke.",
     ],
     motive: "Intet kendt motiv ved første afhøring.",
-    statedAlibi: "Gik fra julefrokosten kl. 00:14, kørte fra P-huset direkte hjem til Kristrup og lå i seng kl. ca. 00:40.",
+    statedAlibi: "Gik fra julefrokosten kl. 00:14, kørte fra P-huset direkte hjem til Kristrup og lå i seng inden kvart i et.",
     findings: [
       {
         text: "Hun og Jesper sendte sms'er til hinanden kl. 23:58, 00:01 og 00:49.",
@@ -187,7 +187,7 @@ export const suspects: Suspect[] = [
         sources: ["e-telco-jesper"],
       },
       {
-        text: "Hun havde et hemmeligt forhold til Jesper siden april og er gravid i 12. uge.",
+        text: "Hun havde et hemmeligt forhold til Jesper siden april og er godt tolv uger henne.",
         requiresAny: ["asked:sara.relationship"],
         sources: ["e-scan", "e-icloud"],
       },

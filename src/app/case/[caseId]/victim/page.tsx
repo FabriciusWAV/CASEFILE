@@ -5,19 +5,25 @@ import { useActiveCase } from "@/lib/game/useActiveCase";
 import { ItemCard } from "@/components/case/ItemCard";
 import { Portrait } from "@/components/visuals/Portrait";
 import { PageHeader, Panel, PanelHeader } from "@/components/ui/primitives";
+import { caseDayLabel } from "@/lib/format";
+import { victimRole } from "@/lib/game/victimRole";
+
 
 export default function VictimPage() {
   const { data, progress, ui } = useActiveCase();
   const v = data.victim;
+  const role = victimRole(data.meta.crimeType);
   return (
     <>
-      <PageHeader eyebrow="03 · Offer" title={v.name} description={`${v.age} år · ${v.personal[1][1]}`} />
+      <PageHeader eyebrow={`03 · ${role.eyebrow}`} title={v.name} description={`${v.age} år · ${v.personal[1][1]}`} />
       <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
         <div className="space-y-4">
           <Panel className="overflow-hidden">
             <div className="relative">
               <Portrait id={v.portrait} />
-              <div className="absolute top-3 left-3 rounded-[2px] bg-black/70 px-2 py-0.5 font-mono text-[10px] tracking-widest text-ink-200">AFDØD</div>
+              {role.badge && (
+                <div className="absolute top-3 left-3 rounded-[2px] bg-black/70 px-2 py-0.5 font-mono text-[10px] tracking-widest text-ink-200">{role.badge}</div>
+              )}
             </div>
             <dl className="divide-y divide-ink-800 border-t border-ink-700 text-sm">
               {v.personal.map(([k, val]) => (
@@ -51,7 +57,7 @@ export default function VictimPage() {
             </div>
           </Panel>
           <Panel>
-            <PanelHeader title="Sidste kendte bevægelser" icon={<Activity size={13} />} meta="Fredag 6. november" />
+            <PanelHeader title="Sidste kendte bevægelser" icon={<Activity size={13} />} meta={caseDayLabel(data.geo.window.from)} />
             <ol className="relative space-y-4 p-5 pl-8">
               <li aria-hidden className="absolute top-6 bottom-6 left-[19px] w-px list-none bg-ink-700" />
               {v.lastKnown.map((l) => {

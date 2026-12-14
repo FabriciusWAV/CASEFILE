@@ -9,6 +9,7 @@ const solution: CaseSolution = {
   culpritId: "jonas",
   motiveId: "embezzlement",
   methodId: "staged-visitor",
+  answers: { time: "t2250", exit: "front" },
   decisiveItemIds: ["e-alarmlog", "d-alarm", "e-email-tonight", "e-valet", "e-anpr"],
   keyItemIds: [
     "e-email-tonight",
@@ -40,9 +41,9 @@ const solution: CaseSolution = {
   summary: [
     "Siden marts 2025 havde økonomidirektør Jonas Brandt godkendt 37 fiktive fakturaer fra Nordhavn Freight Consulting ApS – et tomt selskab ejet af hans svoger, Kasper Mørk. I alt blev 11,42 mio. kr. trukket ud af Vedel Maritime.",
     "Henrik Vedel opdagede svindlen i oktober. Fredag eftermiddag skrev han til Jonas og bad ham komme til villaen kl. 22:30, efter at han havde vist sig til gallaen. Han meldte selv afbud til gallaen for at være alene. Mandag ville han gå til advokat og politi.",
-    "Jonas brugte gallaen som alibi. Han lod sin telefon ligge i frakken i garderoben, bad om bilen i valet kl. 22:02 og kørte til Hellerup. Henrik lukkede ham ind ad hoveddøren og skænkede to glas whisky i arbejdsværelset. Kl. ca. 22:50 – da Henrik vendte sig mod reolen – slog Jonas ham to gange i baghovedet med bronzestatuetten.",
-    "Derefter iscenesatte han et indbrud: Han tog de printede fakturaer og urene fra det åbne pengeskab, rev skufferne ud, tørrede sit glas af og knuste terrassedørens rude indefra. På vej ud tilkoblede han alarmen med Sofie Lunds kode, som han havde fået på mail i oktober – i den tro, at et tilkoblet hus ville få indbruddet til at se ud, som om det skete senere på natten.",
-    "Det blev hans fejl: Glasbrudsdetektoren var aktiv fra 23:01 og registrerede intet. Ruden var altså knust, mens huset var frakoblet – af den person, der tilkoblede alarmen og gik ud ad hoveddøren.",
+    "Jonas brugte gallaen som alibi. Han lod sin telefon ligge i frakken i garderoben, bad om bilen i valet kl. 22:02 og kørte til Hellerup. Henrik lukkede ham ind ad hoveddøren, skænkede to glas whisky i arbejdsværelset og åbnede kl. 22:38 pengeskabet, hvor han opbevarede de printede fakturaer. Kl. ca. 22:50 – da Henrik vendte sig mod reolen – slog Jonas ham to gange i baghovedet med bronzestatuetten.",
+    "Derefter iscenesatte han et indbrud: Han tog fakturaerne og urene fra det åbne pengeskab, rev skufferne ud, tørrede sit glas af og knuste terrassedørens rude indefra. På vej ud tilkoblede han alarmen med Sofie Lunds kode, som han havde fået på mail i oktober – i den tro, at et tilkoblet hus ville få indbruddet til at se ud, som om det skete senere på natten.",
+    "Det blev hans fejl: Glasbrudsdetektoren var aktiv fra 23:01 og registrerede intet. Ruden var altså knust, mens huset var frakoblet – af den person, der tilkoblede alarmen og gik ud ad hoveddøren. DNA-profilen fra kanten af glas B kan nu sammenholdes med en referenceprøve fra Jonas Brandt.",
   ],
   reconstructionTitle: "Rekonstruktion – fredag 6. november",
   reconstruction: [
@@ -53,7 +54,7 @@ const solution: CaseSolution = {
     { time: "22:02", text: "Jonas beder om bilen i valet og efterlader telefonen i garderoben." },
     { time: "22:21", text: "ANPR registrerer bilen på Strandvejen mod nord. Det er begyndt at regne." },
     { time: "22:27", text: "Jonas parkerer på hjørnet ved Kystlunden og går gennem regnen til hoveddøren. Henrik lukker ham ind." },
-    { time: "22:30–22:48", text: "Samtale i arbejdsværelset med to glas whisky. Henrik konfronterer ham med de printede fakturaer." },
+    { time: "22:30–22:48", text: "Samtale i arbejdsværelset med to glas whisky. Kl. 22:38 åbner Henrik pengeskabet og konfronterer ham med de printede fakturaer." },
     { time: "22:49–22:51", text: "Jonas slår Henrik ned bagfra med bronzestatuetten. Henriks puls topper og falder." },
     { time: "22:52–23:01", text: "Jonas iscenesætter indbruddet, tager fakturaer, ure og statuetten og tilkobler alarmen med Sofies kode." },
     { time: "23:07", text: "ANPR registrerer bilen på vej tilbage mod byen." },
@@ -63,9 +64,9 @@ const solution: CaseSolution = {
     camilla:
       "Camilla løj om at sove på hotellet for at skjule sin affære med Frederik Holm. Men hun stod på scenen kl. 22:40–22:52 – netop da Henrik døde – og blev fotograferet før og efter.",
     mikkel:
-      "Mikkel løj om sit besøg og stjal 20.000 kr. Men faderen var i live kl. 21:52, efter Mikkel var kørt, og Mikkel var på Nørrebro fra 22:03. Hans sko var tørre, og DNA'et på glas B er ikke hans.",
+      "Mikkel løj om sit besøg og stjal 20.000 kr. Men faderen var i live kl. 21:52, efter Mikkel var kørt, og bartenderen og bodegaens kamera placerer Mikkel på Bodega Ravnen på Nørrebro fra 22:05 til 01:52. Hans sko var tørre, og DNA'et på glas B er ikke hans.",
     sofie:
-      "Sofies kode blev brugt kl. 23:01, men hun talte i telefon fra Valby fra 22:08 til 23:57. Hun stod tilmed til at tabe på Henriks død: Uden anerkendelse af faderskabet og det nye testamente har hun ingen arveret.",
+      "Sofies kode blev brugt kl. 23:01, men hun talte i telefon fra Valby fra 22:08 til 23:57. Hun stod tilmed til at tabe på Henriks død: Uden anerkendelse af faderskabet og det nye testamente må hun føre en usikker faderskabssag for overhovedet at kunne arve.",
   },
   twist:
     "Indbruddet var iscenesat indefra – og gallaen, der skulle være det perfekte alibi, var netop det, Henrik selv havde foreslået som dække for mødet. Det tilkoblede alarmanlæg, som skulle styrke indbrudsteorien, blev det bevis, der fældede gerningspersonen.",

@@ -61,7 +61,7 @@ export const interrogations: Interrogation[] = [
         answer: [
           { by: "note", text: "Han ser ned i bordet i lang tid." },
           { by: "suspect", text: "Søndag morgen, før vi ringede, sagde Anders, at vi skulle sige, at alle fire var hjemme hele aftenen. Han sagde, at ellers ville I tro, det var mig. På grund af slagsmålet." },
-          { by: "suspect", text: "Jeg har en bøde for vold. Jeg var bange. Det var for min skyld, troede jeg." },
+          { by: "suspect", text: "Jeg har en dom for vold. Jeg var bange. Det var for min skyld, troede jeg." },
           { by: "suspect", text: "Anders kørte efter øl ved sekstiden og kom tilbage over en time senere. Jeg tænkte ikke over det. Hvem tænker over en øltur?" },
         ],
         leadNote: "Simon bekræfter, at vennerne aftalte deres forklaring søndag morgen – efter Anders' forslag.",
@@ -75,7 +75,7 @@ export const interrogations: Interrogation[] = [
   {
     suspectId: "louise",
     room: "Kontor, Hjørring Politistation",
-    intro: "Louise Holm kommer direkte fra en nattevagt og har stadig sit medarbejderkort i en snor om halsen. Hun har grædt, men hun svarer klart og præcist.",
+    intro: "Louise Holm har ikke sovet, siden vennerne ringede søndag morgen. Hun har stadig sit medarbejderkort fra sygehuset i en snor om halsen. Hun har grædt, men hun svarer klart og præcist.",
     questions: [
       {
         id: "louise.rasmus",
@@ -141,7 +141,7 @@ export const interrogations: Interrogation[] = [
         category: "Baggrund",
         answer: [
           { by: "suspect", text: "Han er min bedste ven. Siden børnehaven. Han er den, der altid ringer, når man har det skidt." },
-          { by: "suspect", text: "Men det sidste år har han været et andet sted. Stille. Han drak mindre og så mere ud over vandet." },
+          { by: "suspect", text: "Men det sidste år har han været et andet sted. Stille. Han drak mindre og kunne sidde og stirre ud i luften midt i en samtale." },
         ],
       },
       {
@@ -327,7 +327,7 @@ export const interrogations: Interrogation[] = [
       },
       {
         id: "anders.steps",
-        text: "Din telefon gik 3.380 skridt og 9 etager mellem 18:20 og 19:00. Hvorfor?",
+        text: "Din telefon gik 2.800 skridt og 9 etager mellem 18:20 og 19:00. Hvorfor?",
         category: "Konfrontation",
         requires: ["found:anders-steps"],
         answer: [
@@ -379,11 +379,12 @@ export const interrogations: Interrogation[] = [
         category: "Konfrontation",
         requires: ["viewed:d-dogsearch"],
         answer: [
-          { by: "note", text: "Anders' advokat lægger en hånd på hans arm. Anders ryster den af." },
+          { by: "note", text: "Anders er nu sigtet og har sin forsvarer med. Forsvareren lægger en hånd på hans arm. Anders ryster den af." },
           { by: "suspect", text: "Jeg ville bare snakke med ham. Han skulle ikke ødelægge alt. Mit job, mine forældre, det hele. For en ulykke for to år siden." },
+          { by: "suspect", text: "Jeg sad i bilen ved nedkørslen i et kvarter. Jeg ringede til min mor og fik ikke sagt noget. Så gik jeg derned." },
           { by: "suspect", text: "Han stod oppe på bunkeren og sagde, at han havde skrevet til ham – sønnen. At det var for sent. Jeg tog fat i ham. Han faldt." },
           { by: "suspect", text: "Han trak ikke vejret. Jeg gik i panik. Jeg ville ikke …" },
-          { by: "note", text: "Han siger ikke noget om sandet. Advokaten afbryder afhøringen." },
+          { by: "note", text: "Han siger ikke noget om sandet. Forsvareren afbryder afhøringen." },
         ],
         setsFlags: ["anders_confessed"],
         leadNote: "Anders Bech indrømmer, at han var ved bunkeren, og at Rasmus »faldt«.",
@@ -447,7 +448,7 @@ export const interrogations: Interrogation[] = [
         category: "Alibi",
         requires: ["group_lie"],
         answer: [
-          { by: "suspect", text: "Han skrev i gruppen kl. 17:58, at han kørte efter øl, og kørte med Bonnie lige efter. Kort efter, Rasmus var gået." },
+          { by: "suspect", text: "Han skrev i gruppen kl. 17:58, at han kørte efter øl, og kørte med Bonnie lige efter. Det var kun få minutter efter, at Rasmus var gået." },
           { by: "suspect", text: "Han kom tilbage omkring kvart over syv. Bonnie var drivvåd og fuld af sand. Han gik om bag huset og spulede sine støvler ved udehanen i lang tid." },
           { by: "suspect", text: "Jeg tænkte bare, at han havde været nede ved vandet med hunden. Men supermarkedet ligger ikke ved vandet." },
         ],

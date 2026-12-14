@@ -28,10 +28,10 @@ const solution: CaseSolution = {
     "e-terrace-analysis": "Thomas' video kl. 18:24 brød vennernes fælles alibi: Anders, Bonnie og Anders' bil var væk.",
     "e-telco-anders": "Anders' telefon var på masten ved klitterne og bunkerne 18:28–18:52 – præcis da Rasmus forsvandt.",
     "e-receipt": "Øllet blev købt kl. 19:06, med højst to i kø. »Der var kø« forklarede ikke en time og et kvarter.",
-    "e-phone-anders": "3.380 skridt og 9 etager op mellem 18:20 og 19:00 – en tur op ad klitten. Samtalen med Rasmus blev slettet kl. 19:22.",
+    "e-phone-anders": "2.800 skridt og 9 etager op mellem 18:20 og 19:00 – en tur op ad klitten. Samtalen med Rasmus blev slettet kl. 19:22.",
     "d-hitrun": "Flugtbilistsagen fra august 2024: en sølvgrå stationcar med skade på højre forlygte. Rasmus sad på passagersædet.",
     "e-invoice": "Anders' bil fik ny højre forlygte i Aalborg tre dage efter – betalt kontant, »rådyr«.",
-    "d-dogsearch": "Rasmus lå under 60 cm sand i læsiden af bunkeren, med blod på betonkanten og sorte hundehår på jakken.",
+    "d-dogsearch": "Rasmus lå under ca. 40 cm sand i læsiden af bunkeren, med blod på betonkanten og sorte hundehår på jakken.",
     "d-autopsy": "Kraniebrud efter et fald mod betonkanten, mærker efter et skub med to hænder – og intet sand i luftvejene: Han var død, før han blev dækket.",
   },
   headline: "Anders Bech skubbede Rasmus Krog ned fra bunkeren i klitkanten og gravede ham ned i sandet for at forhindre, at han gik til politiet med flugtbilistsagen fra 2024.",
@@ -47,7 +47,7 @@ const solution: CaseSolution = {
     { time: "17:50", text: "Rasmus går fra sommerhuset mod stranden." },
     { time: "17:52", text: "»Jeg går ned til bunkerne. Kom hvis du vil snakke. Kun dig.«" },
     { time: "17:58", text: "Anders skriver, at han kører efter øl, og kører med Bonnie." },
-    { time: "18:19–18:20", text: "Anders parkerer ved nedkørslen ved Løkken og ringer til sin mor." },
+    { time: "ca. 18:05–18:20", text: "Anders parkerer ved nedkørslen ved Løkken, sidder i bilen et kvarter og ringer til sin mor." },
     { time: "18:24", text: "Thomas filmer Simon og Emil på terrassen. Anders' bil er væk." },
     { time: "18:28–18:31", text: "Anders går langs klitfoden til bunkerne. Bonnie løber i forvejen." },
     { time: "18:31", text: "Rasmus' sidste video: »Bonnie? … Anders?«" },
@@ -61,7 +61,7 @@ const solution: CaseSolution = {
   ],
   cleared: {
     simon:
-      "Simon havde slået sig med Rasmus og var den oplagte mistænkte – men de var forsonet lørdag morgen, og han skålede på terrassen kl. 18:24 og gik kun 347 skridt hele aftenen. Han løj for gruppen, fordi Anders bildte ham ind, at det var for hans skyld.",
+      "Simon havde slået sig med Rasmus og var den oplagte mistænkte – men de var forsonet lørdag morgen, og han skålede på terrassen kl. 18:24 og gik kun 347 skridt mellem 17:30 og 19:20. Han løj for gruppen, fordi Anders bildte ham ind, at det var for hans skyld.",
     louise:
       "Louise arver 1,2 mio. kr., men forsikringen var gensidig og oprettet ved huskøbet. Hun var på vagt i Hjørring, 25 km væk, og brugte sit kort 18:22 og 18:49. Hun løj om »rydde op« for at beskytte Rasmus' eftermæle.",
     thomas:

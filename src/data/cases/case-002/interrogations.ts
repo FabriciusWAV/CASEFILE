@@ -91,7 +91,7 @@ export const interrogations: Interrogation[] = [
         answer: [
           { by: "note", text: "Hun ser længe på skærmbilledet." },
           { by: "suspect", text: "Nej. Han skrev aldrig med store bogstaver. Aldrig punktum. Han skrev »ok« og »ring«, og så var det det." },
-          { by: "suspect", text: "Og Nikolaj? De havde ikke talt sammen siden sommer. Det tænkte jeg slet ikke over i nat." },
+          { by: "suspect", text: "Og Nikolaj? De har knap nok talt sammen uden for kontoret siden sommer. Han har aldrig sovet derude. Det tænkte jeg slet ikke over i nat." },
         ],
       },
       {
@@ -101,7 +101,7 @@ export const interrogations: Interrogation[] = [
         requires: ["viewed:e-telco-jesper"],
         answer: [
           { by: "note", text: "Hun lukker øjnene et øjeblik." },
-          { by: "suspect", text: "Jeg fortrød. Fem minutter efter, at jeg havde lagt på. Jeg tog bilen og kørte ind for at hente ham. Børnene sov. Jeg lod dem være alene." },
+          { by: "suspect", text: "Jeg fortrød. Ti minutter efter, at jeg havde lagt på. Jeg tog bilen og kørte ind for at hente ham. Børnene sov. Jeg lod dem være alene." },
           { by: "suspect", text: "Det er derfor, jeg ikke sagde det. Jeg skammer mig. Jeg holdt ved restauranten og ringede, og han afviste mig. Så ringede jeg igen, og han tog den ikke." },
         ],
         setsFlags: ["maria_drove"],
@@ -133,7 +133,7 @@ export const interrogations: Interrogation[] = [
         text: "Hvornår så du din bror sidst?",
         category: "Baggrund",
         answer: [
-          { by: "suspect", text: "Ved baren på Pakhus. Vi skændtes ved ti-tiden, og bagefter holdt vi os fra hinanden." },
+          { by: "suspect", text: "Ved baren på Pakhus. Vi skændtes ved halv elleve-tiden, og bagefter holdt vi os fra hinanden." },
           { by: "suspect", text: "Da jeg gik, sad han og glanede ned i sin telefon." },
         ],
       },
@@ -204,11 +204,11 @@ export const interrogations: Interrogation[] = [
         requiresAny: ["viewed:d-taxi", "viewed:e-phus-log"],
         answer: [
           { by: "note", text: "Han læner sig tilbage og puster ud." },
-          { by: "suspect", text: "Okay. Jeg kørte selv. Jeg havde fået fire-fem øl. Hvis det kommer ud, mister jeg mit CE-kort, og så er jeg færdig i branchen." },
+          { by: "suspect", text: "Okay. Jeg kørte selv. Jeg havde fået fire-fem øl. Hvis det kommer ud, ryger kørekortet – også til lastbilerne – og så er jeg færdig i branchen." },
           { by: "suspect", text: "Men jeg kørte direkte hjem. Fem minutter. Jeg satte mig foran fjernsynet med en kamp. Tjek mit tv, tjek min telefon. Jeg var hjemme." },
         ],
         setsFlags: ["nikolaj_drunk"],
-        leadNote: "Nikolaj har givet samtykke til at udlevere sine tele- og streamingdata.",
+        leadNote: "Nikolaj er vejledt om, at han ikke har pligt til at udtale sig om spirituskørslen. Han har givet samtykke til at udlevere sine tele- og streamingdata.",
       },
       {
         id: "nikolaj.home",
@@ -235,7 +235,7 @@ export const interrogations: Interrogation[] = [
         text: "Hvorfor blev du fyret?",
         category: "Baggrund",
         answer: [
-          { by: "suspect", text: "Han sagde, jeg havde stjålet diesel på kortet. Halvandet tusind liter. Jeg har aldrig stjålet så meget som en kuglepen." },
+          { by: "suspect", text: "Han sagde, jeg havde stjålet diesel på kortet. Over 1.800 liter. Jeg har aldrig stjålet så meget som en kuglepen." },
           { by: "suspect", text: "Halvdelen af de tankninger er lavet, mens jeg holdt i Hamborg. Fagforeningen har papirerne. Han ville ikke se dem." },
         ],
         leadNote: "Bortvisningsbrevet og fagforeningens indsigelse er indhentet.",
@@ -331,7 +331,7 @@ export const interrogations: Interrogation[] = [
         category: "Alibi",
         answer: [
           { by: "suspect", text: "Jeg var chauffør for et par kolleger, men de ville blive. Så jeg gik ved kvart over tolv, hentede bilen i P-huset og kørte hjem til Kristrup." },
-          { by: "suspect", text: "Jeg lå i seng kvart i et. Jeg skulle tidligt op. Vi har vagt om lørdagen." },
+          { by: "suspect", text: "Jeg lå i seng inden kvart i et. Jeg skulle tidligt op. Vi har vagt om lørdagen." },
         ],
         leadNote: "P-husets nummerpladelog er rekvireret.",
       },
@@ -367,6 +367,7 @@ export const interrogations: Interrogation[] = [
           { by: "suspect", text: "Okay. Ja. Det var mig. Han ville tale, og vi kørte en tur." },
           { by: "suspect", text: "Jeg satte ham af ved broen ved Tørvebryggen ved halv to-tiden. Han ville gå hjem langs havnen. Han var fuld. Jeg skulle aldrig have ladet ham gå alene." },
           { by: "note", text: "Hun ser direkte på dig, mens hun siger det." },
+          { by: "note", text: "Sara Holm er herefter sigtet og vejledt om sin ret til ikke at udtale sig og til at få en forsvarer. Hun ønsker at fortsætte uden." },
         ],
         setsFlags: ["sara_pickup"],
         leadNote: "Der er udstedt ransagningskendelse til Sara Holms bil.",
@@ -380,7 +381,7 @@ export const interrogations: Interrogation[] = [
         answer: [
           { by: "note", text: "Hun er stille længe." },
           { by: "suspect", text: "Siden april. Han sagde, at han ville gå fra Maria. Han sagde det i april, og han sagde det igen i oktober." },
-          { by: "suspect", text: "Jeg er gravid. Tolv uger. Scanningen … den gav jeg ham. Han græd, da han så den." },
+          { by: "suspect", text: "Jeg er gravid. Snart tretten uger. Scanningen … den gav jeg ham. Han græd, da han så den." },
         ],
       },
       {

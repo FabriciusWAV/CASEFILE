@@ -86,7 +86,7 @@ export const suspects: Suspect[] = [
         sources: ["e-neighbour", "e-sms-mikkel"],
       },
       {
-        text: "Taxa hentede ham på Kystlunden 4 kl. 21:41 og satte ham af på Nørrebrogade kl. 22:03. Kortbetalinger på Bodega Ravnen 22:14, 23:31 og 01:48.",
+        text: "Taxa hentede ham på Kystlunden 4 kl. 21:41 og satte ham af på Nørrebrogade kl. 22:03. Kortbetalinger på Bodega Ravnen 22:14, 23:31 og 01:48. Bartender og bodegaens kamera placerer ham der fra 22:05 til 01:52.",
         requiresAny: ["viewed:e-taxi"],
         sources: ["e-taxi"],
       },
@@ -101,7 +101,7 @@ export const suspects: Suspect[] = [
         sources: ["e-bureau"],
       },
       {
-        text: "Hans sms til faderen kl. 21:55 blev besvaret af en levende Henrik Vedel kl. 21:52 – faderen var i live, efter Mikkel var kørt.",
+        text: "Faderen sendte ham en sms kl. 21:52 – elleve minutter efter, at taxaen hentede Mikkel. Henrik Vedel var i live, efter at Mikkel var kørt.",
         requiresAny: ["viewed:e-sms-mikkel"],
         sources: ["e-sms-mikkel"],
       },
@@ -194,7 +194,7 @@ export const suspects: Suspect[] = [
     age: 31,
     portrait: "sofie",
     role: "Direktionsassistent",
-    relation: "Henrik Vedels personlige assistent gennem fire år. Har egen nøgle og alarmkode til villaen.",
+    relation: "Henrik Vedels personlige assistent siden februar 2022. Har egen nøgle og alarmkode til villaen.",
     personal: [
       ["Født", "30. april 1995, Aarhus"],
       ["Stilling", "Direktionsassistent, Vedel Maritime A/S"],

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, CheckSquare, Fingerprint, MessagesSquare, Sparkles, Square, Users } from "lucide-react";
 import { useActiveCase } from "@/lib/game/useActiveCase";
 import { interrogationStatus, investigationProgress } from "@/lib/game/progression";
-import { relativeTime } from "@/lib/format";
+import { relativeTime, signatureName } from "@/lib/format";
 import { isMet } from "@/lib/game/conditions";
 import { Scene } from "@/components/visuals/Scene";
 import { Portrait } from "@/components/visuals/Portrait";
@@ -55,7 +55,7 @@ export default function OverviewPage() {
                 ))}
               </div>
               <div className="mt-6 font-serif text-lg italic opacity-80" style={{ fontFamily: "'Segoe Script', 'Brush Script MT', cursive" }}>
-                L. Thorsen
+                {signatureName(data.overview.briefingFrom)}
               </div>
             </div>
           </Panel>

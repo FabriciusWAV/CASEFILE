@@ -46,7 +46,7 @@ export const geo: CaseGeo = {
       suspects: ["camilla", "mikkel", "sofie"],
       items: ["e-study", "e-terrace", "e-safe", "e-glasses", "e-shoeprint", "e-shelf", "e-bureau", "e-alarmlog", "e-printer", "d-patrol", "d-forensic", "d-alarm"],
       surveillance: ["e-alarmlog"],
-      events: ["t01", "t02", "t06", "t09", "t10", "t12", "t13", "t14", "t15", "t29", "t30", "t32", "t41", "t42", "t43"],
+      events: ["t01", "t02", "t06", "t09", "t10", "t12", "t13", "t14", "t15", "t44", "t29", "t30", "t32", "t41", "t42", "t43"],
     },
     {
       id: "loc-neighbour",

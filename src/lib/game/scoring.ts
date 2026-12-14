@@ -10,6 +10,12 @@ import { hintPenalty } from "./hints";
  * and the questions share 15 (any remainder goes to the culprit).
  * Concrete hints then cost 2 points each (at most 10); the total never goes below 0.
  */
+/** How many key items (besides the decisive one) a report must cite for full evidence points. */
+export function evidenceGoal(solution: CaseSolution, decisiveItemId?: string): number {
+  const available = solution.keyItemIds.filter((id) => id !== decisiveItemId).length;
+  return Math.max(1, Math.min(5, available));
+}
+
 export function scoreReport(
   data: CaseData,
   solution: CaseSolution,
@@ -23,7 +29,9 @@ export function scoreReport(
 
   const matched = report.supportingItemIds.filter((id) => solution.keyItemIds.includes(id));
   const irrelevant = report.supportingItemIds.length - matched.length;
-  const evidencePoints = Math.max(0, Math.min(15, matched.length * 3 - irrelevant));
+  // Full marks for citing five key items (or all of them, when the decisive item leaves fewer); -1 per irrelevant item.
+  const evidenceTarget = evidenceGoal(solution, report.decisiveItemId);
+  const evidencePoints = Math.max(0, Math.min(15, Math.round((matched.length * 15) / evidenceTarget) - irrelevant));
 
   const thorough = investigationProgress(data, progress).percent;
   const thoroughPoints = Math.round((thorough / 100) * 10);

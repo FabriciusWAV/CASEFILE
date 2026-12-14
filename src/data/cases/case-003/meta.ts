@@ -34,7 +34,7 @@ export const overview: CaseOverview = {
     "Søndag den 11. oktober kl. 07:52 ringede Anders Bech (32) og meldte sin ven Rasmus Krog (31) savnet. Fem venner fra Hjørring havde siden torsdag holdt drengetur i Anders' forældres sommerhus i Hvorup Klit syd for Løkken.",
     "Ifølge vennerne gik Rasmus lørdag ca. kl. 17:50 ned til stranden for at se solnedgangen. Han kom ikke tilbage. Vennerne ledte efter ham fra kl. 21, men ringede først til politiet søndag morgen.",
     "Søndag kl. 11:20 fandt redningstjenesten Rasmus' gule hue i vandkanten nord for sommerhusområdet. Eftersøgningen med helikopter og hunde har ikke fundet ham. Kystredningstjenesten mener, at han kan være druknet.",
-    "Jeg er ikke sikker. Vennerne fortæller præcis den samme historie, ned til minuttet. Der var et slagsmål fredag aften, og de ventede over ti timer med at ringe. Vi har fået lov til at se deres telefoner. Gå dem igennem.",
+    "Jeg er ikke sikker. Vennerne fortæller præcis den samme historie, ned til minuttet. Der var et slagsmål fredag aften, og de ventede til søndag morgen med at ringe – over 14 timer, efter at han sidst blev set. Vi har fået lov til at se deres telefoner. Gå dem igennem.",
   ],
   objectives: [
     { text: "Find ud af, hvornår og hvor Rasmus sidst blev set.", done: { requires: ["viewed:e-telco-rasmus"] } },
@@ -134,10 +134,10 @@ export const report: ReportForm = {
     { id: "none", label: "Intet motiv – Rasmus druknede ved et uheld" },
   ],
   methods: [
-    { id: "drowned", label: "Han gik i vandet ved stranden og druknede ved et uheld." },
-    { id: "left", label: "Han forlod frivilligt området og holder sig skjult." },
-    { id: "bunker", label: "Han blev fulgt til bunkerne på klitten, skubbet ned fra en bunker og gravet ned i sandet. Huen og telefonen blev smidt i havet." },
-    { id: "car", label: "Han blev samlet op i en bil på grusvejen og kørt væk fra området." },
+    { id: "drowned", label: "Han gik i vandet i tusmørket og druknede ved et uheld. Strømmen førte huen mod nord." },
+    { id: "left", label: "Han forlod frivilligt området, smed sin telefon og holder sig skjult." },
+    { id: "bunker", label: "Han mødte en, han kendte, ved bunkerne, blev skubbet ned og gravet ned i sandet. Huen og telefonen endte i havet." },
+    { id: "car", label: "Han blev samlet op i en bil på grusvejen, kørt væk og skjult et andet sted." },
   ],
   questions: [
     {
@@ -158,7 +158,7 @@ export const report: ReportForm = {
       options: [
         { id: "nobody", label: "Ingen – de andre vidste ikke, at han var væk" },
         { id: "emil", label: "Kun Emil" },
-        { id: "all", label: "De tre andre – de løj om, at han var hjemme, men vidste ikke hvorfor" },
+        { id: "all", label: "De tre andre venner – de løj om, at alle fire var hjemme, men vidste ikke, hvad de dækkede over" },
         { id: "accomplice", label: "Thomas og Simon – de hjalp med at skjule Rasmus" },
       ],
     },

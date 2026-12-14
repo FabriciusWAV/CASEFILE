@@ -90,7 +90,7 @@ export const items: CaseItem[] = [
     summary: "Den første patruljes rapport. Klassificerer hændelsen som en drukneulykke.",
     classification: "Tjenstligt",
     observations: [
-      "Patruljen ankom kl. 08:06. Anmelderen, havnearbejder Poul Engberg, havde set en mørk frakke i vandet på vej til arbejde.",
+      "Patruljen ankom kl. 08:06. Anmelderen, havnearbejder Poul Engberg, så i lyset fra sin cykellygte en mørk frakke i vandet på vej til arbejde.",
       "Patruljens vurdering bygger på, at afdøde var beruset, gik hjem alene langs havnen og havde en skade på baghovedet, der kunne stamme fra et fald mod kajen.",
       "Rapporten nævner ikke, hvor afdøde skulle være faldet i vandet.",
     ],
@@ -127,7 +127,7 @@ export const items: CaseItem[] = [
     category: "Rapport",
     datetime: "Søn. 6. dec. 2026, 14:00",
     location: "Retsmedicinsk Institut, Aarhus",
-    source: "Retsmediciner Dr. Birgitte Holt",
+    source: "Retsmediciner, overlæge Birgitte Holt",
     summary: "Dødsårsag, skaderne og alkoholmålingerne.",
     classification: "Fortroligt",
     observations: [
@@ -143,7 +143,7 @@ export const items: CaseItem[] = [
         rows: [
           ["Dødsårsag", "Drukning"],
           ["Medvirkende", "Kraniebrud med hjernerystelse (bevidstløshed)"],
-          ["Dødstidspunkt", "Fredag–lørdag mellem kl. 00 og 03 (temperatur, ligstivhed; vand 4 °C)"],
+          ["Dødstidspunkt", "Natten til lørdag mellem kl. 00 og 03 (temperatur, ligstivhed; vand 4 °C)"],
           ["Alkohol, blod", "1,42 ‰"],
           ["Alkohol, urin", "0,95 ‰"],
         ],
@@ -157,13 +157,13 @@ export const items: CaseItem[] = [
           "4 cm lang flænge på venstre side af baghovedet med underliggende kraniebrud. Skaden er påført af en lige, hård kant. I såret sidder små træsplinter (sendt til analyse, se E-03).",
           "Fingerformede blå mærker på begge overarme: tre på venstre, fire på højre. Mærkerne er friske og opstået kort før døden. Afstanden mellem dem passer bedst med en mindre hånd.",
           "Ingen afværgeskader på hænder eller underarme.",
-          "Hudafskrabninger på knoer, pande og næse, opstået efter døden (afdøde har drevet mod sten eller pæle).",
+          "Hudafskrabninger på knoer, pande og næse, opstået efter døden. Mønsteret er typisk for et legeme, der er ført med ansigtet nedad langs bunden eller mod sten og pæle.",
         ],
       },
       { type: "heading", text: "Vurdering" },
       {
         type: "paragraph",
-        text: "Skaden på baghovedet kan ikke være opstået ved et fald mod kajens stålkant ved findestedet: Den indeholder træfibre og har ingen spor af metal eller beton. Forholdet mellem alkohol i blod og urin viser, at afdøde stadig var i optagelsesfasen. Døden er derfor med stor sandsynlighed indtrådt inden for ca. en time efter den sidste indtagelse af alkohol.",
+        text: "Skaden på baghovedet kan ikke være opstået ved et fald mod en kajkant af stål, beton eller granit: Den indeholder træfibre og har ingen spor af metal, beton eller sten. Forholdet mellem alkohol i blod og urin viser, at afdøde stadig var i optagelsesfasen. Døden er derfor med stor sandsynlighed indtrådt inden for ca. en time efter den sidste indtagelse af alkohol.",
       },
       { type: "signature", name: "Birgitte Holt", role: "Overlæge, retsmediciner", date: "06.12.2026" },
     ],
@@ -250,7 +250,7 @@ export const items: CaseItem[] = [
     requiresAny: ["viewed:d-quay"],
     observations: [
       "Vandføringen var høj efter fire dage med regn. Strømmen gennem byen var 0,3–0,5 m/s, i havnebassinet 0,2–0,3 m/s.",
-      "En druknet person driver ikke altid med strømmen. Kroppen kan synke og ligge stille i en periode. Beregningen er derfor kun et skøn.",
+      "En druknet person driver ikke altid i overfladen. Luft i en tilknappet uldfrakke kan holde kroppen oppe en tid; ellers føres den langs bunden af strømmen. Beregningen er derfor kun et skøn.",
     ],
     content: [
       { type: "heading", text: "Udtalelse om strømforhold, 4.–5. december 2026" },
@@ -266,7 +266,7 @@ export const items: CaseItem[] = [
       },
       {
         type: "paragraph",
-        text: "Et legeme, der går i vandet ved kajen ved Toldbodgade, vil under disse forhold typisk nå Bådevænget inden for 1–2 timer og drive videre ud mod fjorden. At afdøde blev fundet ved Bådevænget kl. 07:55, passer bedre med, at han gik i vandet flere kilometer længere opstrøms, end med et fald ved Toldbodgade. Skønnet er usikkert.",
+        text: "Et legeme, der går i vandet ved kajen ved Toldbodgade, vil under disse forhold typisk nå Bådevænget inden for 1–2 timer. Et legeme, der går i åen ved Vasen, vil blive ført gennem byen og ind i havnen og vil typisk være 3–4 timer om at nå Bådevænget. Begge forløb kan forklare fundet kl. 07:55, fordi drivende genstande samles ved pælene. Strømmen kan derfor ikke afgøre, hvor afdøde gik i vandet – men den udelukker ikke et sted langt opstrøms. Skønnet er usikkert.",
       },
       { type: "signature", name: "Rune Alsing", role: "Hydrolog", date: "07.12.2026" },
     ],
@@ -321,8 +321,8 @@ export const items: CaseItem[] = [
     summary: "To stillbilleder: skænderiet med Kenneth Bach og Jesper, der går alene.",
     thumbnail: "r-doorcam-2331",
     observations: [
-      "23:31:12 — Kenneth Bach peger på afdøde. Lyden er optaget: »Det her skal du få betalt, Kragh.« Ingen af dem rører den anden.",
-      "23:36:40 — Kenneth går mod vest ad Tørvebryggen.",
+      "23:31:12 — Kenneth Bach peger på afdøde. Kameraet optager ikke lyd, men en tjener i døren hørte ham sige: »Det her skal du få betalt, Kragh.« Ingen af dem rører den anden.",
+      "23:36:40 — Kenneth går væk fra åen, op mod midtbyen.",
       "00:52:08 — Afdøde forlader restauranten alene i mørk uldfrakke med telefonen i hånden. Han går mod øst, mod havnen.",
     ],
     content: [
@@ -513,7 +513,7 @@ export const items: CaseItem[] = [
     thumbnail: "r-scan",
     requires: ["viewed:e-flat"],
     observations: [
-      "Udskriften viser en graviditet i uge 10+4. Den er dateret 19.11.2026. Navnefeltet er klippet af.",
+      "Udskriften viser en graviditet i uge 10+4 (ti uger og fire dage). Den er dateret 19.11.2026. Navnefeltet er klippet af.",
       "På bagsiden står med kuglepen: »Til far. Vi skal nok klare det. S«",
       "Maria Kragh er ikke gravid (oplyst af hende selv).",
     ],
@@ -609,7 +609,7 @@ export const items: CaseItem[] = [
     kind: "evidence",
     title: "Teledata – Sara Holms telefon",
     category: "Telefondata",
-    datetime: "Lør. 5. dec. 2026, 00:00–02:00",
+    datetime: "Fre. 4.–lør. 5. dec. 2026",
     location: "—",
     source: "Teleselskabet (retskendelse)",
     summary: "Kommunikation og master for Sara Holms telefon.",
@@ -886,8 +886,8 @@ export const items: CaseItem[] = [
     summary: "Indholdet af beskederne mellem afdøde og Sara Holm fredag aften.",
     requires: ["asked:sara.texts"],
     observations: [
-      "Sikkerhedskopien blev sidst opdateret kl. 01:46, mens telefonen var på RAN-K.",
-      "Afdøde skrev konsekvent med små bogstaver og uden punktum.",
+      "Beskederne blev sidst synkroniseret med iCloud kl. 01:46, mens telefonen var på RAN-K. Sms'en kl. 01:47 nåede ikke at komme med.",
+      "Afdøde skrev konsekvent med små bogstaver og uden punktum – højst med et komma.",
       "Kontakten er gemt som »Disp. S«.",
     ],
     content: [
@@ -897,8 +897,8 @@ export const items: CaseItem[] = [
         contact: "Disp. S",
         messages: [
           { dir: "in", time: "tirs. 22:40", text: "Har du sagt det til hende? Du lovede inden jul." },
-          { dir: "out", time: "tirs. 23:02", text: "snart. giv mig lidt tid" },
-          { dir: "out", time: "fre. 23:58", text: "jeg kan ikke det her mere. maria og jeg prøver igen for børnenes skyld. jeg betaler alt hvad du skal bruge men det er slut. undskyld" },
+          { dir: "out", time: "tirs. 23:02", text: "snart giv mig lidt tid" },
+          { dir: "out", time: "fre. 23:58", text: "jeg kan ikke det her mere, maria og jeg prøver igen for børnenes skyld, jeg betaler alt hvad du skal bruge men det er slut, undskyld" },
           { dir: "in", time: "lør. 00:01", text: "Det kan du ikke mene. Ikke over en sms. Jeg skal tale med dig I AFTEN." },
           { dir: "in", time: "lør. 00:49", text: "Jeg holder i P-huset. Jeg kører ikke før du kommer." },
         ],

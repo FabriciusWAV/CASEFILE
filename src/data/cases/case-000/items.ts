@@ -20,10 +20,11 @@ export const items: CaseItem[] = [
     summary: "Pengekassen i skrivebordsskuffen, som Ida fandt den søndag morgen.",
     thumbnail: "t-office",
     observations: [
-      "Skuffen og pengekassen er låst op med nøgle. Der er ingen ridser eller brudmærker.",
+      "Skuffen er låst op med nøgle, og pengekassen står åben. Der er ingen ridser eller brudmærker.",
       "Nøglen til skuffen hang på sin krog bag melsækkene, da politiet kom.",
       "I kassen ligger kun mønter for 37 kr. Sedlerne er væk.",
       "Der er ingen tegn på, at nogen har ledt efter andet: Skufferne ved siden af er urørte.",
+      "Der er ikke sikret fingeraftryk. Alle ansatte bruger skuffen og pengekassen til daglig, så spor herfra vil ikke kunne pege på én af dem.",
     ],
     content: [
       { type: "image", scene: "t-office", caption: "Fig. 1 — Skrivebordsskuffen med den åbne pengekasse.", stamp: `${J} / FOTO 01` },
@@ -31,7 +32,7 @@ export const items: CaseItem[] = [
         type: "fields",
         rows: [
           ["Skuffe", "Låst op med nøgle – ingen skader"],
-          ["Pengekasse", "Låst op med nøgle – ingen skader"],
+          ["Pengekasse", "Åben – ingen skader"],
           ["Tilbage i kassen", "37 kr. i mønter"],
         ],
       },
@@ -47,10 +48,11 @@ export const items: CaseItem[] = [
     datetime: "Lør. 28. nov. 2026, 14:10",
     location: "Bageriet Kringlen",
     source: "Kasseapparatet, udskrevet af Ida Holm",
-    summary: "Idas optælling af lørdagens kontanter: 8.400 kr. i sedler.",
+    summary: "Idas optælling af fredagens og lørdagens kontanter: 8.400 kr. i sedler.",
     observations: [
       "Optællingen er underskrevet af Ida Holm og stemmer med kasseapparatets salg.",
       "Pengene blev lagt i pengekassen kl. 14:10 og skulle i banken mandag.",
+      "Sedlerne var 6 × 1000 kr., 4 × 500 kr. og 4 × 100 kr.",
     ],
     content: [
       {
@@ -60,9 +62,9 @@ export const items: CaseItem[] = [
         lines: [
           ["Kontantsalg fredag", "3.150,00"],
           ["Kontantsalg lørdag", "5.287,00"],
-          ["Byttepenge tilbage i kassen", "-37,00"],
+          ["Heraf mønter (bliver i pengekassen)", "-37,00"],
         ],
-        total: ["Lagt i pengekassen", "8.400,00"],
+        total: ["Sedler lagt i pengekassen", "8.400,00"],
         footer: ["Optalt af: Ida Holm  kl. 14:10", "Sedler: 6 × 1000, 4 × 500, 4 × 100"],
       },
     ],
@@ -112,7 +114,7 @@ export const items: CaseItem[] = [
     observations: [
       "Alarmen blev slået fra lørdag kl. 21:11 og til igen kl. 21:18 med personalekoden.",
       "Personalekoden er fælles for de tre ansatte. Loggen kan ikke vise, hvem af dem der tastede den.",
-      "Der er ingen andre hændelser i løbet af natten.",
+      "Der er ingen andre hændelser mellem kl. 21:18 og søndag kl. 06:02.",
     ],
     content: [
       {
@@ -188,7 +190,7 @@ export const items: CaseItem[] = [
     thumbnail: "t-party",
     requires: ["asked:mads.night"],
     observations: [
-      "Billederne er taget kl. 21:06 og 21:20 og har placering i Dalum. Tidsstemplerne er ægte.",
+      "Billederne er taget kl. 21:06 og 21:20 og har placering i Dalum. Politiet har kontrolleret tidsstempler og placering i de originale filer.",
       "Mads er med på begge billeder.",
     ],
     content: [
@@ -212,11 +214,11 @@ export const items: CaseItem[] = [
     datetime: "Søn. 29. nov. 2026, 13:00",
     location: "Hunderup, Odense M",
     source: "Politiassistent M. Brandt",
-    summary: "Torben Bjerre om lørdag aften.",
+    summary: "Torben Bjerre afhørt som vidne om lørdag aften.",
     requires: ["asked:lene.night"],
     observations: [
       "Torben Bjerre bekræfter Lenes forklaring.",
-      "Parret havde videoopkald med Lenes søster fra kl. 20:45 til ca. 21:40. Søsteren bekræfter det.",
+      "Parret havde videoopkald med Lenes søster fra kl. 20:45 til ca. 21:40. Søsteren bekræfter det, og opkaldsloggen på Lenes telefon viser samme tidsrum.",
     ],
     content: [
       {
@@ -249,8 +251,8 @@ export const items: CaseItem[] = [
         subject: "forskud igen",
         body: [
           "Hej Lene og Ida",
-          "Undskyld jeg spørger igen. Kan jeg få 8.000 af min december løn nu? Jeg skal betale noget tilbage inden mandag ellers bliver det rigtig skidt.",
-          "Det er sidste gang jeg lover",
+          "Undskyld jeg spørger igen. Kan jeg få 8.000 af min decemberløn nu? Jeg skal betale noget tilbage inden mandag, ellers bliver det rigtig skidt.",
+          "Det er sidste gang, jeg lover",
           "Kasper",
         ],
         meta: ["Svar fra Ida Holm 25.11.: »Nej, Kasper. Det har vi talt om.«"],
@@ -272,9 +274,11 @@ export const items: CaseItem[] = [
     thumbnail: "t-kiosk-cam",
     requires: ["viewed:d-alarm"],
     observations: [
-      "Kl. 21:09 går en mand ind gennem porten til gården. Han har cykelhjelm i hånden og en orange jakke med refleksstriber på.",
+      "Kl. 21:09 trækker en mand en cykel ind gennem porten til gården. Han har cykelhjelm i hånden og en orange jakke med refleksstriber på.",
       "Kl. 21:20 kommer samme mand ud med en lille plasticpose og cykler mod vest.",
-      "Ansigtet ses tydeligt i gadelyset kl. 21:20.",
+      "Ingen andre går ind eller ud ad porten mellem kl. 20:00 og 23:00.",
+      "Politiet har kontrolleret kameraets ur: Det går højst et minut forkert.",
+      "Ansigtet ses tydeligt i gadelyset kl. 21:20, da han kommer ud.",
     ],
     content: [
       { type: "image", scene: "t-kiosk-cam", caption: "Kl. 21:20 — manden kommer ud af porten.", stamp: "KIOSK CAM 1  28-11-2026 21:20:14" },
@@ -302,8 +306,9 @@ export const items: CaseItem[] = [
     summary: "8.000 kr. i sedler sat ind søndag formiddag – og sendt videre.",
     requires: ["asked:kasper.money"],
     observations: [
-      "Søndag kl. 10:14 blev der sat 8.000 kr. i sedler ind på Kaspers konto: 6 × 1000 og 4 × 500.",
-      "Kl. 10:31 blev 8.000 kr. overført til en privatperson, som Kasper skylder penge fra pokerspil.",
+      "Søndag kl. 10:14 blev der sat 8.000 kr. i sedler ind på Kaspers konto: 6 × 1000 og 4 × 500 – samme slags sedler, som manglede i pengekassen.",
+      "Kl. 10:31 blev 8.000 kr. overført med MobilePay til en privatperson.",
+      "Indbetalingen er foretaget med Kaspers eget kort i automaten.",
     ],
     content: [
       {

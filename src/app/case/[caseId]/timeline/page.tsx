@@ -6,6 +6,9 @@ import type { TimelineCategory, TimelineEvent } from "@/types/case";
 import { useActiveCase } from "@/lib/game/useActiveCase";
 import { visibleTimeline } from "@/lib/game/progression";
 import { Badge, EmptyState, PageHeader, Panel, PanelHeader, cx } from "@/components/ui/primitives";
+import { caseDayLabel, caseMinutes } from "@/lib/format";
+
+const minutesToKey = (min: number) => new Date(min * 60000).toISOString().slice(0, 16);
 
 const CATS: TimelineCategory[] = ["Offer", "Bevægelse", "Kommunikation", "Overvågning", "Teknik", "Fund"];
 const CAT_COLOR: Record<TimelineCategory, string> = {
@@ -24,6 +27,7 @@ export default function TimelinePage() {
   const [person, setPerson] = useState<string>("alle");
   const [showClaims, setShowClaims] = useState(true);
 
+  const lanes = useMemo(() => laneWindow(events, data.geo.window), [events, data.geo.window]);
   const people = [{ id: data.victim.portrait as string, name: data.victim.name }, ...data.suspects.map((s) => ({ id: s.id, name: s.name }))];
 
   const filtered = useMemo(
@@ -60,8 +64,8 @@ export default function TimelinePage() {
       />
 
       <Panel className="mb-6">
-        <PanelHeader title="Bevægelsesspor fredag aften (20:30–23:45)" meta="Verificerede hændelser pr. person" />
-        <Lanes events={events} people={people} />
+        <PanelHeader title={`Bevægelsesspor ${caseDayLabel(minutesToKey(lanes.start)).toLowerCase()} (${clock(lanes.start)}–${clock(lanes.end)})`} meta="Verificerede hændelser pr. person" />
+        <Lanes events={events} people={people} {...lanes} />
       </Panel>
 
       <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
@@ -169,17 +173,32 @@ export default function TimelinePage() {
   );
 }
 
-function Lanes({ events, people }: { events: TimelineEvent[]; people: { id: string; name: string }[] }) {
-  const start = 20 * 60 + 30;
-  const end = 23 * 60 + 45;
+function laneWindow(events: TimelineEvent[], window: { from: string; to: string }) {
+  // The busy part of the case night: the events inside the case window, padded a little.
+  const inWin = events.filter((e) => e.at >= window.from && e.at <= window.to).map((e) => caseMinutes(e.at));
+  const lo = inWin.length ? Math.min(...inWin) : caseMinutes(window.from);
+  const hi = inWin.length ? Math.max(...inWin) : caseMinutes(window.to);
+  const span = Math.max(60, hi - lo);
+  const step = span <= 240 ? 30 : span <= 480 ? 60 : span <= 960 ? 120 : 180;
+  const start = Math.floor((lo - 15) / step) * step;
+  const end = Math.ceil((hi + 15) / step) * step;
+  return { start, end, step };
+}
+
+function clock(min: number) {
+  const m = ((min % 1440) + 1440) % 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+}
+
+function Lanes({ events, people, start, end, step }: { events: TimelineEvent[]; people: { id: string; name: string }[]; start: number; end: number; step: number }) {
   const W = 1000;
   const L = 130;
   const rowH = 34;
-  const toMin = (at: string) => Number(at.slice(11, 13)) * 60 + Number(at.slice(14, 16));
+  const toMin = caseMinutes;
   const x = (m: number) => L + ((m - start) / (end - start)) * (W - L - 20);
-  const fri = events.filter((e) => e.at.startsWith("2026-11-06") && toMin(e.at) >= start && toMin(e.at) <= end);
+  const fri = events.filter((e) => toMin(e.at) >= start && toMin(e.at) <= end);
   const ticks = [];
-  for (let m = 21 * 60; m <= end; m += 30) ticks.push(m);
+  for (let m = start; m <= end; m += step) ticks.push(m);
   const H = people.length * rowH + 34;
 
   return (
@@ -189,7 +208,7 @@ function Lanes({ events, people }: { events: TimelineEvent[]; people: { id: stri
           <g key={m}>
             <line x1={x(m)} x2={x(m)} y1={0} y2={H - 24} stroke="#252a31" />
             <text x={x(m)} y={H - 8} textAnchor="middle" fontSize="11" fill="#848c97" fontFamily="monospace">
-              {String(Math.floor(m / 60)).padStart(2, "0")}:{String(m % 60).padStart(2, "0")}
+              {clock(m)}
             </text>
           </g>
         ))}

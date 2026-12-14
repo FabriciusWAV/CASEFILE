@@ -12,10 +12,10 @@ export const suspects: Suspect[] = [
       ["Født", "11. januar 1996, Hjørring"],
       ["Stilling", "Tømrer"],
       ["Bopæl", "Hjørring"],
-      ["Strafferegister", "Bøde for vold, 2019 (bytur)"],
+      ["Strafferegister", "Betinget dom for simpel vold, 2019 (bytur)"],
     ],
     background: [
-      "Simon er den højrøstede i gruppen. Han har en bøde for et slagsmål på en bytur i 2019.",
+      "Simon er den højrøstede i gruppen. Han fik en betinget dom for et slagsmål på en bytur i 2019.",
       "Fredag kl. 23:40 slog Rasmus ham på terrassen, fordi Simon havde skrevet til Louise i sommer. Simon fik et blåt øje.",
     ],
     motive: "Slagsmålet fredag – og beskederne til Rasmus' kæreste.",
@@ -148,7 +148,7 @@ export const suspects: Suspect[] = [
     relation: "Kendte ikke vennerne. Hans far blev påkørt af en flugtbilist i 2024. Han driver en Facebook-gruppe om sagen.",
     personal: [
       ["Født", "19. maj 1991, Løkken"],
-      ["Stilling", "Kok, fiskerestaurant ved Løkken havn"],
+      ["Stilling", "Kok, fiskerestaurant ved stranden i Løkken"],
       ["Bopæl", "Løkken"],
       ["Strafferegister", "Betinget dom for trusler, 2025 (mod en bilforhandler i forbindelse med farens sag)"],
     ],
@@ -217,7 +217,7 @@ export const suspects: Suspect[] = [
         sources: ["e-telco-anders"],
       },
       {
-        text: "Hans telefon gik 3.380 skridt og 9 etager op mellem 18:20 og 19:00.",
+        text: "Hans telefon gik 2.800 skridt og 9 etager op mellem 18:20 og 19:00.",
         requires: ["found:anders-steps"],
         sources: ["e-phone-anders"],
       },

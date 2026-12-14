@@ -36,7 +36,7 @@ export const overview: CaseOverview = {
   suspectsIntro: "Tre ansatte har nøgle til bageriet og kender alarmkoden. Én af dem tog pengene.",
   briefingFrom: "Politiassistent Mette Brandt — Fyns Politi, Odense",
   briefing: [
-    "Søndag den 29. november kl. 06:40 ringede bagermester Ida Holm og anmeldte et tyveri fra sin forretning, Bageriet Kringlen i Vestergade. Lørdagens kontanter – 8.400 kr. – var væk fra pengekassen på kontoret.",
+    "Søndag den 29. november kl. 06:40 ringede bagermester Ida Holm og anmeldte et tyveri fra sin forretning, Bageriet Kringlen i Vestergade. Kontanterne fra fredag og lørdag – 8.400 kr. – var væk fra pengekassen på kontoret.",
     "Der er ingen tegn på indbrud. Dørene var låst, og alarmen var slået til, da Ida kom søndag morgen. Ud over Ida har kun tre ansatte nøgle og kender alarmkoden.",
     "Det her er en lille sag, og du skal ikke bruge lang tid på den. Find ud af, hvornår pengene forsvandt, tal med de tre ansatte, og tjek deres forklaringer. Aflever en rapport, når du ved, hvem det var.",
   ],
@@ -138,7 +138,7 @@ export const report: ReportForm = {
   culpritTitle: "Hvem tog pengene?",
   methodTitle: "Hvordan blev pengene taget?",
   motives: [
-    { id: "phone", label: "Gæld på en mobiltelefon købt på afbetaling, som var gået til inkasso" },
+    { id: "phone", label: "Gæld på en mobiltelefon købt på afbetaling, med rykkere på vej" },
     { id: "gambling", label: "Spillegæld, der skulle betales samme weekend" },
     { id: "revenge", label: "Hævn efter en strid om vagtplanen" },
     { id: "hide", label: "At skjule fejl i bageriets regnskab" },

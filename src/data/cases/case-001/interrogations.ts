@@ -96,7 +96,7 @@ export const interrogations: Interrogation[] = [
         answer: [
           { by: "note", text: "Hun læser dokumentet to gange. Hun bliver bleg." },
           { by: "suspect", text: "Nej. Nej, det kender jeg ikke til. 'S.L.' … født 1995 …" },
-          { by: "suspect", text: "Sofie? Herregud. Han har haft hende siddende i vores hjem i fire år." },
+          { by: "suspect", text: "Sofie? Herregud. Han har haft hende siddende i vores hjem i næsten fem år." },
           { by: "suspect", text: "Han har aldrig sagt et ord. Så det var det, mødet med Rasmussen handlede om." },
         ],
       },
@@ -108,7 +108,7 @@ export const interrogations: Interrogation[] = [
         answer: [
           { by: "note", text: "Lang pause. Hun tager en dyb indånding." },
           { by: "suspect", text: "Jeg var hos Frederik. Frederik Holm. Han har et galleri på Østerbro. Det har stået på siden foråret." },
-          { by: "suspect", text: "Jeg tog en taxa fra hotellet lidt i tolv og blev hos ham til om morgenen. Henrik vidste det ikke. Det var derfor, jeg løj. Ikke fordi jeg har gjort noget ved ham." },
+          { by: "suspect", text: "Jeg tog en taxa fra hotellet kvart i tolv og blev hos ham til om morgenen. Henrik vidste det ikke. Det var derfor, jeg løj. Ikke fordi jeg har gjort noget ved ham." },
           { by: "suspect", text: "I må gerne se min telefon." },
         ],
         setsFlags: ["camilla_affair"],
@@ -134,7 +134,7 @@ export const interrogations: Interrogation[] = [
     suspectId: "mikkel",
     room: "Afhøringslokale 1, Nordsjællands Politi, Helsingør",
     intro:
-      "Mikkel Vedel er mødt med en beskikket forsvarer. Han sidder fremoverbøjet med hætten trukket ned, ryster let på det ene ben.",
+      "Mikkel Vedel er mødt med sin advokat. Han sidder fremoverbøjet med hætten trukket ned, ryster let på det ene ben.",
     questions: [
       {
         id: "mikkel.lastseen",
@@ -142,7 +142,7 @@ export const interrogations: Interrogation[] = [
         category: "Baggrund",
         answer: [
           { by: "suspect", text: "Søndag. Til middag. Det var … fint." },
-          { by: "note", text: "Han undgår øjenkontakt. Forsvareren noterer." },
+          { by: "note", text: "Han undgår øjenkontakt. Advokaten noterer." },
         ],
       },
       {
@@ -168,8 +168,8 @@ export const interrogations: Interrogation[] = [
         category: "Konfrontation",
         requires: ["viewed:e-sms-mikkel"],
         answer: [
-          { by: "note", text: "Han kigger på forsvareren, der nikker." },
-          { by: "suspect", text: "Okay. Jeg var der. Jeg kom kl. lidt over ni og gik igen kl. halv ti. Jeg løj, fordi jeg vidste, hvordan det ville se ud." },
+          { by: "note", text: "Han kigger på sin advokat, der nikker." },
+          { by: "suspect", text: "Okay. Jeg var der. Han havde selv skrevet, at jeg skulle komme ved 21-tiden. Jeg kom lidt over ni og var ude af døren igen ved tyve minutter i ti. Jeg løj, fordi jeg vidste, hvordan det ville se ud." },
           { by: "suspect", text: "Jeg bad ham om penge. Han sagde nej. Vi råbte. Så ringede jeg efter en taxa og kørte. Han var i live, da jeg gik – han skrev jo til mig bagefter!" },
         ],
         setsFlags: ["mikkel_admits"],
@@ -250,7 +250,7 @@ export const interrogations: Interrogation[] = [
     suspectId: "jonas",
     room: "Afhøringslokale 3, Nordsjællands Politi, Helsingør",
     intro:
-      "Jonas Brandt er mødt i jakkesæt, venlig og samarbejdsvillig. Han har på forhånd tilbudt at 'hjælpe med alt, hvad I har brug for'.",
+      "Jonas Brandt er mødt i jakkesæt sammen med sin advokat, venlig og samarbejdsvillig. Han har på forhånd tilbudt at 'hjælpe med alt, hvad I har brug for'.",
     questions: [
       {
         id: "jonas.lastseen",
@@ -384,6 +384,17 @@ export const interrogations: Interrogation[] = [
         ],
       },
       {
+        id: "jonas.dna",
+        text: "Der er fundet DNA fra en ukendt mand på det ene whiskyglas i arbejdsværelset. Vil du afgive en frivillig referenceprøve?",
+        category: "Konfrontation",
+        requires: ["viewed:d-forensic", "asked:jonas.anpr"],
+        answer: [
+          { by: "note", text: "Han ser på sin advokat, som ryster svagt på hovedet." },
+          { by: "suspect", text: "Ikke i dag. Jeg har intet at skjule, men jeg vil først vide, hvad jeg egentlig er mistænkt for." },
+          { by: "note", text: "Afslaget er noteret. Bliver han sigtet, kan en spytprøve udtages som legemsindgreb uden hans samtykke." },
+        ],
+      },
+      {
         id: "jonas.code",
         text: "Sofie Lund sendte dig sin alarmkode til villaen den 2. oktober. Kan du huske den mail?",
         category: "Konfrontation",
@@ -449,7 +460,7 @@ export const interrogations: Interrogation[] = [
         requires: ["asked:sofie.lastseen"],
         answer: [
           { by: "suspect", text: "Regnskabet. Han bad mig i oktober om stille og roligt at finde alle fakturaer fra en leverandør, der hedder Nordhavn Freight Consulting. Jeg måtte ikke sige det til nogen – heller ikke økonomiafdelingen." },
-          { by: "suspect", text: "Fredag eftermiddag sad han og trak dem ud af systemet selv. Han var meget stille." },
+          { by: "suspect", text: "Fredag eftermiddag sad han selv og ledte dem frem i økonomisystemet, da jeg gik. Han var meget stille." },
         ],
         setsFlags: ["sofie_nordhavn"],
         leadNote: "Nordhavn Freight Consulting ApS er slået op i CVR.",
@@ -496,7 +507,7 @@ export const interrogations: Interrogation[] = [
         answer: [
           { by: "suspect", text: "Ja. Han ville anerkende mig officielt og skrive mig ind i testamentet. Jeg bad ham om at lade være. Jeg ville ikke have hans penge – jeg ville have en far." },
           { by: "suspect", text: "Nu sker det aldrig. Han nåede ikke at skrive under. For alle andre er jeg bare hans sekretær." },
-          { by: "note", text: "Uden anerkendelse eller nyt testamente har Sofie Lund ingen arveret. Hun stod til at tabe – ikke vinde – på hans død før mandag." },
+          { by: "note", text: "Uden anerkendelse og nyt testamente må Sofie Lund føre en faderskabssag ved retten for overhovedet at kunne arve – en lang og usikker proces. Hun stod til at tabe – ikke vinde – på hans død før mandag." },
         ],
       },
       {
@@ -505,7 +516,7 @@ export const interrogations: Interrogation[] = [
         category: "Beviser",
         requires: ["viewed:e-printer"],
         answer: [
-          { by: "suspect", text: "Det må have været fakturaoversigten for Nordhavn Freight Consulting. Det var det, han arbejdede med, da jeg gik." },
+          { by: "suspect", text: "Det må have været fakturaoversigten for Nordhavn Freight Consulting. Det var dem, han sad med, da jeg gik." },
           { by: "suspect", text: "Han ville have dem på papir. Han sagde: 'Nogle mennesker skal se det sort på hvidt.'" },
         ],
       },

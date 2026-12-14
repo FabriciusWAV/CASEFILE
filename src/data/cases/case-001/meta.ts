@@ -162,26 +162,52 @@ export const report: ReportForm = {
     {
       id: "intruder",
       label:
-        "En indbrudstyv brød ind gennem terrassedøren i løbet af natten, blev overrasket af afdøde og slog ham ned, før pengeskabet blev tømt.",
+        "En indbrudstyv knuste terrassedørens rude efter midnat, mens huset sov. Henrik Vedel blev vækket af støjen, overraskede tyven i arbejdsværelset og blev slået ned, før tyven tømte pengeskabet og flygtede gennem haven.",
     },
     {
       id: "argument",
       label:
-        "Afdøde blev slået ned under et ophedet skænderi omkring kl. 21:20 og døde kort efter; indbruddet blev iscenesat senere på natten.",
+        "Henrik Vedel blev slået ned under et ophedet skænderi om penge omkring kl. 21:20. Gerningspersonen tog kontanter og ure, knuste ruden, så det lignede et indbrud, og kørte fra stedet.",
     },
     {
       id: "staged-visitor",
       label:
-        "En besøgende, som afdøde selv havde inviteret, blev modtaget i arbejdsværelset og slået ned bagfra med den forsvundne bronzestatuette omkring kl. 22:50. Gerningspersonen iscenesatte derefter et indbrud indefra – knuste ruden og tømte pengeskabet – og tilkoblede alarmen med en andens kode på vej ud.",
+        "En besøgende, som Henrik Vedel selv havde inviteret, blev lukket ind og slog ham ned bagfra med bronzestatuetten i arbejdsværelset. Bagefter blev ruden knust indefra for at iscenesætte et indbrud, og alarmen blev tilkoblet med en andens kode for at lede mistanken væk.",
     },
     {
       id: "key-night",
       label:
-        "En person med nøgle og alarmkode kom ind efter midnat, dræbte afdøde og forlod huset inden morgenen.",
+        "En person med egen nøgle og alarmkode lukkede sig ind i løbet af natten, slog Henrik Vedel ned i arbejdsværelset og knuste ruden for at skjule, at vedkommende havde adgang til huset. Alarmen blev tilkoblet igen på vej ud.",
     },
     {
       id: "poison",
-      label: "Afdødes whisky var tilsat et bedøvende middel, og han blev slået ned, da han mistede bevidstheden.",
+      label:
+        "Henrik Vedels whisky var tilsat et bedøvende middel af en gæst, han kendte. Da han mistede bevidstheden, blev han slået ned, og gæsten tørrede sit glas af og iscenesatte et indbrud, før vedkommende forlod huset.",
+    },
+  ],
+  questions: [
+    {
+      id: "time",
+      short: "Dødstidspunkt",
+      title: "Hvornår døde Henrik Vedel?",
+      hint: "Obduktionens interval er bredt. Findes der mere præcise data?",
+      options: [
+        { id: "t2120", label: "Omkring kl. 21:20 – under skænderiet, naboen hørte" },
+        { id: "t2250", label: "Mellem kl. 22:49 og 22:52" },
+        { id: "t2301", label: "Omkring kl. 23:01 – da alarmen blev tilkoblet" },
+        { id: "t0100", label: "Efter midnat – mellem kl. 00:30 og 03:00" },
+      ],
+    },
+    {
+      id: "exit",
+      short: "Flugtvej",
+      title: "Hvordan forlod gerningspersonen huset?",
+      options: [
+        { id: "terrace", label: "Gennem den knuste terrassedør og ud gennem haven" },
+        { id: "front", label: "Ud ad hoveddøren efter at have tilkoblet alarmen i entréen" },
+        { id: "garage", label: "Gennem garagen med nøglen fra nøgleboksen" },
+        { id: "stayed", label: "Gerningspersonen forlod først huset lørdag morgen" },
+      ],
     },
   ],
 };

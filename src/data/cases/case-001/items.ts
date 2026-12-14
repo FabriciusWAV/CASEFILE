@@ -84,6 +84,7 @@ export const items: CaseItem[] = [
       "Mangler: tre armbåndsure (samlet forsikringsværdi ca. 1,2 mio. kr.).",
       "Tilbage i skabet: pas, ægtepagt, livsforsikringspolice, aktiebreve og 4.000 euro i kontanter.",
       "Kun afdødes fingeraftryk på tastaturet.",
+      "Pengeskabets elektroniske hukommelse viser én åbning fredag: kl. 22:38 med brugerkoden. Skabet blev ikke låst igen.",
     ],
     content: [
       { type: "image", scene: "safe", caption: "Fig. 3 — Pengeskabet med tomme urbakker. Dokumentmappen er urørt.", stamp: "NSJ-2026-11-0417 / FOTO 11" },
@@ -212,7 +213,7 @@ export const items: CaseItem[] = [
       "Fra kl. 22:52 registrerer uret 'Intet pulssignal', mens det stadig har hudkontakt.",
     ],
     content: [
-      { type: "image", scene: "smartwatch", caption: "Fig. 7 — Afdødes smartur, sikret og forseglet.", stamp: "NSJ-2026-11-0417 / FOTO 31" },
+      { type: "image", scene: "smartwatch", caption: "Fig. 9 — Afdødes smartur, sikret og forseglet.", stamp: "NSJ-2026-11-0417 / FOTO 31" },
       {
         type: "chart",
         title: "Puls (slag/min) — fredag 6. november",
@@ -247,8 +248,8 @@ export const items: CaseItem[] = [
       "Se D-04 for brugerliste og beskrivelse af zonerne.",
     ],
     content: [
-      { type: "image", scene: "alarmpanel", caption: "Fig. 8 — Alarmpanelet i entréen, hvor anlægget blev tilkoblet.", stamp: "NSJ-2026-11-0417 / FOTO 22" },
-      { type: "heading", text: "Hændelseslog — Anlæg 20-4471-H (Kystlunden 4)" },
+      { type: "image", scene: "alarmpanel", caption: "Fig. 8 — Alarmpanelet i entréen, hvor anlægget blev tilkoblet.", stamp: "NSJ-2026-11-0417 / FOTO 29" },
+      { type: "heading", text: "Hændelseslog — Anlæg 20-3186-H (Kystlunden 4)" },
       {
         type: "table",
         columns: ["Dato", "Tid", "Hændelse", "Bruger", "Panel"],
@@ -275,7 +276,7 @@ export const items: CaseItem[] = [
     source: "Politiets IT-efterforskning",
     summary: "Beskeder mellem afdøde og sønnen de sidste to dage.",
     observations: [
-      "Telefonen var ikke låst med adgangskode udover Face ID; den blev udlæst lørdag.",
+      "Telefonen var beskyttet med Face ID og kode. Den blev udlæst lørdag af Politiets IT-efterforskning.",
       "Sidste udgående besked fra afdødes telefon: kl. 21:52.",
       "Ingen udgående opkald fra afdødes telefon efter kl. 16:31.",
     ],
@@ -286,7 +287,8 @@ export const items: CaseItem[] = [
         contact: "Mikkel",
         messages: [
           { dir: "in", time: "Tor. 18:02", text: "Far, jeg er nødt til at tale med dig. Det er vigtigt." },
-          { dir: "out", time: "Tor. 21:15", text: "Kom forbi fredag aften. Ikke i morgen, jeg har bestyrelse." },
+          { dir: "out", time: "Tor. 21:15", text: "Ikke i morgen aften, jeg skal med Camilla til galla. Ring i weekenden." },
+          { dir: "out", time: "Fre. 17:02", text: "Jeg bliver hjemme i aften alligevel. Kom ved 21-tiden, så tager vi den snak." },
           { dir: "in", time: "Fre. 20:41", text: "Er på vej ud." },
           { dir: "out", time: "Fre. 21:52", text: "Jeg mente det, jeg sagde. Ikke én krone mere, før du får hjælp. Jeg elsker dig, men det her stopper nu.", status: "Læst 21:54" },
           { dir: "in", time: "Fre. 21:55", text: "Fint. Ring ikke til mig." },
@@ -326,7 +328,7 @@ export const items: CaseItem[] = [
       },
       {
         type: "paragraph",
-        text: "Vidnet forklarede, at hun fredag aften så tv i sin stue, som vender mod Vedels have. Kort efter TV-Avisen kl. 21 hørte hun hævede stemmer fra Vedels hus. Det var to mænd. Hun hørte tydeligt en yngre mandestemme råbe: »Så klarer jeg det selv!« Hun mente, det var 'omkring 21:20'.",
+        text: "Vidnet forklarede, at hun fredag aften så tv i sin stue, som vender mod Vedels have. Mens TV-Avisen kl. 21 kørte, hørte hun hævede stemmer fra Vedels hus. Det var to mænd. Hun hørte tydeligt en yngre mandestemme råbe: »Så klarer jeg det selv!« Hun mente, det var 'omkring 21:20'.",
       },
       {
         type: "paragraph",
@@ -334,7 +336,7 @@ export const items: CaseItem[] = [
       },
       {
         type: "paragraph",
-        text: "Ved halv elleve-tiden, 'lige efter vejrudsigten', lukkede hun hunden ud i forhaven. Det regnede. Hun lagde mærke til en mørk bil, der holdt parkeret ved hækken på hjørnet af Kystlunden og Sundvænget, med slukkede lygter. Hun så ingen i bilen. Hun har ikke set bilen før.",
+        text: "Ved halv elleve-tiden, 'lige efter vejret i 22-nyhederne', lukkede hun hunden ud i forhaven. Det regnede. Hun lagde mærke til en mørk bil, der holdt parkeret ved hækken på hjørnet af Kystlunden og Sundvænget, med slukkede lygter. Hun så ingen i bilen. Hun har ikke set bilen før.",
       },
       {
         type: "paragraph",
@@ -435,7 +437,7 @@ export const items: CaseItem[] = [
         body: [
           "Kære Henrik",
           "Tak for din henvendelse. Jeg bekræfter hermed vores møde mandag den 9. november kl. 09:00 på mit kontor.",
-          "1) Anerkendelse af faderskab og revideret testamente: Jeg har udarbejdet det reviderede testamente på baggrund af dit udkast af 28. oktober, hvor der indsættes en ny livsarving. Anmeldelsen til Familieretshuset kan underskrives samme dag. Indtil da har ændringerne ingen retsvirkning.",
+          "1) Anerkendelse af faderskab og revideret testamente: Jeg har udarbejdet det reviderede testamente på baggrund af dit udkast af 28. oktober, så det tager højde for, at du får en ny livsarving. Erklæringen om faderskab til Familieretshuset kan underskrives samme dag. Indtil da har ændringerne ingen retsvirkning.",
           "2) Det selskabsretlige forhold, du nævnte i telefonen: Tag venligst al dokumentation med. Afhængigt af omfanget vil jeg anbefale, at vi inddrager selskabets revisor, og at forholdet politianmeldes.",
           "Med venlig hilsen",
           "Peter Rasmussen, advokat (H)",
@@ -509,6 +511,7 @@ export const items: CaseItem[] = [
       "Turen er bestilt i appen fra Mikkel Vedels konto. GPS-sporet viser direkte kørsel uden stop.",
       "Kortbetalingerne er foretaget med fysisk kort og pinkode på Bodega Ravnen.",
       "Chaufføren oplyser, at passageren 'var ophidset og talte i telefon om at betale i aften'.",
+      "Bartender Jens Kragh, Bodega Ravnen, forklarer, at Mikkel Vedel sad ved baren fra lidt over 22 til lukketid kl. ca. 01:50 og højst var ude at ryge et par minutter ad gangen. Bodegaens kamera ved indgangen bekræfter ankomst 22:05 og afgang 01:52.",
     ],
     content: [
       {
@@ -518,7 +521,7 @@ export const items: CaseItem[] = [
         lines: [
           ["Afhentning", "21:41  Kystlunden 4, Hellerup"],
           ["Aflevering", "22:03  Nørrebrogade, Kbh. N"],
-          ["Distance", "11,8 km"],
+          ["Distance", "9,6 km"],
           ["Kunde", "Mikkel Vedel"],
         ],
         total: ["I alt", "312,00 kr."],
@@ -596,7 +599,7 @@ export const items: CaseItem[] = [
         rows: [
           ["112", "BV 22 104", "Hr. Aagaard", "18:58", "—", "—", "00:40"],
           ["115", "DK 90 311", "Fru Winther", "19:05", "—", "—", "23:58"],
-          ["118", "CX 41 872", "J. Brandt", "19:22", "22:02", "23:18", "00:12"],
+          ["118", "CX 41 872", "J. Brandt", "19:22", "22:02", "23:18", "Lør. 10:40"],
           ["121", "AF 55 870", "Hr. Ibsen", "19:31", "—", "—", "00:05"],
           ["124", "CU 13 226", "Fru Holck", "19:40", "—", "—", "23:47"],
         ],
@@ -694,7 +697,7 @@ export const items: CaseItem[] = [
         from: "Sofie Lund <sofie.lund@vedelmaritime.dk>",
         to: "Jonas Brandt <jonas.brandt@vedelmaritime.dk>",
         date: "Fre. 2. okt. 2026 10:14",
-        subject: "Bestyrelsesmiddag torsdag – adgang til Strandvejen",
+        subject: "Bestyrelsesmiddag torsdag – adgang til Kystlunden",
         body: [
           "Hej Jonas",
           "Henrik lander først fra Hamborg kl. 18 på torsdag, så du må lukke cateringfirmaet ind kl. 16.",
@@ -970,7 +973,7 @@ export const items: CaseItem[] = [
       {
         type: "list",
         items: [
-          "To kraniebrud i baghovedets venstre side (os occipitale/os parietale), forenelige med to kraftige slag med en tung genstand med en lige, kantet flade på ca. 9–10 cm.",
+          "To kraniebrud i baghovedets venstre side (os occipitale/os parietale), forenelige med to kraftige slag med en tung genstand med en lige, skarp kant på ca. 10–11 cm.",
           "I sårene er fundet mikroskopiske partikler af kobber-tin-legering med grøn patina (bronze).",
           "Slagenes retning: fra bagfra, svagt fra venstre mod højre og ovenfra – forenelig med en højrehåndet gerningsperson, der stod bag afdøde.",
           "Ingen afværgelæsioner på hænder eller underarme. Ingen tegn på kamp.",
@@ -1033,7 +1036,7 @@ export const items: CaseItem[] = [
       {
         type: "list",
         items: [
-          "Arbejdsværelset og entréen: Glat lædersål med separat hæl, str. ca. 44–45. Afsat i vand og fint grus. Ingen mønstret gummisål.",
+          "Arbejdsværelset og entréen: Glat lædersål med separat hæl, str. ca. 44–45. Afsat i vand og fint grus. Ingen mønstret gummisål. Aftrykkene stemmer ikke med nogen af afdødes sko i huset.",
           "Entréen og stuen: Tørre aftryk af mønstret gummisål (sneaker), str. ca. 43. Mønsteret er foreneligt med Mikkel Vedels sko (sikret frivilligt). Ingen af disse aftryk er fundet i arbejdsværelset.",
         ],
       },
@@ -1062,7 +1065,7 @@ export const items: CaseItem[] = [
     classification: "Tjenstligt",
     observations: ["Anlægget er serviceret i september 2026 og fungerede korrekt."],
     content: [
-      { type: "heading", text: "Teknisk udtalelse — anlæg 20-4471-H" },
+      { type: "heading", text: "Teknisk udtalelse — anlæg 20-3186-H" },
       {
         type: "table",
         caption: "Brugere",
@@ -1183,7 +1186,7 @@ export const items: CaseItem[] = [
         type: "fields",
         rows: [
           ["Navn", "Nordhavn Freight Consulting ApS"],
-          ["CVR-nr.", "44 71 90 12"],
+          ["CVR-nr.", "44 18 90 12"],
           ["Stiftet", "3. februar 2025"],
           ["Adresse", "Fragtkajen 9, 4. sal (kontorhotel), 2150 Nordhavn"],
           ["Branche", "Rådgivning inden for transport og logistik"],
