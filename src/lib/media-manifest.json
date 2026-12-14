@@ -61,7 +61,8 @@
     "l-cap",
     "l-group",
     "l-terrace",
-    "l-bunker-video"
+    "l-bunker-video",
+    "l-bunker"
   ],
   "locations": [
     "loc-anpr-obg",
@@ -92,9 +93,15 @@
     "loc-r-sara",
     "loc-t-kasper",
     "loc-t-lene",
-    "loc-t-mads"
+    "loc-t-mads",
+    "loc-l-ramp",
+    "loc-l-restaurant",
+    "loc-l-shop",
+    "loc-l-mast-hvk",
+    "loc-l-mast-lok"
   ],
   "videos": [
-    "v-terrace"
+    "v-terrace",
+    "v-bunker"
   ]
 }
