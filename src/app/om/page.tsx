@@ -142,6 +142,14 @@ export default function AboutPage() {
                 skriver den.
               </p>
               <p className="text-ink-400">Spillet bruger ingen reklamer, ingen sporing og ingen cookies til statistik.</p>
+              <h3>Kontakt</h3>
+              <p>
+                Spørgsmål om dine data, ønske om indsigt eller sletning, eller andet om spillet:{" "}
+                <a href="mailto:magnusfabricius2004@gmail.com" className="text-signal-300 underline underline-offset-2">
+                  magnusfabricius2004@gmail.com
+                </a>
+                .
+              </p>
             </div>
           </Panel>
 
