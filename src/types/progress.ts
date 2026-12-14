@@ -80,8 +80,24 @@ export interface CaseProgress {
   activity: ActivityEntry[];
 }
 
+/** One submitted report. Kept when the case is restarted (the overview of closed cases). */
+export interface CaseResult {
+  caseId: string;
+  submittedAt: string;
+  total: number;
+  solved: boolean;
+  rank: string;
+  playSeconds: number;
+  hintsUsed: number;
+  /** Handed in as a team report in a shared room. */
+  team: boolean;
+}
+
 export interface GameSave {
   version: 1;
   currentCaseId?: string;
   cases: Record<string, CaseProgress>;
+  /** When each case was last restarted, so a restart also wins on other devices. */
+  resets?: Record<string, string>;
+  history?: CaseResult[];
 }

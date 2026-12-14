@@ -54,6 +54,12 @@ Lokalt: `GITHUB_PAGES=true NEXT_BASE_PATH=/CASEFILE npm run build`.
 - **Introduktion** – en kort guide i seks trin første gang, en sag åbnes ("Sådan spiller du" i menuen).
 - **Stemningslyd** – regn og rumtone, syntetiseret med Web Audio. Slået fra som standard.
 - **Gem** – al fremdrift gemmes automatisk i `localStorage`.
+- **Konti** (`/konto`) – log ind med e-mail og adgangskode (Supabase Auth). Fremdriften synkroniseres med
+  skyen (`case_progress`, nyeste ændring vinder pr. sag), så man kan skifte enhed. Indsendte rapporter
+  gemmes i `case_results` og vises i en oversigt over afsluttede sager. Man kan stadig spille uden konto;
+  ved login lægges browserens fremdrift ind på kontoen, ved logud fjernes den fra browseren.
+  Kræver i Supabase: Authentication → URL Configuration → Site URL/Redirect URL = sidens `/konto/`, og
+  enten "Confirm email" slået fra eller egen SMTP (standard-SMTP sender kun til projektets medlemmer).
 
 ## Arkitektur
 

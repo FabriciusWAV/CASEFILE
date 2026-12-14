@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Activity, Archive, ArrowRight, CircleDot, Clock, FolderOpen, Gauge, MapPin, RotateCcw, ShieldAlert } from "lucide-react";
+import { Activity, Archive, ArrowRight, Clock, FolderOpen, Gauge, MapPin, RotateCcw, ShieldAlert } from "lucide-react";
 import { CASES } from "@/data/cases";
 import { useGame } from "@/lib/game/store";
 import { emptyProgress, investigationProgress } from "@/lib/game/progression";
 import { formatDuration, relativeTime } from "@/lib/format";
 import { Logo } from "@/components/ui/Logo";
+import { AccountChip } from "@/components/ui/AccountChip";
 import { Scene } from "@/components/visuals/Scene";
 import { Badge, Button, Panel, PanelHeader, ProgressBar, Stat } from "@/components/ui/primitives";
 
@@ -35,9 +36,7 @@ export default function Dashboard() {
           <Logo />
           <div className="flex items-center gap-5 text-xs text-ink-400">
             <span className="hidden md:inline">{today.charAt(0).toUpperCase() + today.slice(1)}</span>
-            <span className="flex items-center gap-1.5">
-              <CircleDot size={12} className="text-ok" /> Forbundet · Lokal lagring
-            </span>
+            <AccountChip />
             <Badge tone="outline">Pre-alpha</Badge>
           </div>
         </div>

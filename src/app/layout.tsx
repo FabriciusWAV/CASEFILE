@@ -3,6 +3,8 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { GameProvider } from "@/lib/game/store";
+import { AuthProvider } from "@/lib/cloud/AuthProvider";
+import { CloudSync } from "@/lib/cloud/CloudSync";
 
 export const metadata: Metadata = {
   title: "CASEFILE — Efterforskningssystem",
@@ -15,7 +17,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="da">
       <body className="min-h-screen font-sans">
-        <GameProvider>{children}</GameProvider>
+        <AuthProvider>
+          <GameProvider>
+            <CloudSync>{children}</CloudSync>
+          </GameProvider>
+        </AuthProvider>
       </body>
     </html>
   );

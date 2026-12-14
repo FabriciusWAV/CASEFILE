@@ -1,8 +1,9 @@
 "use client";
 
+import { normaliseSave } from "@/lib/cloud/merge";
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import type { CaseData } from "@/types/case";
-import type { ActivityEntry, BoardState, CaseProgress, GameSave, ScoreBreakdown, SubmittedReport } from "@/types/progress";
+import type { ActivityEntry, BoardState, CaseProgress, CaseResult, GameSave, ScoreBreakdown, SubmittedReport } from "@/types/progress";
 import { getCase } from "@/data/cases";
 import { repository } from "@/lib/persistence/localStorageRepository";
 import { emptySave } from "@/lib/persistence/repository";
@@ -19,7 +20,7 @@ type Action =
   | { type: "note"; caseId: string; key: string; text: string }
   | { type: "notebook"; caseId: string; text: string }
   | { type: "board"; caseId: string; board: BoardState; activity?: string }
-  | { type: "submit"; caseId: string; report: SubmittedReport; score: ScoreBreakdown }
+  | { type: "submit"; caseId: string; report: SubmittedReport; score: ScoreBreakdown; team?: boolean }
   | { type: "tick"; caseId: string; seconds: number }
   | { type: "reset"; caseId: string }
   | { type: "mergeFlags"; caseId: string; flags: string[]; from: string }
@@ -118,8 +119,21 @@ function reducer(state: GameSave, action: Action): GameSave {
         const next = { ...p, board: action.board };
         return action.activity ? withActivity(next, [{ type: "board", text: action.activity }]) : next;
       });
-    case "submit":
-      return updateCase(state, action.caseId, (p, data) =>
+    case "submit": {
+      const before = state.cases[action.caseId];
+      if (before?.report) return state;
+      const result: CaseResult = {
+        caseId: action.caseId,
+        submittedAt: action.report.submittedAt,
+        total: action.score.total,
+        solved: action.score.solved,
+        rank: action.score.rank,
+        playSeconds: before?.playSeconds ?? 0,
+        hintsUsed: action.score.hints?.used ?? 0,
+        team: Boolean(action.team),
+      };
+      const withHistory = { ...state, history: [...(state.history ?? []), result] };
+      return updateCase(withHistory, action.caseId, (p, data) =>
         withActivity({ ...p, status: "closed", report: action.report, score: action.score }, [
           {
             type: "report",
@@ -127,6 +141,7 @@ function reducer(state: GameSave, action: Action): GameSave {
           },
         ]),
       );
+    }
     case "tick":
       return updateCase(state, action.caseId, (p) =>
         p.status === "active" ? { ...p, playSeconds: p.playSeconds + action.seconds } : p,
@@ -158,7 +173,7 @@ function reducer(state: GameSave, action: Action): GameSave {
     case "reset": {
       const cases = { ...state.cases };
       delete cases[action.caseId];
-      return { ...state, cases };
+      return { ...state, cases, resets: { ...state.resets, [action.caseId]: now() } };
     }
   }
 }
@@ -181,7 +196,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     let cancelled = false;
     repository.load().then((loaded) => {
       if (cancelled) return;
-      if (loaded) dispatch({ type: "hydrate", save: loaded });
+      if (loaded) dispatch({ type: "hydrate", save: normaliseSave(loaded) });
       setReady(true);
     });
     return () => {
@@ -244,7 +259,7 @@ export function useCase(caseId: string) {
       setNote: (key: string, text: string) => dispatch({ type: "note", caseId, key, text }),
       setNotebook: (text: string) => dispatch({ type: "notebook", caseId, text }),
       setBoard: (board: BoardState, activity?: string) => dispatch({ type: "board", caseId, board, activity }),
-      submit: (report: SubmittedReport, score: ScoreBreakdown) => dispatch({ type: "submit", caseId, report, score }),
+      submit: (report: SubmittedReport, score: ScoreBreakdown, team?: boolean) => dispatch({ type: "submit", caseId, report, score, team }),
       tick: (seconds: number) => dispatch({ type: "tick", caseId, seconds }),
       reset: () => dispatch({ type: "reset", caseId }),
       mergeFlags: (flags: string[], from: string) => dispatch({ type: "mergeFlags", caseId, flags, from }),

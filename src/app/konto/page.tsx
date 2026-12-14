@@ -1,0 +1,331 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowLeft, Award, CheckCircle2, CloudOff, Cloud, KeyRound, LogOut, Mail, RefreshCw, Trophy, UserRound, Users } from "lucide-react";
+import { CASES } from "@/data/cases";
+import { useGame } from "@/lib/game/store";
+import { authErrorText, useAuth } from "@/lib/cloud/AuthProvider";
+import { useSync } from "@/lib/cloud/CloudSync";
+import { formatDuration, relativeTime } from "@/lib/format";
+import { Logo } from "@/components/ui/Logo";
+import { Badge, Button, Panel, PanelHeader, Stat } from "@/components/ui/primitives";
+
+const inputCls = "focus-ring w-full rounded-[4px] border border-ink-600 bg-ink-850 px-3 py-2 text-sm text-ink-100";
+
+export default function AccountPage() {
+  const auth = useAuth();
+  return (
+    <div className="min-h-screen">
+      <header className="border-b border-ink-800 bg-ink-900/60">
+        <div className="mx-auto flex max-w-[1100px] items-center justify-between px-4 py-4 md:px-8">
+          <Logo />
+          <Link href="/" className="flex items-center gap-1.5 text-xs text-ink-400 hover:text-ink-200">
+            <ArrowLeft size={13} /> Til oversigten
+          </Link>
+        </div>
+      </header>
+      <main className="mx-auto max-w-[1100px] px-4 py-8 md:px-8">
+        <div className="mb-6">
+          <div className="mb-1.5 text-[11px] font-semibold tracking-[0.22em] text-signal-400 uppercase">Efterforskerprofil</div>
+          <h1 className="text-3xl font-semibold tracking-tight text-ink-50">Konto</h1>
+        </div>
+        {!auth.configured ? (
+          <Panel className="p-6 text-sm text-ink-300">Konti er ikke slået til i denne version. Din fremdrift gemmes i denne browser.</Panel>
+        ) : !auth.ready ? (
+          <Panel className="p-6 text-sm text-ink-400">Henter konto …</Panel>
+        ) : auth.recovering ? (
+          <NewPassword />
+        ) : auth.account ? (
+          <SignedIn />
+        ) : (
+          <SignInForms />
+        )}
+        <div className="mt-8">
+          <CaseOverview />
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function SignInForms() {
+  const { signIn, signUp, sendReset } = useAuth();
+  const [mode, setMode] = useState<"in" | "up" | "reset">("in");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setNotice("");
+    if (mode === "up" && password.length < 8) return setError("Adgangskoden skal være mindst 8 tegn.");
+    setBusy(true);
+    try {
+      if (mode === "in") await signIn(email, password);
+      else if (mode === "up") {
+        const pending = await signUp(email, password, name || "Efterforsker");
+        if (pending) setNotice("Kontoen er oprettet. Tjek din e-mail, og klik på linket for at bekræfte den. Derefter kan du logge ind.");
+      } else {
+        await sendReset(email);
+        setNotice("Hvis der findes en konto med den e-mail, har vi sendt et link til at vælge en ny adgangskode.");
+      }
+    } catch (err) {
+      setError(authErrorText(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const tab = (m: typeof mode, label: string) => (
+    <button
+      type="button"
+      onClick={() => {
+        setMode(m);
+        setError("");
+        setNotice("");
+      }}
+      className={`border-b-2 px-3 py-2 text-sm ${mode === m ? "border-signal-500 text-ink-50" : "border-transparent text-ink-400 hover:text-ink-200"}`}
+    >
+      {label}
+    </button>
+  );
+
+  return (
+    <div className="grid gap-6 md:grid-cols-[1fr_1fr]">
+      <Panel>
+        <div className="flex border-b border-ink-800 px-2">
+          {tab("in", "Log ind")}
+          {tab("up", "Opret konto")}
+        </div>
+        <form onSubmit={submit} className="space-y-4 p-5" data-testid="auth-form">
+          {mode === "reset" && <p className="text-sm text-ink-300">Skriv din e-mail, så sender vi et link til at vælge en ny adgangskode.</p>}
+          {mode === "up" && (
+            <label className="block">
+              <span className="mb-1 flex items-center gap-1.5 text-xs text-ink-400">
+                <UserRound size={13} /> Navn (vises for dit hold)
+              </span>
+              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} className={inputCls} data-testid="auth-name" />
+            </label>
+          )}
+          <label className="block">
+            <span className="mb-1 flex items-center gap-1.5 text-xs text-ink-400">
+              <Mail size={13} /> E-mail
+            </span>
+            <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} data-testid="auth-email" />
+          </label>
+          {mode !== "reset" && (
+            <label className="block">
+              <span className="mb-1 flex items-center gap-1.5 text-xs text-ink-400">
+                <KeyRound size={13} /> Adgangskode{mode === "up" && " (mindst 8 tegn)"}
+              </span>
+              <input
+                type="password"
+                required
+                autoComplete={mode === "up" ? "new-password" : "current-password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className={inputCls}
+                data-testid="auth-password"
+              />
+            </label>
+          )}
+          {error && (
+            <p className="rounded-[4px] border border-signal-700/60 bg-signal-700/15 px-3 py-2 text-sm text-signal-200" data-testid="auth-error">
+              {error}
+            </p>
+          )}
+          {notice && (
+            <p className="rounded-[4px] border border-ok/30 bg-ok/10 px-3 py-2 text-sm text-ok" data-testid="auth-notice">
+              {notice}
+            </p>
+          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <Button variant="primary" type="submit" disabled={busy} data-testid="auth-submit">
+              {mode === "in" ? "Log ind" : mode === "up" ? "Opret konto" : "Send link"}
+            </Button>
+            {mode === "in" && (
+              <button type="button" onClick={() => setMode("reset")} className="text-xs text-ink-400 underline-offset-2 hover:text-ink-200 hover:underline">
+                Glemt adgangskode?
+              </button>
+            )}
+            {mode === "reset" && (
+              <button type="button" onClick={() => setMode("in")} className="text-xs text-ink-400 hover:text-ink-200">
+                Tilbage til log ind
+              </button>
+            )}
+          </div>
+        </form>
+      </Panel>
+      <Panel className="p-5 text-sm leading-relaxed text-ink-300">
+        <div className="mb-2 flex items-center gap-2 font-medium text-ink-100">
+          <Cloud size={15} className="text-signal-400" /> Hvorfor en konto?
+        </div>
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>Din fremdrift gemmes i skyen, så du kan fortsætte på en anden computer eller telefon.</li>
+          <li>Du får en oversigt over de sager, du har afsluttet, med point og spilletid.</li>
+          <li>Dit navn bruges, når du efterforsker sammen med et hold.</li>
+        </ul>
+        <p className="mt-3 text-ink-400">Det du allerede har lavet i denne browser, bliver lagt ind på kontoen, når du logger ind. Du kan stadig spille uden konto.</p>
+      </Panel>
+    </div>
+  );
+}
+
+function NewPassword() {
+  const { updatePassword } = useAuth();
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  return (
+    <Panel className="max-w-md">
+      <PanelHeader title="Vælg en ny adgangskode" icon={<KeyRound size={13} />} />
+      <form
+        className="space-y-4 p-5"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          if (password.length < 8) return setError("Adgangskoden skal være mindst 8 tegn.");
+          setBusy(true);
+          try {
+            await updatePassword(password);
+          } catch (err) {
+            setError(authErrorText(err));
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        <input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} placeholder="Mindst 8 tegn" />
+        {error && <p className="text-sm text-signal-300">{error}</p>}
+        <Button variant="primary" type="submit" disabled={busy}>
+          Gem adgangskode
+        </Button>
+      </form>
+    </Panel>
+  );
+}
+
+function SignedIn() {
+  const { account, signOut } = useAuth();
+  const { resetAll } = useGame();
+  const sync = useSync();
+  const [busy, setBusy] = useState(false);
+  if (!account) return null;
+
+  const status =
+    sync.state === "syncing"
+      ? "Synkroniserer …"
+      : sync.state === "error"
+        ? "Kunne ikke synkronisere. Fremdriften er gemt i browseren og sendes, når forbindelsen er tilbage."
+        : sync.lastSync
+          ? `Synkroniseret ${relativeTime(new Date(sync.lastSync).toISOString())}`
+          : "Venter …";
+
+  return (
+    <Panel data-testid="account-panel">
+      <div className="flex flex-wrap items-center justify-between gap-4 p-5">
+        <div className="flex items-center gap-3">
+          <div className="grid h-11 w-11 place-items-center rounded-full border border-ink-600 bg-ink-800 text-lg font-semibold text-ink-100">
+            {(account.name || account.email).charAt(0).toUpperCase()}
+          </div>
+          <div>
+            <div className="font-medium text-ink-50" data-testid="account-name">
+              {account.name || "Efterforsker"}
+            </div>
+            <div className="text-xs text-ink-400">{account.email}</div>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={`flex items-center gap-1.5 text-xs ${sync.state === "error" ? "text-signal-300" : "text-ink-400"}`} data-testid="sync-status" data-state={sync.state}>
+            {sync.state === "error" ? <CloudOff size={13} /> : <Cloud size={13} className="text-ok" />} {status}
+          </span>
+          <Button onClick={sync.syncNow} disabled={sync.state === "syncing"} data-testid="sync-now">
+            <RefreshCw size={14} /> Synkronisér nu
+          </Button>
+          <Button
+            variant="ghost"
+            disabled={busy}
+            data-testid="sign-out"
+            onClick={async () => {
+              if (!confirm("Log ud? Fremdriften er gemt på kontoen og fjernes fra denne browser.")) return;
+              setBusy(true);
+              await sync.flush().catch(() => {});
+              await signOut();
+              resetAll();
+              setBusy(false);
+            }}
+          >
+            <LogOut size={14} /> Log ud
+          </Button>
+        </div>
+      </div>
+    </Panel>
+  );
+}
+
+function CaseOverview() {
+  const { save, ready } = useGame();
+  const history = [...(save.history ?? [])].sort((a, b) => b.submittedAt.localeCompare(a.submittedAt));
+  const best = new Map<string, number>();
+  history.forEach((h) => best.set(h.caseId, Math.max(best.get(h.caseId) ?? 0, h.total)));
+  const solvedCases = new Set(history.filter((h) => h.solved).map((h) => h.caseId));
+  const meta = (id: string) => CASES.find((c) => c.meta.id === id)?.meta;
+
+  return (
+    <section data-testid="case-overview">
+      <div className="mb-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat label="Indsendte rapporter" value={ready ? history.length : "–"} sub="Alle forsøg" icon={<Award size={14} />} />
+        <Stat label="Opklarede sager" value={ready ? `${solvedCases.size} / ${CASES.length}` : "–"} sub="Mindst én korrekt rapport" icon={<CheckCircle2 size={14} />} />
+        <Stat label="Bedste point" value={ready && best.size ? Math.max(...best.values()) : "–"} sub="Af 100" icon={<Trophy size={14} />} />
+        <Stat label="Spilletid i alt" value={ready ? formatDuration(history.reduce((n, h) => n + h.playSeconds, 0)) : "–"} sub="Afsluttede sager" icon={<Users size={14} />} />
+      </div>
+      <Panel>
+        <PanelHeader title="Afsluttede sager" icon={<Award size={13} />} meta={history.length ? `${history.length} rapport${history.length === 1 ? "" : "er"}` : undefined} />
+        {!ready ? null : history.length === 0 ? (
+          <div className="p-6 text-center text-sm text-ink-500">Du har ikke afsluttet en sag endnu. Indsend en slutrapport, så dukker den op her.</div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-ink-800 text-left text-[10px] font-semibold tracking-[0.14em] text-ink-500 uppercase">
+                  <th className="px-4 py-2.5">Sag</th>
+                  <th className="px-4 py-2.5">Indsendt</th>
+                  <th className="px-4 py-2.5">Resultat</th>
+                  <th className="px-4 py-2.5 text-right">Point</th>
+                  <th className="px-4 py-2.5">Bedømmelse</th>
+                  <th className="px-4 py-2.5 text-right">Spilletid</th>
+                  <th className="px-4 py-2.5 text-right">Hints</th>
+                  <th className="px-4 py-2.5">Spillet</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-ink-800">
+                {history.map((h) => {
+                  const m = meta(h.caseId);
+                  return (
+                    <tr key={`${h.caseId}-${h.submittedAt}`} data-testid="history-row">
+                      <td className="px-4 py-3">
+                        <div className="font-mono text-[10.5px] tracking-[0.15em] text-signal-400">{m?.number ?? h.caseId}</div>
+                        <div className="text-ink-100">{m?.title ?? "Ukendt sag"}</div>
+                      </td>
+                      <td className="px-4 py-3 text-ink-300">{new Date(h.submittedAt).toLocaleDateString("da-DK", { day: "numeric", month: "short", year: "numeric" })}</td>
+                      <td className="px-4 py-3">{h.solved ? <Badge tone="green">Opklaret</Badge> : <Badge tone="red">Ikke opklaret</Badge>}</td>
+                      <td className="tabular px-4 py-3 text-right font-semibold text-ink-50">{h.total}</td>
+                      <td className="px-4 py-3 text-ink-300">{h.rank}</td>
+                      <td className="tabular px-4 py-3 text-right text-ink-300">{formatDuration(h.playSeconds)}</td>
+                      <td className="tabular px-4 py-3 text-right text-ink-300">{h.hintsUsed}</td>
+                      <td className="px-4 py-3 text-ink-300">{h.team ? "Hold" : "Alene"}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Panel>
+    </section>
+  );
+}

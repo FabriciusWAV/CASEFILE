@@ -27,7 +27,7 @@ export function TeamReportSync({ caseId }: { caseId: string }) {
     data
       .loadSolution()
       .then((solution) => {
-        submit(team.report, scoreReport(data, solution, team.report, progress));
+        submit(team.report, scoreReport(data, solution, team.report, progress), true);
         logActivity({ type: "report", text: `Holdets slutrapport afleveret af ${team.submittedBy}` });
       })
       .finally(() => {
