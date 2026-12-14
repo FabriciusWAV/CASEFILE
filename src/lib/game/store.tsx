@@ -10,6 +10,7 @@ import { emptySave } from "@/lib/persistence/repository";
 import { askedFlag, viewedFlag } from "./conditions";
 import { computeDiscovered, emptyProgress } from "./progression";
 import { hintKey, type HintLevel } from "./hints";
+import { reconcileSave } from "./reconcile";
 
 type Action =
   | { type: "hydrate"; save: GameSave }
@@ -70,7 +71,7 @@ function updateCase(state: GameSave, caseId: string, fn: (p: CaseProgress, data:
 function reducer(state: GameSave, action: Action): GameSave {
   switch (action.type) {
     case "hydrate":
-      return action.save;
+      return reconcileSave(action.save);
     case "start":
       return updateCase(state, action.caseId, (p, data) => {
         if (p.status !== "not_started") return p;

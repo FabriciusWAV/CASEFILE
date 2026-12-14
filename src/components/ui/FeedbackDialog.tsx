@@ -12,7 +12,7 @@ const KINDS: { id: FeedbackKind; label: string }[] = [
   { id: "andet", label: "Andet" },
 ];
 
-/** Beta feedback form. Sends to Supabase; works without an account. */
+/** Alpha feedback form. Sends to Supabase; works without an account. */
 export function FeedbackDialog({ caseId, onClose }: { caseId?: string; onClose: () => void }) {
   const [kind, setKind] = useState<FeedbackKind>("fejl");
   const [rating, setRating] = useState<number | null>(null);

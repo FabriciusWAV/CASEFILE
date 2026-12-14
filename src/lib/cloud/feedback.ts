@@ -1,6 +1,6 @@
 import { cloudConfigured, getCloud } from "./client";
 
-export const APP_VERSION = "beta-1";
+export const APP_VERSION = "alpha-1";
 
 export type FeedbackKind = "fejl" | "forslag" | "svaerhed" | "andet";
 
@@ -15,7 +15,7 @@ export interface FeedbackInput {
 export const feedbackAvailable = cloudConfigured;
 
 /**
- * Sends beta feedback to Supabase (table `feedback`, insert-only for players).
+ * Sends alpha feedback to Supabase (table `feedback`, insert-only for players).
  * The page path and browser are attached so bugs can be reproduced; nothing else is collected.
  */
 export async function sendFeedback(input: FeedbackInput): Promise<void> {

@@ -12,7 +12,8 @@
     "prebuild": "node scripts/copy-maplibre-worker.mjs",
     "case:new": "tsx scripts/new-case.ts",
     "case:report": "tsx scripts/case-report.ts",
-    "media:variants": "tsx scripts/media-variants.ts"
+    "media:variants": "tsx scripts/media-variants.ts",
+    "test:saves": "tsx scripts/test-saves.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",

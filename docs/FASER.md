@@ -20,13 +20,13 @@ Status pr. 14. december 2026. ✅ = færdig, 🔜 = næste, ⬜ = senere.
 Mål: en lille gruppe testere kan spille uden hjælp, og vi kan se, hvad der går galt.
 
 - [x] Kontaktmail på /om (privatliv og GDPR)
-- [ ] Aldersgrænse besluttet (15+) og skrevet ind ved oprettelse af konto
-- [ ] Supabase: e-mailbekræftelse til, grænse for login-forsøg, eget mailsystem (SMTP), så mails ikke ender i spam
-- [ ] Fejllogning: fejl i browseren hos testerne gemmes, så vi kan se dem
-- [ ] Gemte spil overlever opdateringer: versionsnummer på gemt fremdrift, så ændringer i en sag ikke ødelægger testernes spil
+- [x] Aldersgrænse 15+: påkrævet afkrydsning ved oprettelse af konto, skrevet ind i vilkårene
+- [ ] Supabase: e-mailbekræftelse til, grænse for login-forsøg, eget mailsystem (SMTP), så mails ikke ender i spam – se [SUPABASE.md](SUPABASE.md) (gøres i dashboardet)
+- [x] Fejllogning: fejl i testernes browsere gemmes i `client_errors`, og en side, der går ned, viser en venlig fejlside
+- [x] Gemte spil overlever opdateringer: fremdrift tilpasses sagens nuværende indhold ved indlæsning, et ulæseligt spil gemmes som backup (`npm run test:saves`)
 - [ ] Afprøvning på rigtige enheder: iPhone (Safari), Android (Chrome), computer – en hel sag igennem på hver
-- [ ] Kort velkomst til testerne: hvad de skal teste, og hvordan de giver feedback
-- [ ] Tekster: »beta« → »alpha« hvor det giver mening
+- [x] Velkomst til testerne på forsiden: hvad de skal teste, og hvordan de giver feedback
+- [x] Tekster: »beta« → »alpha«
 
 ## Fase 8 – Lukket alpha ⬜
 

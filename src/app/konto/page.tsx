@@ -57,6 +57,7 @@ function SignInForms() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [adult, setAdult] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -66,6 +67,7 @@ function SignInForms() {
     setError("");
     setNotice("");
     if (mode === "up" && password.length < 8) return setError("Adgangskoden skal være mindst 8 tegn.");
+    if (mode === "up" && !adult) return setError("Du skal være mindst 15 år og acceptere vilkårene for at oprette en konto.");
     setBusy(true);
     try {
       if (mode === "in") await signIn(email, password);
@@ -134,6 +136,22 @@ function SignInForms() {
                 className={inputCls}
                 data-testid="auth-password"
               />
+            </label>
+          )}
+          {mode === "up" && (
+            <label className="flex items-start gap-2.5 text-sm text-ink-300">
+              <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} className="mt-0.5 h-4 w-4 accent-signal-500" data-testid="auth-adult" />
+              <span>
+                Jeg er mindst 15 år og accepterer{" "}
+                <Link href="/om/#vilkaar" className="text-signal-300 underline underline-offset-2">
+                  vilkårene
+                </Link>{" "}
+                og{" "}
+                <Link href="/om/#privatliv" className="text-signal-300 underline underline-offset-2">
+                  privatlivsteksten
+                </Link>
+                .
+              </span>
             </label>
           )}
           {error && (

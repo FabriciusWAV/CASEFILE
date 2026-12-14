@@ -81,7 +81,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { data, error } = await sb.auth.signUp({
       email: email.trim(),
       password,
-      options: { data: { display_name: name.trim().slice(0, 40) }, emailRedirectTo: accountUrl() },
+      options: { data: { display_name: name.trim().slice(0, 40), age_15_confirmed: true }, emailRedirectTo: accountUrl() },
     });
     if (error) throw error;
     // Supabase answers an existing, confirmed address with a user without identities.

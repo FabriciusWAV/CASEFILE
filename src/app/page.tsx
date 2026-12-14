@@ -10,6 +10,7 @@ import { formatDuration, relativeTime } from "@/lib/format";
 import { Logo } from "@/components/ui/Logo";
 import { AccountChip } from "@/components/ui/AccountChip";
 import { SiteFooter } from "@/components/ui/SiteFooter";
+import { AlphaWelcome } from "@/components/ui/AlphaWelcome";
 import { Scene } from "@/components/visuals/Scene";
 import { Badge, Button, Panel, PanelHeader, ProgressBar, Stat } from "@/components/ui/primitives";
 
@@ -41,7 +42,7 @@ export default function Dashboard() {
           <div className="flex items-center gap-5 text-xs text-ink-400">
             <span className="hidden md:inline">{today.charAt(0).toUpperCase() + today.slice(1)}</span>
             <AccountChip />
-            <Badge tone="outline">Beta</Badge>
+            <Badge tone="outline">Alpha</Badge>
           </div>
         </div>
       </header>
@@ -54,6 +55,8 @@ export default function Dashboard() {
             Du er tilknyttet som efterforsker. Gennemgå sagsmaterialet, afhør de involverede, og indsend en slutrapport, der kan holde i retten.
           </p>
         </div>
+
+        <AlphaWelcome />
 
         <div className="mb-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat label="Aktive sager" value={ready ? active.length : "–"} sub="Under efterforskning" icon={<FolderOpen size={14} />} />
@@ -71,7 +74,7 @@ export default function Dashboard() {
           <section>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-[11px] font-semibold tracking-[0.18em] text-ink-300 uppercase">Tilgængelige sager</h2>
-              <span className="text-xs text-ink-400">{REAL_CASES.length} {REAL_CASES.length === 1 ? "sag" : "sager"} i betaen</span>
+              <span className="text-xs text-ink-400">{REAL_CASES.length} {REAL_CASES.length === 1 ? "sag" : "sager"} i alphaen</span>
             </div>
             {practice.map(({ data, progress }) => (
               <PracticeCard

@@ -13,7 +13,7 @@ const SECTIONS = [
   { id: "kilder", title: "Kort, data og kildeangivelser" },
   { id: "billeder", title: "Billeder" },
   { id: "privatliv", title: "Privatliv" },
-  { id: "vilkaar", title: "Vilkår for betaen" },
+  { id: "vilkaar", title: "Vilkår for alphaen" },
 ];
 
 function A({ href, children }: { href: string; children: React.ReactNode }) {
@@ -63,7 +63,7 @@ export default function AboutPage() {
                 virksomhed. Politikredse og myndigheder optræder kun som ramme for fortællingen.
               </p>
               <p>
-                Spillet er i beta. Der kan være fejl, og sager og funktioner kan ændre sig.
+                Spillet er i lukket alpha. Der kan være fejl, og sager og funktioner kan ændre sig.
               </p>
               <div className="mt-4">
                 <Button onClick={() => setFeedback(true)} data-testid="about-feedback">
@@ -141,6 +141,11 @@ export default function AboutPage() {
                 Feedback gemmes med beskeden, den side du var på, sagen, din browsertype og – hvis du er logget ind – din konto. E-mail gemmes kun, hvis du selv
                 skriver den.
               </p>
+              <h3>Fejllogning</h3>
+              <p>
+                Hvis der opstår en fejl i spillet, sendes fejlbeskeden automatisk til os sammen med siden, du var på, og din browsertype – ikke din konto
+                eller dine data fra spillet. Det bruger vi kun til at rette fejl.
+              </p>
               <p className="text-ink-400">Spillet bruger ingen reklamer, ingen sporing og ingen cookies til statistik.</p>
               <h3>Kontakt</h3>
               <p>
@@ -154,14 +159,14 @@ export default function AboutPage() {
           </Panel>
 
           <Panel id="vilkaar">
-            <PanelHeader title="Vilkår for betaen" />
+            <PanelHeader title="Vilkår for alphaen" />
             <div className="p-5">
               <ul className="space-y-1.5">
                 <li>Spillet er gratis og stilles til rådighed, som det er, uden garanti for, at det altid virker, eller at gemte data bevares.</li>
-                <li>Sager, point og funktioner kan ændres under betaen. Gemt fremdrift kan i sjældne tilfælde blive nulstillet.</li>
+                <li>Sager, point og funktioner kan ændres under alphaen. Gemt fremdrift kan i sjældne tilfælde blive nulstillet.</li>
                 <li>Opfør dig ordentligt i holdchat og kommentarer. Del ikke andres personlige oplysninger.</li>
                 <li>Afslør gerne ikke løsningerne offentligt – det ødelægger sagen for andre.</li>
-                <li>Indholdet er fiktion og kan indeholde beskrivelser af vold og død. Det er beregnet til voksne og unge over 15 år.</li>
+                <li>Indholdet er fiktion og kan indeholde beskrivelser af vold og død. Spillet er for personer på 15 år og derover, og du skal være mindst 15 år for at oprette en konto.</li>
               </ul>
             </div>
           </Panel>
