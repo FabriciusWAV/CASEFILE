@@ -6,15 +6,7 @@ import { useActiveCase } from "@/lib/game/useActiveCase";
 import { ItemCard } from "@/components/case/ItemCard";
 import { Scene } from "@/components/visuals/Scene";
 import { PageHeader, Panel, PanelHeader, cx } from "@/components/ui/primitives";
-
-/** Floor plan coordinates for each zone (viewBox 600×380). */
-const PLAN: Record<string, { x: number; y: number; w: number; h: number }> = {
-  study: { x: 330, y: 40, w: 230, h: 170 },
-  terrace: { x: 330, y: 210, w: 230, h: 40 },
-  safe: { x: 470, y: 50, w: 80, h: 50 },
-  desk: { x: 370, y: 110, w: 120, h: 60 },
-  hall: { x: 40, y: 140, w: 170, h: 110 },
-};
+import type { ScenePlan } from "@/types/case";
 
 export default function ScenePage() {
   const { data, progress, ui } = useActiveCase();
@@ -23,11 +15,11 @@ export default function ScenePage() {
 
   return (
     <>
-      <PageHeader eyebrow="02 · Gerningssted" title="Kystlunden 4" description={data.scene.address} />
+      <PageHeader eyebrow="02 · Gerningssted" title={data.scene.title} description={data.scene.address} />
       <div className="grid gap-6 xl:grid-cols-[1.1fr_1fr]">
         <div className="space-y-6">
           <Panel>
-            <PanelHeader title="Plantegning – stueetage" icon={<MapPin size={13} />} meta="Klik på et område" />
+            <PanelHeader title={data.scene.plan.title} icon={<MapPin size={13} />} meta="Klik på et område" />
             <div className="p-4">
               <svg viewBox="0 0 600 380" className="w-full rounded border border-ink-700 bg-ink-950">
                 <defs>
@@ -35,23 +27,12 @@ export default function ScenePage() {
                     <line x1="0" y1="0" x2="0" y2="8" stroke="#252a31" strokeWidth="2" />
                   </pattern>
                 </defs>
-                {/* outer walls */}
-                <rect x="30" y="30" width="540" height="230" fill="url(#hatch)" stroke="#6b737e" strokeWidth="3" />
-                {/* rooms */}
-                <rect x="40" y="40" width="170" height="90" fill="#121418" stroke="#4a515b" />
-                <text x="125" y="90" textAnchor="middle" fontSize="11" fill="#6b737e" fontFamily="monospace">KØKKEN</text>
-                <rect x="210" y="40" width="110" height="210" fill="#121418" stroke="#4a515b" />
-                <text x="265" y="150" textAnchor="middle" fontSize="11" fill="#6b737e" fontFamily="monospace">STUE</text>
-                {/* glass C */}
-                <circle cx="265" cy="175" r="4" fill="#e3b72f" />
-                {/* garden */}
-                <rect x="30" y="270" width="540" height="100" fill="#0e1410" stroke="#24302a" />
-                <text x="300" y="345" textAnchor="middle" fontSize="11" fill="#3e5a48" fontFamily="monospace">HAVE · MOD ØRESUND</text>
-                {/* front door */}
-                <rect x="20" y="180" width="12" height="40" fill="#c8323a" />
-                <text x="12" y="170" fontSize="9" fill="#8f97a2" fontFamily="monospace">HOVEDDØR</text>
+                {data.scene.plan.shapes.map((sh, i) => (
+                  <PlanShape key={i} {...sh} />
+                ))}
                 {data.scene.zones.map((z) => {
-                  const r = PLAN[z.id];
+                  const r = data.scene.plan.zones[z.id];
+                  if (!r) return null;
                   const active = z.id === zone;
                   return (
                     <g key={z.id} onClick={() => setZone(z.id)} className="cursor-pointer">
@@ -63,7 +44,7 @@ export default function ScenePage() {
                         fill={active ? "rgba(200,50,58,0.18)" : "rgba(255,255,255,0.03)"}
                         stroke={active ? "#e0525a" : "#6b737e"}
                         strokeWidth={active ? 2 : 1}
-                        strokeDasharray={z.id === "study" || z.id === "hall" ? undefined : "4 3"}
+                        strokeDasharray={r.dashed ? "4 3" : undefined}
                       />
                       <text x={r.x + 8} y={r.y + 16} fontSize="11" fill={active ? "#f08a8f" : "#b9bfc7"} fontFamily="Inter, sans-serif" fontWeight={600}>
                         {z.name.toUpperCase()}
@@ -71,9 +52,16 @@ export default function ScenePage() {
                     </g>
                   );
                 })}
-                {/* body marker */}
-                <circle cx="500" cy="160" r="6" fill="#e3b72f" />
-                <text x="510" y="164" fontSize="9" fill="#e3b72f" fontFamily="monospace">1</text>
+                {data.scene.plan.points?.map((pt, i) => (
+                  <g key={i}>
+                    <circle cx={pt.x} cy={pt.y} r={pt.label ? 6 : 4} fill="#e3b72f" />
+                    {pt.label && (
+                      <text x={pt.x + 10} y={pt.y + 4} fontSize="9" fill="#e3b72f" fontFamily="monospace">
+                        {pt.label}
+                      </text>
+                    )}
+                  </g>
+                ))}
               </svg>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {data.scene.zones.map((z) => (
@@ -133,11 +121,36 @@ export default function ScenePage() {
             </div>
           </Panel>
           <Panel className="overflow-hidden">
-            <Scene id="study" />
-            <div className="border-t border-ink-700 px-4 py-2 text-xs text-ink-400">Oversigtsfoto · arbejdsværelset (E-01)</div>
+            <Scene id={data.scene.photo.scene} />
+            <div className="border-t border-ink-700 px-4 py-2 text-xs text-ink-400">{data.scene.photo.caption}</div>
           </Panel>
         </div>
       </div>
+    </>
+  );
+}
+
+const SHAPE: Record<ScenePlan["shapes"][number]["kind"], { fill: string; stroke: string; text: string }> = {
+  wall: { fill: "url(#hatch)", stroke: "#6b737e", text: "#6b737e" },
+  room: { fill: "#121418", stroke: "#4a515b", text: "#6b737e" },
+  outdoor: { fill: "#0e1410", stroke: "#24302a", text: "#3e5a48" },
+  water: { fill: "#0d1824", stroke: "#1f3a52", text: "#4b7397" },
+  road: { fill: "#17191d", stroke: "#2d3239", text: "#5f6772" },
+  door: { fill: "#c8323a", stroke: "none", text: "#8f97a2" },
+};
+
+function PlanShape({ kind, x, y, w, h, label }: ScenePlan["shapes"][number]) {
+  const c = SHAPE[kind];
+  const labelAt =
+    kind === "door" ? { x: x - 8, y: y - 10, anchor: "start" as const, size: 9 } : kind === "outdoor" || kind === "water" ? { x: x + w / 2, y: y + h - 25, anchor: "middle" as const, size: 11 } : { x: x + w / 2, y: y + h / 2 + 5, anchor: "middle" as const, size: 11 };
+  return (
+    <>
+      <rect x={x} y={y} width={w} height={h} fill={c.fill} stroke={c.stroke} strokeWidth={kind === "wall" ? 3 : 1} />
+      {label && (
+        <text x={labelAt.x} y={labelAt.y} textAnchor={labelAt.anchor} fontSize={labelAt.size} fill={c.text} fontFamily="monospace">
+          {label}
+        </text>
+      )}
     </>
   );
 }

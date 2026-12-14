@@ -9,7 +9,9 @@
     "lint": "tsc --noEmit",
     "validate:case": "tsx scripts/validate-case.ts",
     "predev": "node scripts/copy-maplibre-worker.mjs",
-    "prebuild": "node scripts/copy-maplibre-worker.mjs"
+    "prebuild": "node scripts/copy-maplibre-worker.mjs",
+    "case:new": "tsx scripts/new-case.ts",
+    "case:report": "tsx scripts/case-report.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",

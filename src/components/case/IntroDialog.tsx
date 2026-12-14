@@ -21,7 +21,7 @@ const STEPS = [
     icon: Search,
     title: "Din opgave",
     body: [
-      "Du er efterforsker i en drabssag. Politiet tror, det var et indbrud, der gik galt. Din chef er ikke overbevist.",
+      "{task}",
       "Gå materialet igennem, find modsigelserne, og aflever til sidst en rapport: hvem gjorde det, hvorfor og hvordan – og hvilke beviser viser det?",
     ],
   },
@@ -68,7 +68,7 @@ const STEPS = [
 ] as const;
 
 /** Short how-to-play guide, shown the first time a case is opened and reopenable from the sidebar. */
-export function IntroDialog({ onClose }: { onClose: () => void }) {
+export function IntroDialog({ onClose, task }: { onClose: () => void; task: string }) {
   const [step, setStep] = useState(0);
   const s = STEPS[step];
   const last = step === STEPS.length - 1;
@@ -125,7 +125,7 @@ export function IntroDialog({ onClose }: { onClose: () => void }) {
           </div>
           <div className="mt-4 space-y-3 text-sm leading-relaxed text-ink-300">
             {s.body.map((p) => (
-              <p key={p}>{p}</p>
+              <p key={p}>{p === "{task}" ? task : p}</p>
             ))}
           </div>
         </div>

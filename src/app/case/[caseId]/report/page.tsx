@@ -31,6 +31,7 @@ function ReportForm() {
   const [method, setMethod] = useState("");
   const [decisive, setDecisive] = useState("");
   const [supporting, setSupporting] = useState<string[]>([]);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const [narrative, setNarrative] = useState("");
   const [confirming, setConfirming] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -38,7 +39,10 @@ function ReportForm() {
   const items = data.items.filter((i) => progress.discovered.includes(i.id)).sort((a, b) => a.code.localeCompare(b.code, "da", { numeric: true }));
   const max = data.report.maxSupportingEvidence;
   const p = investigationProgress(data, progress);
-  const complete = culprit && motive && method && decisive && supporting.length > 0;
+  const questions = data.report.questions ?? [];
+  const answered = questions.every((q) => answers[q.id]);
+  const complete = culprit && motive && method && answered && decisive && supporting.length > 0;
+  const nDecisive = 4 + questions.length;
 
   const toggle = (id: string) =>
     setSupporting((s) => (s.includes(id) ? s.filter((x) => x !== id) : s.length >= max ? s : [...s, id]));
@@ -51,6 +55,7 @@ function ReportForm() {
       methodId: method,
       decisiveItemId: decisive,
       supportingItemIds: supporting,
+      ...(questions.length ? { answers } : {}),
       narrative,
       submittedAt: new Date().toISOString(),
     };
@@ -80,7 +85,7 @@ function ReportForm() {
 
       <div className="grid gap-6 xl:grid-cols-[1fr_340px]">
         <div className="space-y-6">
-          <Section n={1} title="Hvem begik drabet?">
+          <Section n={1} title={data.report.culpritTitle ?? "Hvem begik drabet?"}>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               {data.suspects.map((s) => (
                 <button
@@ -108,11 +113,17 @@ function ReportForm() {
             <Options options={data.report.motives} value={motive} onChange={setMotive} />
           </Section>
 
-          <Section n={3} title="Hvordan blev drabet udført?">
+          <Section n={3} title={data.report.methodTitle ?? "Hvordan blev drabet udført?"}>
             <Options options={data.report.methods} value={method} onChange={setMethod} />
           </Section>
 
-          <Section n={4} title="Hvad var den afgørende dokumentation?" hint="Vælg det ene stykke materiale, der i sidste ende fælder gerningspersonen.">
+          {questions.map((q, i) => (
+            <Section key={q.id} n={4 + i} title={q.title} hint={q.hint}>
+              <Options options={q.options} value={answers[q.id] ?? ""} onChange={(v) => setAnswers((a) => ({ ...a, [q.id]: v }))} />
+            </Section>
+          ))}
+
+          <Section n={nDecisive} title="Hvad var den afgørende dokumentation?" hint="Vælg det ene stykke materiale, der i sidste ende fælder gerningspersonen.">
             <select
               value={decisive}
               onChange={(e) => setDecisive(e.target.value)}
@@ -127,7 +138,7 @@ function ReportForm() {
             </select>
           </Section>
 
-          <Section n={5} title="Hvilke beviser afslørede gerningspersonen?" hint={`Vælg op til ${max}. Irrelevant materiale trækker ned.`}>
+          <Section n={nDecisive + 1} title="Hvilke beviser afslørede gerningspersonen?" hint={`Vælg op til ${max}. Irrelevant materiale trækker ned.`}>
             <div className="mb-2 text-xs text-ink-400 tabular">
               {supporting.length}/{max} valgt
             </div>
@@ -155,7 +166,7 @@ function ReportForm() {
             </div>
           </Section>
 
-          <Section n={6} title="Din redegørelse" hint="Valgfri. Beskriv hændelsesforløbet med dine egne ord – den gemmes sammen med rapporten.">
+          <Section n={nDecisive + 2} title="Din redegørelse" hint="Valgfri. Beskriv hændelsesforløbet med dine egne ord – den gemmes sammen med rapporten.">
             <textarea
               value={narrative}
               onChange={(e) => setNarrative(e.target.value)}
@@ -173,6 +184,9 @@ function ReportForm() {
               <Summary label="Gerningsperson" value={data.suspects.find((s) => s.id === culprit)?.name} />
               <Summary label="Motiv" value={data.report.motives.find((m) => m.id === motive)?.label} />
               <Summary label="Fremgangsmåde" value={method ? `Mulighed ${data.report.methods.findIndex((m) => m.id === method) + 1}` : undefined} />
+              {questions.map((q) => (
+                <Summary key={q.id} label={q.short} value={q.options.find((o) => o.id === answers[q.id])?.label} />
+              ))}
               <Summary label="Afgørende" value={data.items.find((i) => i.id === decisive)?.code} />
               <Summary label="Beviser" value={supporting.length ? supporting.map((id) => data.items.find((i) => i.id === id)?.code).join(", ") : undefined} />
             </dl>
@@ -195,7 +209,7 @@ function ReportForm() {
                   </div>
                 </div>
               )}
-              {!complete && <p className="mt-2 text-[11px] text-ink-500">Udfyld punkt 1–5 for at indsende.</p>}
+              {!complete && <p className="mt-2 text-[11px] text-ink-500">Udfyld punkt 1–{nDecisive + 1} for at indsende.</p>}
             </div>
             )}
           </Panel>
@@ -204,11 +218,12 @@ function ReportForm() {
               <TeamVotePanel
                 data={data}
                 narrative={narrative}
-                draft={{ culprit, motive, method, decisive, supporting }}
+                draft={{ culprit, motive, method, decisive, supporting, answers }}
                 onApply={(d) => {
                   setCulprit(d.culprit);
                   setMotive(d.motive);
                   setMethod(d.method);
+                  setAnswers(d.answers);
                   // Only material this player has unlocked can be selected.
                   const own = new Set(progress.discovered);
                   setDecisive(own.has(d.decisive) ? d.decisive : "");
@@ -299,6 +314,11 @@ function Debrief() {
     { label: "Gerningsperson", ok: s.culprit.correct, pts: s.culprit, yours: yourCulprit?.name ?? "—", truth: culprit.name },
     { label: "Motiv", ok: s.motive.correct, pts: s.motive, yours: data.report.motives.find((m) => m.id === r.motiveId)?.label ?? "—", truth: data.report.motives.find((m) => m.id === sol.motiveId)!.label },
     { label: "Hændelsesforløb", ok: s.method.correct, pts: s.method, yours: `Mulighed ${data.report.methods.findIndex((m) => m.id === r.methodId) + 1}`, truth: data.report.methods.find((m) => m.id === sol.methodId)!.label },
+    ...(data.report.questions ?? []).map((q) => {
+      const pts = s.questions?.find((x) => x.id === q.id) ?? { correct: false, points: 0, max: 0 };
+      const label = (id?: string) => q.options.find((o) => o.id === id)?.label ?? "—";
+      return { label: q.short, ok: pts.correct, pts, yours: label(r.answers?.[q.id]), truth: label(sol.answers?.[q.id]) };
+    }),
     { label: "Afgørende dokumentation", ok: s.decisive.correct, pts: s.decisive, yours: `${item(r.decisiveItemId).code} ${item(r.decisiveItemId).title}`, truth: sol.decisiveItemIds.map((id) => item(id).code).join(" / ") },
   ];
 
@@ -404,7 +424,7 @@ function Debrief() {
           </Panel>
 
           <Panel>
-            <PanelHeader title="Rekonstruktion – fredag 6. november" />
+            <PanelHeader title={sol.reconstructionTitle} />
             <ol className="relative space-y-3 p-5 pl-36">
               <span className="absolute top-6 bottom-6 left-[132px] w-px bg-ink-700" />
               {sol.reconstruction.map((e) => (

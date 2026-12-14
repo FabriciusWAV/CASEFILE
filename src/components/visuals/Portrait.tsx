@@ -16,7 +16,7 @@ interface Look {
   earrings?: boolean;
 }
 
-const LOOKS: Record<PortraitId, Look> = {
+const LOOKS: Partial<Record<PortraitId, Look>> = {
   henrik: {
     skin: "#d6b39a",
     hair: "#b7b3ab",
@@ -62,7 +62,7 @@ const LOOKS: Record<PortraitId, Look> = {
 
 /** Stylised identification portrait (studio lighting, neutral backdrop). */
 export function Portrait({ id, className = "" }: { id: PortraitId; className?: string }) {
-  const l = LOOKS[id];
+  const l = LOOKS[id] ?? LOOKS.jonas!;
   const uid = useId().replace(/:/g, "");
   const photo = portraitPhoto(id);
   if (photo) {

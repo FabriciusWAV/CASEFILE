@@ -24,7 +24,7 @@ export default function TimelinePage() {
   const [person, setPerson] = useState<string>("alle");
   const [showClaims, setShowClaims] = useState(true);
 
-  const people = [{ id: "henrik", name: "Henrik Vedel" }, ...data.suspects.map((s) => ({ id: s.id, name: s.name }))];
+  const people = [{ id: data.victim.portrait as string, name: data.victim.name }, ...data.suspects.map((s) => ({ id: s.id, name: s.name }))];
 
   const filtered = useMemo(
     () =>

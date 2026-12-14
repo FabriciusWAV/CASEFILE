@@ -44,6 +44,7 @@ const solution: CaseSolution = {
     "Derefter iscenesatte han et indbrud: Han tog de printede fakturaer og urene fra det åbne pengeskab, rev skufferne ud, tørrede sit glas af og knuste terrassedørens rude indefra. På vej ud tilkoblede han alarmen med Sofie Lunds kode, som han havde fået på mail i oktober – i den tro, at et tilkoblet hus ville få indbruddet til at se ud, som om det skete senere på natten.",
     "Det blev hans fejl: Glasbrudsdetektoren var aktiv fra 23:01 og registrerede intet. Ruden var altså knust, mens huset var frakoblet – af den person, der tilkoblede alarmen og gik ud ad hoveddøren.",
   ],
+  reconstructionTitle: "Rekonstruktion – fredag 6. november",
   reconstruction: [
     { time: "15:12", text: "Henrik mailer Jonas: »Kom forbi huset i aften kl. 22:30.« Jonas læser den 15:19 og sletter den 15:26." },
     { time: "16:31", text: "Henrik melder afbud til gallaen med en påstået migræne." },

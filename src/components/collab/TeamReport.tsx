@@ -50,6 +50,7 @@ export interface ReportDraft {
   method: string;
   decisive: string;
   supporting: string[];
+  answers: Record<string, string>;
 }
 
 /**
@@ -80,6 +81,12 @@ export function TeamVotePanel({
     method: majority(votes.map((v) => v.data.methodId)).value ?? "",
     decisive: majority(votes.map((v) => v.data.decisiveItemId)).value ?? "",
     // Supporting evidence: the items most voters cited, up to the case maximum.
+    answers: Object.fromEntries(
+      (data.report.questions ?? []).flatMap((q) => {
+        const v = majority(votes.map((x) => x.data.answers?.[q.id])).value;
+        return v ? [[q.id, v]] : [];
+      }),
+    ) as Record<string, string>,
     supporting: (() => {
       const c = new Map<string, number>();
       votes.forEach((v) => v.data.supportingItemIds?.forEach((id) => c.set(id, (c.get(id) ?? 0) + 1)));
@@ -93,6 +100,7 @@ export function TeamVotePanel({
     methodId: draft.method || undefined,
     decisiveItemId: draft.decisive || undefined,
     supportingItemIds: draft.supporting,
+    ...(Object.keys(draft.answers).length ? { answers: draft.answers } : {}),
   };
   const voteChanged =
     !!mine &&
@@ -100,9 +108,16 @@ export function TeamVotePanel({
       mine.data.motiveId !== vote.motiveId ||
       mine.data.methodId !== vote.methodId ||
       mine.data.decisiveItemId !== vote.decisiveItemId ||
-      (mine.data.supportingItemIds ?? []).join() !== draft.supporting.join());
+      (mine.data.supportingItemIds ?? []).join() !== draft.supporting.join() ||
+      JSON.stringify(mine.data.answers ?? {}) !== JSON.stringify(draft.answers));
 
-  const complete = draft.culprit && draft.motive && draft.method && draft.decisive && draft.supporting.length > 0;
+  const complete =
+    draft.culprit &&
+    draft.motive &&
+    draft.method &&
+    (data.report.questions ?? []).every((q) => draft.answers[q.id]) &&
+    draft.decisive &&
+    draft.supporting.length > 0;
   const onlineIds = new Set([room.me.id, ...room.peers.map((p) => p.id)]);
   const onlineVoted = votes.filter((v) => onlineIds.has(v.author)).length;
   const name = (id: string) => data.suspects.find((s) => s.id === id)?.name ?? id;
@@ -114,6 +129,7 @@ export function TeamVotePanel({
       methodId: draft.method,
       decisiveItemId: draft.decisive,
       supportingItemIds: draft.supporting,
+      ...(Object.keys(draft.answers).length ? { answers: draft.answers } : {}),
       narrative,
       submittedAt: new Date().toISOString(),
     };

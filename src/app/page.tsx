@@ -67,7 +67,7 @@ export default function Dashboard() {
           <section>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-[11px] font-semibold tracking-[0.18em] text-ink-300 uppercase">Tilgængelige sager</h2>
-              <span className="text-xs text-ink-500">{CASES.length} sag i pre-alpha</span>
+              <span className="text-xs text-ink-500">{CASES.length} {CASES.length === 1 ? "sag" : "sager"} i pre-alpha</span>
             </div>
             {rows.map(({ data, progress }) => {
               const p = investigationProgress(data, progress);

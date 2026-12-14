@@ -37,9 +37,22 @@ export type SceneId =
   | "smartwatch"
   | "alarmpanel"
   | "valet"
-  | "printer";
+  | "printer"
+  // case 002
+  | "r-cover"
+  | "r-findspot"
+  | "r-belongings"
+  | "r-splinters"
+  | "r-quay"
+  | "r-doorcam-2331"
+  | "r-doorcam-0052"
+  | "r-party"
+  | "r-scan"
+  | "r-pickup"
+  | "r-jetty"
+  | "r-carmat";
 
-export type PortraitId = "henrik" | "camilla" | "mikkel" | "jonas" | "sofie";
+export type PortraitId = "henrik" | "camilla" | "mikkel" | "jonas" | "sofie" | "jesper" | "maria" | "nikolaj" | "kenneth" | "sara";
 
 /* ------------------------------------------------------------------ */
 /* Document content blocks                                             */
@@ -240,10 +253,25 @@ export interface ReportOption {
   label: string;
 }
 
+/** A case-specific extra question in the final report (e.g. where or when it happened). */
+export interface ReportQuestion {
+  id: string;
+  title: string;
+  hint?: string;
+  /** Short label for summaries, e.g. "Gerningssted". */
+  short: string;
+  options: ReportOption[];
+}
+
 export interface ReportForm {
   motives: ReportOption[];
   methods: ReportOption[];
   maxSupportingEvidence: number;
+  /** Section titles, when the defaults ("Hvem begik drabet?" …) do not fit the case. */
+  culpritTitle?: string;
+  methodTitle?: string;
+  /** Extra questions asked after the method. Together they are worth 15 points. */
+  questions?: ReportQuestion[];
 }
 
 export interface CaseSolution {
@@ -258,7 +286,11 @@ export interface CaseSolution {
   keyItemNotes: Record<string, string>;
   headline: string;
   summary: string[];
+  /** Heading of the reconstruction, e.g. "Rekonstruktion – fredag 6. november". */
+  reconstructionTitle: string;
   reconstruction: { time: string; text: string }[];
+  /** Correct option per extra report question (ReportForm.questions). */
+  answers?: Record<string, string>;
   /** Why each innocent suspect was not the killer. */
   cleared: Record<string, string>;
   twist: string;
@@ -268,9 +300,34 @@ export interface CaseSolution {
 /* Case                                                                */
 /* ------------------------------------------------------------------ */
 
+/**
+ * What kind of case this is. Used by the case tool (npm run validate:case) to make sure a new case
+ * does not repeat the structure of an existing one: cases that share too many traits are rejected.
+ */
+export interface CaseProfile {
+  /** What the police first believe happened, e.g. "indbrud", "ulykke", "selvmord", "forsvinding". */
+  initialTheory: string;
+  /** How the culprit hides the truth, e.g. "iscenesat indbrud", "falsk livstegn". */
+  deception: string;
+  /** The culprit's relation to the victim, e.g. "forretningspartner", "hemmelig partner". */
+  culpritRelation: string;
+  /** Kind of motive, e.g. "økonomisk svindel", "afvisning", "hævn". */
+  motiveKind: string;
+  /** The kind of evidence that breaks the case, e.g. "alarmlog", "teledata". */
+  decisiveKind: string;
+  /** How the most obvious suspect relates to the truth, e.g. "uskyldig, lyver", "uskyldig, taler sandt". */
+  obviousSuspect: string;
+  /** Location and setting, e.g. "villa, Hellerup". */
+  setting: string;
+}
+
 export interface CaseMeta {
   id: string;
   number: string;
+  /** Police district and journal number shown on documents. */
+  police: string;
+  journal: string;
+  profile: CaseProfile;
   title: string;
   crimeType: string;
   date: string;
@@ -283,13 +340,33 @@ export interface CaseMeta {
 }
 
 export interface CaseOverview {
+  /** First line of the "Sådan spiller du" guide: the player's task in this case. */
+  task: string;
+  /** One line for the suspects page. */
+  suspectsIntro: string;
   briefing: string[];
   briefingFrom: string;
-  objectives: string[];
+  /** Checklist on the case overview. `done` ticks it off: a condition, every suspect interviewed, or the case closed. */
+  objectives: { text: string; done?: Condition | "interviews" | "closed" }[];
   keyFacts: [string, string][];
 }
 
+/** A simple situation plan of the scene (viewBox 600×380), drawn by the scene page. */
+export interface ScenePlan {
+  title: string;
+  shapes: { x: number; y: number; w: number; h: number; kind: "wall" | "room" | "outdoor" | "water" | "road" | "door"; label?: string }[];
+  /** Clickable area per zone id. */
+  zones: Record<string, { x: number; y: number; w: number; h: number; dashed?: boolean }>;
+  /** Small markers (e.g. where the body lay). */
+  points?: { x: number; y: number; label?: string }[];
+}
+
 export interface CrimeScene {
+  /** Page title, e.g. the address. */
+  title: string;
+  plan: ScenePlan;
+  /** Overview photo shown under the zone details. */
+  photo: { scene: SceneId; caption: string };
   address: string;
   description: string[];
   zones: { id: string; name: string; description: string; items: string[]; markers?: string[] }[];

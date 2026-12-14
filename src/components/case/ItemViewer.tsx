@@ -64,7 +64,7 @@ export function ItemViewer({ caseId, itemId, onClose }: { caseId: string; itemId
         ) : (
           <div className="grid flex-1 grid-cols-1 overflow-hidden lg:grid-cols-[1fr_320px]">
             <div className="overflow-y-auto bg-ink-950/60 p-5 md:p-8">
-              <DocumentRenderer item={item} />
+              <DocumentRenderer item={item} police={`${data.meta.police} · ${data.meta.journal}`} />
             </div>
             <aside className="overflow-y-auto border-t border-ink-700 bg-ink-850 lg:border-t-0 lg:border-l">
               <section className="space-y-2.5 border-b border-ink-700 p-5 text-sm">

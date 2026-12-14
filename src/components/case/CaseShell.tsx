@@ -182,7 +182,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
               <Menu size={18} />
             </button>
             <div className="hidden items-center gap-2 font-mono text-[11px] tracking-wider text-ink-400 sm:flex">
-              <FileSearch size={13} /> NSJ-2026-11-0417
+              <FileSearch size={13} /> {data.meta.journal}
               <span className="text-ink-600">/</span>
               <span className="text-ink-200">{SECTIONS.find((s) => (s.slug ? pathname.startsWith(`${base}/${s.slug}`) : pathname === base))?.label}</span>
             </div>
@@ -216,7 +216,7 @@ export function CaseShell({ caseId, children }: { caseId: string; children: Reac
       </div>
       {openItemId && <ItemViewer caseId={caseId} itemId={openItemId} onClose={closeItem} />}
       <TeamReportSync caseId={caseId} />
-      {introOpen && <IntroDialog onClose={() => setIntroOpen(false)} />}
+      {introOpen && <IntroDialog task={data.overview.task} onClose={() => setIntroOpen(false)} />}
       {hintOpen && <HintDialog caseId={caseId} onClose={() => setHintOpen(false)} />}
       {notebookOpen && <Notebook caseId={caseId} onClose={() => setNotebookOpen(false)} onOpenItem={(id) => { setNotebookOpen(false); setOpenItemId(id); }} />}
     </CaseUIContext.Provider>

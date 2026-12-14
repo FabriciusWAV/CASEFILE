@@ -38,6 +38,8 @@ export interface SubmittedReport {
   methodId: string;
   decisiveItemId: string;
   supportingItemIds: string[];
+  /** Answers to the case's extra report questions. */
+  answers?: Record<string, string>;
   narrative: string;
   submittedAt: string;
 }
@@ -47,6 +49,7 @@ export interface ScoreBreakdown {
   motive: { correct: boolean; points: number; max: number };
   method: { correct: boolean; points: number; max: number };
   decisive: { correct: boolean; points: number; max: number };
+  questions?: { id: string; correct: boolean; points: number; max: number }[];
   evidence: { matched: string[]; points: number; max: number };
   thoroughness: { percent: number; points: number; max: number };
   /** Concrete hints revealed before submitting, and the points they cost. */

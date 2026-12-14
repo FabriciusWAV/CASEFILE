@@ -20,7 +20,7 @@ export default function SuspectsPage() {
       <PageHeader
         eyebrow="04 · Mistænkte"
         title="Personer af interesse"
-        description="Fire personer stod Henrik Vedel nær og havde mulighed eller grund. Profilerne opdateres, efterhånden som du finder nye oplysninger."
+        description={data.overview.suspectsIntro}
         actions={
           <div className="flex rounded-[4px] border border-ink-700 p-0.5">
             <Button variant={mode === "grid" ? "secondary" : "ghost"} className="px-2.5 py-1.5 text-xs" onClick={() => setMode("grid")}>

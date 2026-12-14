@@ -5,14 +5,14 @@ import { Scene } from "@/components/visuals/Scene";
 import { cx } from "@/components/ui/primitives";
 
 /** Renders the "original" of a case item: paper documents, photos, phones, receipts, charts. */
-export function DocumentRenderer({ item }: { item: CaseItem }) {
+export function DocumentRenderer({ item, police }: { item: CaseItem; police: string }) {
   return (
     <div className="space-y-5">
       {groupBlocks(item.content).map((group, gi) =>
         group.paper ? (
           <div key={gi} className="paper relative rounded-[2px] px-6 py-6 md:px-10 md:py-8">
             <div className="mb-5 flex items-center justify-between border-b border-paper-line pb-2 font-mono text-[10px] tracking-wider text-paper-ink/60 uppercase">
-              <span>Nordsjællands Politi · NSJ-2026-11-0417</span>
+              <span>{police}</span>
               <span>{item.code}</span>
             </div>
             <div className="space-y-4">

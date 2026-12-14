@@ -5,6 +5,7 @@ import { ArrowRight, CheckSquare, Fingerprint, MessagesSquare, Sparkles, Square,
 import { useActiveCase } from "@/lib/game/useActiveCase";
 import { interrogationStatus, investigationProgress } from "@/lib/game/progression";
 import { relativeTime } from "@/lib/format";
+import { isMet } from "@/lib/game/conditions";
 import { Scene } from "@/components/visuals/Scene";
 import { Portrait } from "@/components/visuals/Portrait";
 import { Badge, PageHeader, Panel, PanelHeader, ProgressBar } from "@/components/ui/primitives";
@@ -16,12 +17,13 @@ export default function OverviewPage() {
   const asked = new Set(progress.askedQuestions);
   const unlocks = progress.activity.filter((a) => a.type === "unlock").slice(0, 6);
 
-  const checks = [
-    progress.viewed.includes("e-smartwatch") && progress.viewed.includes("d-autopsy"),
-    progress.viewed.includes("d-forensic") && progress.viewed.includes("e-terrace"),
-    data.interrogations.every((i) => interrogationStatus(i, flags, asked).asked > 0),
-    progress.status === "closed",
-  ];
+  const checks = data.overview.objectives.map(({ done }) =>
+    done === "interviews"
+      ? data.interrogations.every((i) => interrogationStatus(i, flags, asked).asked > 0)
+      : done === "closed"
+        ? progress.status === "closed"
+        : !!done && isMet(done, flags),
+  );
 
   return (
     <>
@@ -31,10 +33,10 @@ export default function OverviewPage() {
         <div className="space-y-6">
           <Panel className="overflow-hidden">
             <div className="relative">
-              <Scene id="cover" className="aspect-[21/8] w-full" />
+              <Scene id={data.meta.cover} className="aspect-[21/8] w-full" />
               <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent" />
               <div className="absolute inset-y-0 left-0 flex max-w-lg flex-col justify-center p-6">
-                <div className="font-mono text-[11px] tracking-[0.2em] text-signal-400">J.NR. NSJ-2026-11-0417</div>
+                <div className="font-mono text-[11px] tracking-[0.2em] text-signal-400">J.NR. {data.meta.journal}</div>
                 <div className="mt-1 text-xl font-semibold text-white">{data.meta.location}</div>
                 <div className="mt-1 text-sm text-ink-200">{data.meta.date}</div>
               </div>
@@ -97,7 +99,7 @@ export default function OverviewPage() {
           <Panel>
             <PanelHeader title="Efterforskningsmål" />
             <ul className="space-y-2.5 p-4 text-sm">
-              {data.overview.objectives.map((o, i) => (
+              {data.overview.objectives.map(({ text: o }, i) => (
                 <li key={o} className="flex gap-2.5">
                   {checks[i] ? <CheckSquare size={16} className="mt-0.5 shrink-0 text-ok" /> : <Square size={16} className="mt-0.5 shrink-0 text-ink-500" />}
                   <span className={checks[i] ? "text-ink-400 line-through decoration-ink-600" : "text-ink-200"}>{o}</span>

@@ -116,6 +116,7 @@ export interface VoteData {
   methodId?: string;
   decisiveItemId?: string;
   supportingItemIds?: string[];
+  answers?: Record<string, string>;
 }
 
 /** Record "teamReport"/"final": the report the leader handed in for the whole team. */

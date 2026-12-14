@@ -109,9 +109,52 @@ for (const c of CASES) {
   if (!c.report.methods.some((m) => m.id === sol.methodId)) fail("solution method not an option");
   [...sol.keyItemIds, ...sol.decisiveItemIds, ...Object.keys(sol.keyItemNotes)].forEach((id) => checkItem("solution", id));
   sol.keyItemIds.forEach((id) => sol.keyItemNotes[id] || fail(`no key note for ${id}`));
+  sol.decisiveItemIds.forEach((id) => sol.keyItemIds.includes(id) || fail(`decisive item ${id} is not a key item`));
+  Object.keys(sol.cleared).forEach((id) => suspectIds.has(id) || fail(`cleared: unknown suspect ${id}`));
+  c.suspects.forEach((s) => s.id === sol.culpritId || sol.cleared[s.id] || fail(`cleared: no explanation for ${s.id}`));
+  // Extra report questions: every question needs a correct answer among its options.
+  const qs = c.report.questions ?? [];
+  if (new Set(qs.map((q) => q.id)).size !== qs.length) fail("report: duplicate question id");
+  qs.forEach((q) => {
+    const a = sol.answers?.[q.id];
+    if (!a) fail(`report question ${q.id}: no answer in solution`);
+    else if (!q.options.some((o) => o.id === a)) fail(`report question ${q.id}: answer "${a}" is not an option`);
+  });
+  Object.keys(sol.answers ?? {}).forEach((id) => qs.some((q) => q.id === id) || fail(`solution answer for unknown question ${id}`));
+  // Every key item must be reachable, and the decisive ones too.
+  [...sol.keyItemIds].forEach((id) => flags.has(`viewed:${id}`) || fail(`key item unreachable: ${id}`));
 
   console.log(`  items ${c.items.length}, questions ${qIds.size}, timeline ${c.timeline.length}, locations ${g.locations.length}, simulation rounds ${rounds}`);
 }
+
+// Variety: a new case must not repeat the structure of an existing one. The declared profile is
+// compared together with traits read from the data itself, so a profile cannot hide a copy.
+console.log("\nSagsprofiler (variation mellem sager)");
+const TRAITS = ["initialTheory", "deception", "culpritRelation", "motiveKind", "decisiveKind", "obviousSuspect", "setting"] as const;
+const MAX_SHARED = 3;
+const norm = (x: string) => x.trim().toLowerCase();
+const derived = await Promise.all(
+  CASES.map(async (c) => {
+    const sol = await c.loadSolution();
+    const decisive = new Set(sol.decisiveItemIds.map((id) => c.items.find((i) => i.id === id)?.category));
+    return {
+      "gerningspersonens rolle": norm(c.suspects.find((s) => s.id === sol.culpritId)?.role ?? ""),
+      "kategori af afgørende beviser": [...decisive].sort().join("+"),
+      "rapportspørgsmål": (c.report.questions ?? []).map((q) => q.id).sort().join("+") || "ingen",
+      "gerningspersonens plads på listen": String(c.suspects.findIndex((s) => s.id === sol.culpritId)),
+    } as Record<string, string>;
+  }),
+);
+for (let i = 0; i < CASES.length; i++)
+  for (let j = i + 1; j < CASES.length; j++) {
+    const a = CASES[i].meta.profile;
+    const b = CASES[j].meta.profile;
+    const shared: string[] = TRAITS.filter((t) => norm(a[t]) === norm(b[t]));
+    for (const k of Object.keys(derived[i])) if (derived[i][k] === derived[j][k]) shared.push(k);
+    const line = `  ${CASES[i].meta.number} ↔ ${CASES[j].meta.number}: ${shared.length} fælles træk${shared.length ? ` (${shared.join(", ")})` : ""}`;
+    if (shared.length > MAX_SHARED) fail(`${line} – for ens. Skift mindst ${shared.length - MAX_SHARED} af dem.`);
+    else console.log(line);
+  }
 if (errors) { console.error(`\n${errors} problem(s) found.`); process.exit(1); }
 console.log("\n✓ All case data consistent and fully reachable.");
 }

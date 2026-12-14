@@ -1,7 +1,13 @@
 # CASEFILE — pre-alpha
 
-Et browserbaseret efterforskningsspil. Du er efterforsker i Nordsjællands Politi og skal opklare
-**SAG 001 — Den sidste nat**: rederidirektør Henrik Vedel er fundet død i sin villa i Hellerup.
+Et browserbaseret efterforskningsspil, hvor du er efterforsker i dansk politi. Sager:
+
+- **SAG 001 — Den sidste nat** (Hellerup, Nordsjællands Politi): rederidirektør Henrik Vedel er fundet død i sin villa.
+- **SAG 002 — Strømmen** (Randers, Østjyllands Politi): vognmand Jesper Kragh er fundet druknet i havnen
+  efter firmaets julefrokost. Politiet tror, det var en ulykke.
+
+Sagerne er bygget forskelligt: hvad politiet først tror, hvordan gerningspersonen skjuler sig, motiv,
+afgørende bevis og slutrapportens spørgsmål skifter fra sag til sag (se *Ny sag* nedenfor).
 
 ## Kom i gang
 
@@ -24,6 +30,8 @@ Lokalt: `GITHUB_PAGES=true NEXT_BASE_PATH=/CASEFILE npm run build`.
 | --- | --- |
 | `npm run lint` | TypeScript-typecheck |
 | `npm run validate:case` | Kontrollerer sagsdata: alle referencer findes, og alle spor og spørgsmål kan nås af en spiller |
+| `npm run case:report -- case-002` | Sagsrapport: oplåsningslag, nøglebeviser og deres dybde, materiale uden for løsningen, sagsprofil |
+| `npm run case:new -- 003 "Titel" "By"` | Opretter et skelet til en ny sag og registrerer den |
 
 ## Funktioner
 
@@ -42,12 +50,13 @@ Lokalt: `GITHUB_PAGES=true NEXT_BASE_PATH=/CASEFILE npm run build`.
   - **Roller**: den, der opretter rummet, er leder og kan give rollen videre. Er lederen væk, kan en anden tage over.
   - **Fælles slutrapport**: alle stemmer, lederen kan udfylde med holdets flertal og indsender én rapport,
     som lukker sagen for hele holdet.
-- **Bevissystem** – 28 beviser og 9 dokumenter i original form (rapporter, mails, sms, kvitteringer, logs,
+- **Bevissystem** – i sag 001 28 beviser og 9 dokumenter, i sag 002 23 beviser og 8 dokumenter, i original form (rapporter, mails, sms, kvitteringer, logs,
   pulsgraf, fotos). Markér som relevant, skriv noter. Nyt materiale låses op gennem efterforskningen.
-- **Afhøringer** – forgrenede spørgsmål (45 i alt). Svar åbner nye spørgsmål, konfrontationer og beviser.
+- **Afhøringer** – forgrenede spørgsmål (45 i sag 001, 37 i sag 002). Svar åbner nye spørgsmål, konfrontationer og beviser.
 - **Tidslinje** – bygges op efterhånden; verificerede hændelser vs. påstande; bevægelsesspor pr. person.
 - **Efterforskningstavle** – træk/slip, snor mellem kort, navngivne forbindelser, noter, teorier, zoom/panorering.
 - **Slutrapport** – gerningsperson, motiv, fremgangsmåde, afgørende bevis og understøttende beviser.
+  En sag kan have egne ekstra spørgsmål (sag 002: hvor, hvornår og om nogen hjalp).
   Evalueres mod den fastlagte sandhed med score, oversete spor og fuld rekonstruktion.
 - **Hints** – trinvise hints, der følger sagens spor (`data/cases/<sag>/hints.ts`). Et puf er gratis,
   et konkret hint koster 2 point (højst 10). Hints er personlige og deles ikke med holdet.
@@ -115,16 +124,49 @@ Portrætter og sagsfotos i `public/media/` er AI-genererede med Higgsfield (GPT 
 Regler for nye billeder:
 - Ingen ligheder med virkelige, navngivne personer – kun opdigtede ansigter.
 - Virkelige steder kun som generiske kulisser uden rigtige skilte og logoer.
+- **Samme person skal kunne genkendes på tværs af billeder.** Lav portrættet først, og generér derefter
+  alle billeder, hvor personen optræder (overvågning, festfotos, gruppebilleder), med portrættet som
+  referencebillede (`medias` med rollen `image_references`), samme frisure, skæg og tøjstil.
+  Tjek resultatet side om side med portrættet, før det tages i brug.
 - Billedet skal matche sagens spor (fx glasskår udenfor terrassedøren, våde skuldre på gallafotoet kl. 23:21).
 - Gem som webp (portrætter 640 px, scener 1344 px, kortsteder 1024 px brede) i `public/media/portraits/<id>.webp`, `public/media/scenes/<id>.webp` eller `public/media/locations/<loc-id>.webp`, og tilføj id'et i manifestet.
 
 ## Ny sag
 
-Opret `src/data/cases/case-00X/` med samme struktur, registrér den i `src/data/cases/index.ts`, og kør
-`npm run validate:case`. Sagens geografi defineres i `geo.ts`: land, by, testområde (afgrænsning og
-omrids), gerningsstedets koordinater, sagens steder (fiktive adresser på virkelige koordinater),
-alibi-påstande og -observationer samt dokumenterede rejseforhold. Valideringen tjekker referencer,
-at alle steder ligger i testområdet, og at alt kan låses op.
+```bash
+npm run case:new -- 003 "Titel" "By"     # skelet i src/data/cases/case-003/ med TODO'er
+npm run validate:case                    # referencer, oplåsning, løsning og variation
+npm run case:report -- case-003          # oplåsningslag og nøglebeviser
+```
+
+En sag består af `meta.ts` (titel, politikreds, journalnummer, sagsoverblik, gerningssted med plantegning
+og sagsprofil), `items.ts`, `suspects.ts`, `interrogations.ts`, `timeline.ts`, `geo.ts`, `hints.ts` og
+`solution.ts`. Sagens geografi i `geo.ts`: land, by, testområde (afgrænsning og omrids), gerningsstedets
+koordinater, sagens steder (fiktive adresser på virkelige koordinater), alibi-påstande og -observationer
+samt dokumenterede rejseforhold. Stednavne (`loc-…`) og scene-id'er skal være unikke på tværs af sager.
+
+**Valideringen tjekker**, at alle referencer findes, at steder ligger i testområdet, at alt kan låses op,
+at de afgørende beviser er nøglebeviser og kan nås, at hver uskyldig mistænkt har en forklaring i
+løsningen, og at rapportens ekstra spørgsmål har et gyldigt svar.
+
+**Variation.** Ingen to sager må ligne hinanden så meget, at den, der har spillet to-tre stykker, kan gætte
+mønsteret. Hver sag har en `profile` i `meta.ts`:
+
+| Træk | Sag 001 | Sag 002 |
+| --- | --- | --- |
+| Hvad politiet først tror | indbrud | ulykke (drukning) |
+| Gerningspersonens bedrag | iscenesat indbrud | falsk livstegn fra offerets telefon |
+| Relation til offeret | forretningspartner | hemmelig partner og kollega |
+| Motivtype | skjule økonomisk svindel | afvisning |
+| Type afgørende bevis | alarmlog | mastdata og gerningssted opstrøms |
+| Den mest oplagte mistænkte | uskyldig, lyver om faderskab | uskyldig, taler sandt |
+| Miljø | villa, Hellerup | å og havn, Randers |
+
+`validate:case` sammenligner profilerne og afledte træk (gerningspersonens rolle, kategorier af
+afgørende beviser, rapportens spørgsmål, gerningspersonens plads i listen over mistænkte) for hvert par
+af sager og fejler, hvis mere end 3 træk er fælles. Skift altså mindst fire af dem i forhold til hver
+eksisterende sag, og varier også gerningsstedet (i et hus eller udendørs, hvor fundet sker), hvem der
+lyver og om hvad, og hvor mange lag af oplåsning der skal til.
 
 ---
 

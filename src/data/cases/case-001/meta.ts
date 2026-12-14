@@ -3,6 +3,17 @@ import type { CaseMeta, CaseOverview, CrimeScene, ReportForm, Victim } from "@/t
 export const meta: CaseMeta = {
   id: "case-001",
   number: "SAG 001",
+  police: "Nordsjællands Politi",
+  journal: "NSJ-2026-11-0417",
+  profile: {
+    initialTheory: "indbrud",
+    deception: "iscenesat indbrud",
+    culpritRelation: "forretningspartner",
+    motiveKind: "skjule økonomisk svindel",
+    decisiveKind: "alarmlog",
+    obviousSuspect: "uskyldig, lyver om faderskab",
+    setting: "villa, Hellerup",
+  },
   title: "Den sidste nat",
   crimeType: "Drab",
   date: "6.–7. november 2026",
@@ -16,6 +27,8 @@ export const meta: CaseMeta = {
 };
 
 export const overview: CaseOverview = {
+  task: "Du er efterforsker i en drabssag. Politiet tror, det var et indbrud, der gik galt. Din chef er ikke overbevist.",
+  suspectsIntro: "Fire personer stod Henrik Vedel nær og havde mulighed eller grund. Profilerne opdateres, efterhånden som du finder nye oplysninger.",
   briefingFrom: "Vicepolitiinspektør Lene Thorsen — Nordsjællands Politi, Afdeling for Personfarlig Kriminalitet",
   briefing: [
     "Lørdag den 7. november kl. 08:44 ringede Camilla Vedel 1-1-2 og meddelte, at hun havde fundet sin mand, Henrik Vedel (61), død i arbejdsværelset i parrets villa i Kystlunden ved Strandvejen i Hellerup.",
@@ -24,10 +37,10 @@ export const overview: CaseOverview = {
     "Afhør de fire personer af interesse, byg din teori på tavlen, og indsend din slutrapport, når du kan bevise, hvem der gjorde det – og hvordan. Lad være med at gætte. Anklagemyndigheden vil have beviser.",
   ],
   objectives: [
-    "Fastlæg det præcise dødstidspunkt.",
-    "Afgør, om indbruddet er ægte.",
-    "Efterprøv eller bryd alibiet for hver person af interesse.",
-    "Identificér gerningspersonen, motivet og fremgangsmåden – og de beviser, der dokumenterer det.",
+    { text: "Fastlæg det præcise dødstidspunkt.", done: { requires: ["viewed:e-smartwatch", "viewed:d-autopsy"] } },
+    { text: "Afgør, om indbruddet er ægte.", done: { requires: ["viewed:d-forensic", "viewed:e-terrace"] } },
+    { text: "Efterprøv eller bryd alibiet for hver person af interesse.", done: "interviews" },
+    { text: "Identificér gerningspersonen, motivet og fremgangsmåden – og de beviser, der dokumenterer det.", done: "closed" },
   ],
   keyFacts: [
     ["Journalnummer", "NSJ-2026-11-0417"],
@@ -69,6 +82,26 @@ export const victim: Victim = {
 };
 
 export const scene: CrimeScene = {
+  title: "Kystlunden 4",
+  photo: { scene: "study", caption: "Oversigtsfoto · arbejdsværelset (E-01)" },
+  plan: {
+    title: "Plantegning – stueetage",
+    shapes: [
+      { kind: "wall", x: 30, y: 30, w: 540, h: 230 },
+      { kind: "room", x: 40, y: 40, w: 170, h: 90, label: "KØKKEN" },
+      { kind: "room", x: 210, y: 40, w: 110, h: 210, label: "STUE" },
+      { kind: "outdoor", x: 30, y: 270, w: 540, h: 100, label: "HAVE · MOD ØRESUND" },
+      { kind: "door", x: 20, y: 180, w: 12, h: 40, label: "HOVEDDØR" },
+    ],
+    zones: {
+      study: { x: 330, y: 40, w: 230, h: 170 },
+      terrace: { x: 330, y: 210, w: 230, h: 40, dashed: true },
+      safe: { x: 470, y: 50, w: 80, h: 50, dashed: true },
+      desk: { x: 370, y: 110, w: 120, h: 60, dashed: true },
+      hall: { x: 40, y: 140, w: 170, h: 110 },
+    },
+    points: [{ x: 265, y: 175 }, { x: 500, y: 160, label: "1" }],
+  },
   address: "Kystlunden 4, 2900 Hellerup — fritliggende villa i to plan med have ned mod Øresund.",
   description: [
     "Afdøde blev fundet liggende på maven på gulvet i arbejdsværelset i stueetagen, mellem skrivebordet og bogreolen. Skrivebordsstolen var skubbet tilbage. Skrivebordsskufferne var trukket ud, og papirer lå spredt.",
