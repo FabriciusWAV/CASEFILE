@@ -37,7 +37,7 @@ export const overview: CaseOverview = {
   briefingFrom: "Politiassistent Mette Brandt — Fyns Politi, Odense",
   briefing: [
     "Søndag den 29. november kl. 06:40 ringede bagermester Ida Holm og anmeldte et tyveri fra sin forretning, Bageriet Kringlen i Vestergade. Lørdagens kontanter – 8.400 kr. – var væk fra pengekassen på kontoret.",
-    "Der er ingen tegn på indbrud. Dørene var låst, og alarmen var slået til, da Ida kom søndag morgen. Udover Ida har kun tre ansatte nøgle og kender alarmkoden.",
+    "Der er ingen tegn på indbrud. Dørene var låst, og alarmen var slået til, da Ida kom søndag morgen. Ud over Ida har kun tre ansatte nøgle og kender alarmkoden.",
     "Det her er en lille sag, og du skal ikke bruge lang tid på den. Find ud af, hvornår pengene forsvandt, tal med de tre ansatte, og tjek deres forklaringer. Aflever en rapport, når du ved, hvem det var.",
   ],
   objectives: [
@@ -68,14 +68,14 @@ export const victim: Victim = {
   ],
   background: [
     "Ida har drevet Bageriet Kringlen i Vestergade i 19 år. Butikken har åbent alle dage fra kl. 06 og lukker kl. 14 i weekenden.",
-    "Weekendens kontanter bliver talt op lørdag og ligger i pengekassen på kontoret, til Ida sætter dem i banken mandag.",
+    "Kontanterne fra fredag og lørdag bliver talt op lørdag efter lukketid og ligger i pengekassen på kontoret, til Ida sætter dem i banken mandag.",
     "Pengekassen står i en skuffe i skrivebordet. Nøglen til skuffen hænger på en krog bag melsækkene – det ved alle de ansatte.",
   ],
   lastKnown: [
-    "14:10 — Ida tæller kassen op: 8.400 kr. Pengene lægges i pengekassen.",
-    "14:22 — Ida låser og slår alarmen til med sin egen kode.",
-    "06:02 (søndag) — Ida slår alarmen fra og åbner bageriet.",
-    "06:25 (søndag) — Ida finder pengekassen tom.",
+    "Lør. 14:10 — Ida tæller kassen op: 8.400 kr. i sedler. Pengene lægges i pengekassen.",
+    "Lør. 14:22 — Ida låser og slår alarmen til med sin egen kode.",
+    "Søn. 06:02 — Ida slår alarmen fra og åbner bageriet.",
+    "Søn. 06:25 — Ida finder pengekassen tom.",
   ],
   causeLabel: "Hvad skete der",
   causeOfDeath: "Tyveri af 8.400 kr. i kontanter fra pengekassen på kontoret. Ingen indbrudsspor.",
@@ -107,8 +107,8 @@ export const scene: CrimeScene = {
   address: "Bageriet Kringlen, Vestergade, 5000 Odense C (fiktiv adresse) — butik mod gaden, bageri og kontor bagved. Bagdøren går ud til en gård med port til sidegaden.",
   description: [
     "Pengekassen stod åben i skrivebordsskuffen på kontoret. Den var tom bortset fra et par mønter. Hverken kassen, skuffen eller dørene er beskadiget.",
-    "Bagdøren fra gården er låst med en almindelig nøgle. Alarmen styres fra et panel lige inden for bagdøren. Hver person har ikke sin egen kode: Ida har en ejerkode, og de tre ansatte deler én personalekode.",
-    "Gården har en port ud til sidegaden. Kiosken på hjørnet har et kamera over sin egen dør, der også kan se porten.",
+    "Bagdøren fra gården er låst med en almindelig nøgle. Alarmen styres fra et panel lige inden for bagdøren. Der er ingen personlige koder: Ida har en ejerkode, og de tre ansatte deler én personalekode.",
+    "Gården har en port ud til sidegaden. Kiosken på hjørnet har et kamera over sin dør, som også fanger porten.",
   ],
   zones: [
     {
@@ -138,15 +138,15 @@ export const report: ReportForm = {
   culpritTitle: "Hvem tog pengene?",
   methodTitle: "Hvordan blev pengene taget?",
   motives: [
-    { id: "phone", label: "Han skyldte penge på sin telefon og havde brug for dem hurtigt" },
+    { id: "phone", label: "Gæld på en mobiltelefon købt på afbetaling, som var gået til inkasso" },
     { id: "gambling", label: "Spillegæld, der skulle betales samme weekend" },
-    { id: "revenge", label: "Hævn over en vagtplan, han var utilfreds med" },
+    { id: "revenge", label: "Hævn efter en strid om vagtplanen" },
     { id: "hide", label: "At skjule fejl i bageriets regnskab" },
   ],
   methods: [
     { id: "breakin", label: "Nogen brød ind udefra om natten og tog pengene." },
-    { id: "key", label: "Gik ind ad bagdøren lørdag aften med egen nøgle og personalekoden, tog nøglen bag melsækkene og tømte kassen." },
-    { id: "daytime", label: "Tog pengene i åbningstiden, mens Ida talte op." },
+    { id: "key", label: "Gik ind ad bagdøren lørdag aften med sin egen nøgle og personalekoden, tog nøglen bag melsækkene og tømte kassen." },
+    { id: "daytime", label: "Tog pengene lørdag eftermiddag, mens Ida talte op." },
     { id: "miscount", label: "Pengene kom aldrig i kassen – Ida talte forkert." },
   ],
   questions: [
