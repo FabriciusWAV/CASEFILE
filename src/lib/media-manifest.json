@@ -4,7 +4,12 @@
     "camilla",
     "mikkel",
     "jonas",
-    "sofie"
+    "sofie",
+    "jesper",
+    "maria",
+    "nikolaj",
+    "kenneth",
+    "sara"
   ],
   "scenes": [
     "cover",
@@ -22,7 +27,19 @@
     "smartwatch",
     "alarmpanel",
     "valet",
-    "printer"
+    "printer",
+    "r-cover",
+    "r-findspot",
+    "r-belongings",
+    "r-splinters",
+    "r-quay",
+    "r-doorcam-2331",
+    "r-doorcam-0052",
+    "r-party",
+    "r-scan",
+    "r-pickup",
+    "r-jetty",
+    "r-carmat"
   ],
   "locations": [
     "loc-anpr-obg",
@@ -39,6 +56,17 @@
     "loc-neighbour",
     "loc-shell",
     "loc-sofie-home",
-    "loc-villa"
+    "loc-villa",
+    "loc-r-bodega",
+    "loc-r-bridge",
+    "loc-r-firm",
+    "loc-r-flat",
+    "loc-r-maria",
+    "loc-r-mast-c",
+    "loc-r-mast-k",
+    "loc-r-mast-s",
+    "loc-r-mast-v",
+    "loc-r-nikolaj",
+    "loc-r-sara"
   ]
 }

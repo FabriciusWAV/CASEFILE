@@ -126,7 +126,7 @@ Regler for nye billeder:
 - Virkelige steder kun som generiske kulisser uden rigtige skilte og logoer.
 - **Samme person skal kunne genkendes på tværs af billeder.** Lav portrættet først, og generér derefter
   alle billeder, hvor personen optræder (overvågning, festfotos, gruppebilleder), med portrættet som
-  referencebillede (`medias` med rollen `image_references`), samme frisure, skæg og tøjstil.
+  referencebillede (`medias` med rollen `image_references`), samme ansigt, frisure, skæg og tøjstil. Udtrykket må gerne skifte (vred, glad, træt) – personen skal bare ligne sig selv.
   Tjek resultatet side om side med portrættet, før det tages i brug.
 - Billedet skal matche sagens spor (fx glasskår udenfor terrassedøren, våde skuldre på gallafotoet kl. 23:21).
 - Gem som webp (portrætter 640 px, scener 1344 px, kortsteder 1024 px brede) i `public/media/portraits/<id>.webp`, `public/media/scenes/<id>.webp` eller `public/media/locations/<loc-id>.webp`, og tilføj id'et i manifestet.
